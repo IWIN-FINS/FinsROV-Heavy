@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "archived_on": "2026-11-30",
+  "hash_policy": "original bytes; no repacking",
+  "boards": [
+    {
+      "id": "esc-side",
+      "bom_geometry_match": "EC-08",
+      "archive": "archives/电调对插板-电调侧.zip",
+      "bytes": 45022,
+      "sha256": "4e7ba90f390c2af20181ace7e4261cf2494ce81ade6638c40f0ae4a9b5ac755d",
+      "generator": "v4.1.100, 2026-11-30 14:57:30",
+      "pcb_revision": null,
+      "copper_layers": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "outline": {
+        "bounds_mm": [
+          -40.0,
+          -20.0,
+          40.0,
+          20.0
+        ],
+        "size_mm": [
+          80.0,
+          40.0
+        ],
+        "closed_contours": 1,
+        "segments": 8
+      },
+      "drills": {
+        "Drill_PTH_Through.DRL": {
+          "holes": 76,
+          "diameters_mm": {
+            "1.00000": 48,
+            "1.80000": 24,
+            "3.00000": 4
+          }
+        }
+      },
+      "via_file_is_subset_of_pth": null,
+      "paste_draw_operations": {},
+      "flying_probe_raw_pin_rows": 152,
+      "unique_pin_records": 76,
+      "net_count": 25,
+      "members": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "display_name": "Gerber_TopLayer.GTL",
+          "bytes": 24106,
+          "crc32": "73de32a4",
+          "sha256": "a019abf673f0e0eb208004daf00130340fd7055928ecbf09ffea09ef4319d7c0",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "display_name": "Gerber_BottomLayer.GBL",
+          "bytes": 24109,
+          "crc32": "79a4f212",
+          "sha256": "49bb550068d9867895cf95991a08245495242823d04eff785403eaa807a8dbad",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "display_name": "Gerber_TopSilkscreenLayer.GTO",
+          "bytes": 11497,
+          "crc32": "f240cc27",
+          "sha256": "2905fdebd86660f574eec63ff116438f941ed72bc53f996fecb58ba43cf7f30e",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "display_name": "Gerber_BottomSilkscreenLayer.GBO",
+          "bytes": 5928,
+          "crc32": "a50a5885",
+          "sha256": "116320b26f99605a4d6494234f8056753866df52897f8f0a2e676d0e3b26af57",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "display_name": "Gerber_TopSolderMaskLayer.GTS",
+          "bytes": 2875,
+          "crc32": "f7cb494c",
+          "sha256": "dafae56c222902015be343f1bc9bec86f80eee61c24ec38f7d3545129409c2e7",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "display_name": "Gerber_BottomSolderMaskLayer.GBS",
+          "bytes": 2878,
+          "crc32": "508dc120",
+          "sha256": "94774efc3511723bb729ec674b997f55d527e8744da6230b969d2e60633fa43d",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "display_name": "Gerber_BoardOutlineLayer.GKO",
+          "bytes": 922,
+          "crc32": "eda47068",
+          "sha256": "69ca07b7dd9e8fa5ab59950b9649072d73d892e5878db15c064c2c1b60033018",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "display_name": "Gerber_DocumentLayer.GDL",
+          "bytes": 50281,
+          "crc32": "2e62236a",
+          "sha256": "506bb76572d9f89981502a3b8561e40f2277b15c0f206da9a4d924dc74422a8c",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "display_name": "Gerber_DrillDrawingLayer.GDD",
+          "bytes": 77092,
+          "crc32": "c478d589",
+          "sha256": "5cac49ec4e6984de7c92e8f57913aeee6d0954e33af7a352d52b322a4f06ceea",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "display_name": "Drill_PTH_Through.DRL",
+          "bytes": 1434,
+          "crc32": "2c521fb7",
+          "sha256": "93000242e3a337ef6b41ff1be7689150b776dba1f51922f2f72b331194c3dda7",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "display_name": "FlyingProbeTesting.json",
+          "bytes": 16698,
+          "crc32": "bb7b3b95",
+          "sha256": "9e54fac698f8866ee47e3ad35cbd8ee2905126fca36c6026dbffd5d9d2ed59ce",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "display_name": "PCB下单必读.txt",
+          "bytes": 94,
+          "crc32": "a6567801",
+          "sha256": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59",
+          "zip_timestamp": "2026-11-30 14:57:30"
+        }
+      ]
+    },
+    {
+      "id": "connector-side",
+      "bom_geometry_match": "EC-09",
+      "archive": "archives/电调对插板-插头侧.zip",
+      "bytes": 48519,
+      "sha256": "5788649eea2f953008c022a1c0c14323e861115bc8d5d12e930151397c82dc20",
+      "generator": "v4.1.100, 2026-11-30 14:56:26",
+      "pcb_revision": null,
+      "copper_layers": [
+        "Gerber_TopLayer.GTL",
+        "Gerber_BottomLayer.GBL"
+      ],
+      "outline": {
+        "bounds_mm": [
+          -49.99991,
+          -37.77702,
+          49.99991,
+          37.77702
+        ],
+        "size_mm": [
+          99.99983,
+          75.55404
+        ],
+        "closed_contours": 1,
+        "segments": 17
+      },
+      "drills": {
+        "Drill_PTH_Through.DRL": {
+          "holes": 270,
+          "diameters_mm": {
+            "0.30500": 216,
+            "1.10002": 48,
+            "3.00000": 6
+          }
+        },
+        "Drill_NPTH_Through.DRL": {
+          "holes": 8,
+          "diameters_mm": {
+            "2.20000": 8
+          }
+        },
+        "Drill_PTH_Through_Via.DRL": {
+          "holes": 216,
+          "diameters_mm": {
+            "0.30500": 216
+          }
+        }
+      },
+      "via_file_is_subset_of_pth": true,
+      "paste_draw_operations": {
+        "Gerber_TopPasteMaskLayer.GTP": 24,
+        "Gerber_BottomPasteMaskLayer.GBP": 24
+      },
+      "flying_probe_raw_pin_rows": 156,
+      "unique_pin_records": 102,
+      "net_count": 25,
+      "members": [
+        {
+          "name": "Gerber_TopLayer.GTL",
+          "display_name": "Gerber_TopLayer.GTL",
+          "bytes": 35658,
+          "crc32": "4a600673",
+          "sha256": "b38160ff8f43b2329175584fef2a3757d0b5946bbd20068eba31b3e7158b18f9",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_BottomLayer.GBL",
+          "display_name": "Gerber_BottomLayer.GBL",
+          "bytes": 35661,
+          "crc32": "05093bab",
+          "sha256": "8ef1c924d1ba29544eccb65ab1392fa969018451a68e8116bd0f43a3a68e3ac9",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_TopSilkscreenLayer.GTO",
+          "display_name": "Gerber_TopSilkscreenLayer.GTO",
+          "bytes": 3498,
+          "crc32": "3da913dd",
+          "sha256": "94910789613892834265aa9ddb1257cc504652e5c7ba4af794ce9d007eb930de",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_BottomSilkscreenLayer.GBO",
+          "display_name": "Gerber_BottomSilkscreenLayer.GBO",
+          "bytes": 1652,
+          "crc32": "e92d9e67",
+          "sha256": "942d9eaf111c45499572d24b2e7636996311a67dc2d5535aab45ef58dab3f282",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_TopSolderMaskLayer.GTS",
+          "display_name": "Gerber_TopSolderMaskLayer.GTS",
+          "bytes": 2939,
+          "crc32": "22c92a2f",
+          "sha256": "78b9221dd658ac41bca319bea60c4c17a825995d7887f5a79f0dbac7dac4b0c0",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_BottomSolderMaskLayer.GBS",
+          "display_name": "Gerber_BottomSolderMaskLayer.GBS",
+          "bytes": 2942,
+          "crc32": "0d7d19a0",
+          "sha256": "0b57656c71449ba5c386841271f035729f9435e19213d83c54746830edb61980",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_TopPasteMaskLayer.GTP",
+          "display_name": "Gerber_TopPasteMaskLayer.GTP",
+          "bytes": 1254,
+          "crc32": "24c0dfc5",
+          "sha256": "50ee2f638e259f1066af1db59054c6171ada46d611e27319851cf7599aa57923",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_BottomPasteMaskLayer.GBP",
+          "display_name": "Gerber_BottomPasteMaskLayer.GBP",
+          "bytes": 1257,
+          "crc32": "7c989b0a",
+          "sha256": "00952b597950cf751a86f479717299a814f685949b67e356cd1a90e01c8ff7fa",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_BoardOutlineLayer.GKO",
+          "display_name": "Gerber_BoardOutlineLayer.GKO",
+          "bytes": 1220,
+          "crc32": "679b669b",
+          "sha256": "5838886257c6b0455effe942dfae9978d5affccc3f959e9ed347d5f697b0b5dd",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_DocumentLayer.GDL",
+          "display_name": "Gerber_DocumentLayer.GDL",
+          "bytes": 1356,
+          "crc32": "bbe34858",
+          "sha256": "4780df575122ef469b8b3ad13cf192b1f1333efd9580e6711b5639ee415ec595",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Gerber_DrillDrawingLayer.GDD",
+          "display_name": "Gerber_DrillDrawingLayer.GDD",
+          "bytes": 95038,
+          "crc32": "58a9e9b5",
+          "sha256": "18d02fb33fcf1f3380619ab4717749554a6f3062515a1e1be9db4bf7b3bdea5d",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Drill_PTH_Through.DRL",
+          "display_name": "Drill_PTH_Through.DRL",
+          "bytes": 5015,
+          "crc32": "80aeec5b",
+          "sha256": "1fa1020c535a31392119ac101e1bf95ef0e6e2e573a086ee9ad6f5841144487a",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Drill_NPTH_Through.DRL",
+          "display_name": "Drill_NPTH_Through.DRL",
+          "bytes": 343,
+          "crc32": "3fd6511b",
+          "sha256": "5027c82c896c58ba9d0a7be5a7f2f02557a4f5d1187e714499b12a8d19d05e62",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "Drill_PTH_Through_Via.DRL",
+          "display_name": "Drill_PTH_Through_Via.DRL",
+          "bytes": 3926,
+          "crc32": "e87b9bed",
+          "sha256": "e3654d602a956dc82dbb9014dddf116a91c9f3dcd5b6e8c7de5e6e0e067e266e",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "FlyingProbeTesting.json",
+          "display_name": "FlyingProbeTesting.json",
+          "bytes": 17962,
+          "crc32": "e84dca34",
+          "sha256": "9c5b54c7803e4394d6b39c2c3d1ebf519c8c38feb5c6dfa89ecacbcd7424c02a",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        },
+        {
+          "name": "PCB下单必读.txt",
+          "display_name": "PCB下单必读.txt",
+          "bytes": 94,
+          "crc32": "a6567801",
+          "sha256": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59",
+          "zip_timestamp": "2026-11-30 14:56:26"
+        }
+      ]
+    }
+  ]
+}

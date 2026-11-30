@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [简体中文](README.zh-CN.md)
 
-The wiring package covers the battery enclosure and the equipment enclosure's motor and signal interfaces. The 2026-11-18 Rev B system register retains 74 connection records, 17 MCU mappings and 44 harness groups, and adds 10 terminal allocation groups. Detailed instructions and tables are currently in Chinese.
+The wiring package covers the battery enclosure and the equipment enclosure's motor and signal interfaces. The 2026-11-30 Rev C system register (including ESC adapter archive sources) retains 74 connection records, 17 MCU mappings and 44 harness groups, and adds 10 terminal allocation groups. Detailed instructions and tables are currently in Chinese.
 
 - [System wiring and verification guide](system-wiring.zh-CN.md), [three-page PDF](diagrams/system-wiring.pdf), [power SVG](diagrams/system-power.svg), [signal SVG](diagrams/system-signals.svg), [terminal SVG](diagrams/system-terminal-allocation.svg)
 - [System workbook](system-wiring.xlsx), [connections](system-connections.csv), [MCU map](mcu-signal-map.csv), [harness register](system-harness.csv), [terminal allocation](system-terminal-allocation.csv)
@@ -23,3 +23,5 @@ Main power pins 1/2 are battery positive and 3/4 negative. Each same-polarity pa
 The 20P block allocates four positions each to supply, ground, 485A and 485B. Each four-position group uses its own 4P link, isolated from the other groups. Two separate PLC positions and two separate CAN positions complete the block; their signal pairs must not be shorted. Position order is freely chosen and recorded by the builder. The 18P block allocates three positions each to supply, ground and independent PWM outputs, leaving nine free. PWM10/11/12 correspond to PH11/PH12/PI0; lamp-location mapping remains open. The default SUB firmware supports joystick control and switches all three lamps through one shared brightness state.
 
 The drawings describe logical interconnections and locations; they do not establish connector mating-face orientation. CAN reference grounding, internal controllers, EC-07 physical terminals, remaining protection paths and the programming-port pinout remain open. No hardware continuity, charging, flashing or communication tests have been performed for this documentation update.
+
+The [ESC adapter archives](../pcb/esc-adapter/README.zh-CN.md) include original Gerber/drill files and board-local design nets. They do not establish mating pinout or measured continuity. The older connector-side BOM dimensions were vertex spans that omitted arc extrema; the CAD outline has now been checked. Fabrication settings, installed revision and assembly still require confirmation.

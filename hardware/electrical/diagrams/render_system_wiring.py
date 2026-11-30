@@ -85,14 +85,14 @@ s.text(50,433,"默认 SUB 仅手柄：115200 / 8N1；实验快照 460800 仅作�
 s.box(50,465,475,155,"H30 / 四路压力",["UART7 RX PE7 ← H30 TX；921600", "UART8 TX PE1 / RX PE0；115200", "UART8 → 串口转485 → 20P → 压力计"],True)
 s.box(550,465,475,155,"CAN / PLC / 相机",["BAT-SVC 3/4 - J-CAN 1/2：H/L", "J-PLC 1/2：PLC_L1 / PLC_L2", "USB 相机 → NX；控制器/穿舱待核"],True)
 s.box(1050,465,500,155,"云台 / 照明 / 烧写",["扩展两口均为 24V/GND/485A/485B", "灯 L1/2/3：PWM10/11/12；独立接线", "三路 PWM 禁止短接；空间对应待核"],True)
-s.text(50,663,"八路执行链：来自现有面板定义、实装记录与 SUB 源码；EC-08/09 中间针脚仍待补。",19)
+s.text(50,663,"八路执行链：来自现有面板定义、实装记录与 SUB 源码；EC-08/09 板内网表已归档，跨板针序待核。",19)
 cols=[70,260,445,650,850,1080,1335]
 heads=["推进器", "ESC", "输出组", "DShot 索引", "MCU 引脚", "穿舱插座", "转接板网络"]
 s.rect(50,685,1500,42,fill="#203047",stroke="#203047")
 for x,h in zip(cols,heads):s.text(x,713,h,18,"#FFFFFF")
 for i,(motor,esc,output,ch,gpio) in enumerate(DATA["motors"]):
     y=727+i*35;s.rect(50,y,1500,35,fill="#F2F6FA" if i%2==0 else "#FFFFFF",stroke="#E6ECF1")
-    for x,value in zip(cols,[f"M{motor}",str(esc),str(output),str(ch),gpio,f"J-M{motor:02}","EC-08/09 待核"]):s.text(x,y+24,value,17)
+    for x,value in zip(cols,[f"M{motor}",str(esc),str(output),str(ch),gpio,f"J-M{motor:02}","跨板针序待核"]):s.text(x,y+24,value,17)
 s.text(50,1043,"三相线同组、不固定相序；实际旋向在电调中调整后核对。DShot 索引与 PWM 索引不是同一编号体系。",17,MUTED)
 s.end()
 s=Sheet("端子功能分组 / Terminal allocation", "system-terminal-allocation.svg", 3)

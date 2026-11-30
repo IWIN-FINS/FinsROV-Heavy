@@ -2,12 +2,13 @@
 
 [项目首页](../../README.zh-CN.md) · [English](README.md) · [制作教程](../../docs/README.zh-CN.md)
 
-本目录按实际设备、穿舱接口和线束组织接线资料。2026-11-18 系统级资料更新为 Rev B：74 条连接记录、17 条 MCU 对照、44 组线束补录项和 10 组端子功能分配。已加入主供电同极性并线、24V 电池直供、压力链路及三灯独立 PWM；尚未具备按图制作全部线束的条件，未做实机导通或上电验证。
+本目录按实际设备、穿舱接口和线束组织接线资料。2026-11-30 系统级资料更新为 Rev C（增加对插板归档来源）：74 条连接记录、17 条 MCU 对照、44 组线束补录项和 10 组端子功能分配。已加入主供电同极性并线、24V 电池直供、压力链路及三灯独立 PWM；尚未具备按图制作全部线束的条件，未做实机导通或上电验证。
 
 | 资料 | 文件 | 用途 |
 | --- | --- | --- |
 | 系统接线与核验 | [总说明](system-wiring.zh-CN.md) · [三页 PDF](diagrams/system-wiring.pdf) · [供电 SVG](diagrams/system-power.svg) · [通信 SVG](diagrams/system-signals.svg) · [端子 SVG](diagrams/system-terminal-allocation.svg) | 供电边界、NX 三线串口、传感器、八推进器执行链及 20P/18P 分组 |
 | 系统台账 | [Excel](system-wiring.xlsx) · [连接 CSV](system-connections.csv) · [MCU CSV](mcu-signal-map.csv) · [线束 CSV](system-harness.csv) · [端子分组 CSV](system-terminal-allocation.csv) | 四个页签逐条记录来源；功能分组不代表物理针号，未填长度不以零代替 |
+| 电调对插板 | [制板包、孔表、板内网络与版本说明](../pcb/esc-adapter/README.zh-CN.md) | 两包原字节已归档；工艺/装联/跨板针序待核，旧顶点跨度尺寸已纠正 |
 | 电源板定版 | [EC-07 版本核对单](../pcb/assembly/revision-checklist.zh-CN.md) | 最终 EDA 已删除 R12；其余板版、端子、装联文件和板级验证记录 |
 | 设备舱插座定义 | [两端接口、位置与逐类接线](equipment-wiring.zh-CN.md) | 8 个电机插座、信号端位置及烧写方式 |
 | 设备舱图纸 | [位置 SVG](diagrams/equipment-panel.svg) · [接线 SVG](diagrams/equipment-circuits.svg) · [端子 SVG](diagrams/equipment-terminals.svg) · [三页 PDF](diagrams/equipment-wiring.pdf) | 23 个接口/开孔位置及端子功能分组；区分通用扩展与当前云台用途 |
@@ -32,7 +33,7 @@
 | 设备舱面板 | [位置、针脚和转向说明](equipment-wiring.zh-CN.md) | 烧写/相机/电源线/顶部件的接法，端面针位与舱内端子 |
 | 主舱配电 | LM5069 制板文件、旧交互式 BOM；最终 EDA 已删除 R12；24V 标签为电池直供 | EC-07 物理端子、输入及其他负载保护路径、支路保护和负载适配 |
 | 主控与 Jetson | [UART 接线照片和逻辑端口](../../docs/build/06-jetson.zh-CN.md) | 实装载板版本、物理针号、供电与编程接口 |
-| 电调与推进器 | [M1–M8、ESC 焊盘和 DShot 映射](../../docs/build/04-thrusters.zh-CN.md) | 两块转接板逐针网络、线缆长度、最终旋向 |
+| 电调与推进器 | [M1–M8、ESC 焊盘和 DShot 映射](../../docs/build/04-thrusters.zh-CN.md) | 两板板内网表已到位；跨板针序、ESC/J-M 对应、线缆长度及最终旋向待核 |
 | 传感器与附件 | 压力从 EC-07 取电，UART8 经串口转485到20P；三灯 PWM10/11/12 独立连接；20P 顺序自由记录 | 转换器型号/端子、舵机型号和轴向、灯空间映射/电平、其余支路保护路径 |
 | 岸端与系缆 | PLC 和网络配置记录 | 岸端/水下板电源、系缆芯数、屏蔽与接地 |
 

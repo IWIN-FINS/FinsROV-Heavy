@@ -57,19 +57,19 @@ W-SYS-055,H-SYS-LAN,以太网,舱端 PLC 网口,NX 载板以太网口,逻辑核�
 W-SYS-056,H-SYS-SHORE,以太网,PC 网口,岸端 PLC 网口,逻辑核对,JET,岸端板型号/供电、网线与系缆连接
 W-SYS-057,H-SYS-CAM,USB,外置双目相机经 P-CAM,NX USB 接口,逻辑核对,JET;EQ,USB 端口、穿舱件及实际相机电缆，不编造逐针延长线
 W-SYS-058,H-SYS-DBG,烧写,J-DBG,MCU 调试接口待核,待核,EQ,烧写器、接口型号、针序及是否引出复位/VREF
-W-SYS-059,H-SYS-DS-M1,DShot 通道 3,MCU PI6,ESC2 输出组 2 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-060,H-SYS-M01,三相线（同组）,ESC2 电机输出组 2,J-M01 → M1,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
-W-SYS-061,H-SYS-DS-M2,DShot 通道 7,MCU PA1,ESC1 输出组 2 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-062,H-SYS-M02,三相线（同组）,ESC1 电机输出组 2,J-M02 → M2,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
-W-SYS-063,H-SYS-DS-M3,DShot 通道 5,MCU PA3,ESC1 输出组 4 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-064,H-SYS-M03,三相线（同组）,ESC1 电机输出组 4,J-M03 → M3,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
-W-SYS-065,H-SYS-DS-M4,DShot 通道 4,MCU PI5,ESC2 输出组 1 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-066,H-SYS-M04,三相线（同组）,ESC2 电机输出组 1,J-M04 → M4,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
-W-SYS-067,H-SYS-DS-M5,DShot 通道 2,MCU PI7,ESC2 输出组 3 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-068,H-SYS-M05,三相线（同组）,ESC2 电机输出组 3,J-M05 → M5,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
-W-SYS-069,H-SYS-DS-M6,DShot 通道 6,MCU PA2,ESC1 输出组 3 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-070,H-SYS-M06,三相线（同组）,ESC1 电机输出组 3,J-M06 → M6,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
-W-SYS-071,H-SYS-DS-M7,DShot 通道 8,MCU PA0,ESC1 输出组 1 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-072,H-SYS-M07,三相线（同组）,ESC1 电机输出组 1,J-M07 → M7,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
-W-SYS-073,H-SYS-DS-M8,DShot 通道 1,MCU PI2,ESC2 输出组 4 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称、转接板 EC-08/09 逐针网络和信号地
-W-SYS-074,H-SYS-M08,三相线（同组）,ESC2 电机输出组 4,J-M08 → M8,功能确认,EQ;THR,转接板针脚、三根相线不固定相序、端面视图及裁线长度
+W-SYS-059,H-SYS-DS-M1,DShot 通道 3,MCU PI6,ESC2 输出组 2 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-060,H-SYS-M01,三相线（同组）,ESC2 电机输出组 2,J-M01 → M1,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序
+W-SYS-061,H-SYS-DS-M2,DShot 通道 7,MCU PA1,ESC1 输出组 2 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-062,H-SYS-M02,三相线（同组）,ESC1 电机输出组 2,J-M02 → M2,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序
+W-SYS-063,H-SYS-DS-M3,DShot 通道 5,MCU PA3,ESC1 输出组 4 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-064,H-SYS-M03,三相线（同组）,ESC1 电机输出组 4,J-M03 → M3,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序
+W-SYS-065,H-SYS-DS-M4,DShot 通道 4,MCU PI5,ESC2 输出组 1 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-066,H-SYS-M04,三相线（同组）,ESC2 电机输出组 1,J-M04 → M4,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序
+W-SYS-067,H-SYS-DS-M5,DShot 通道 2,MCU PI7,ESC2 输出组 3 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-068,H-SYS-M05,三相线（同组）,ESC2 电机输出组 3,J-M05 → M5,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序
+W-SYS-069,H-SYS-DS-M6,DShot 通道 6,MCU PA2,ESC1 输出组 3 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-070,H-SYS-M06,三相线（同组）,ESC1 电机输出组 3,J-M06 → M6,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序
+W-SYS-071,H-SYS-DS-M7,DShot 通道 8,MCU PA0,ESC1 输出组 1 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-072,H-SYS-M07,三相线（同组）,ESC1 电机输出组 1,J-M07 → M7,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序
+W-SYS-073,H-SYS-DS-M8,DShot 通道 1,MCU PI2,ESC2 输出组 4 对应控制输入,源码推导,TASK;BOARD;THR,电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板
+W-SYS-074,H-SYS-M08,三相线（同组）,ESC2 电机输出组 4,J-M08 → M8,功能确认,EQ;THR;ADAPTER;ADAPTER_FILES,已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序

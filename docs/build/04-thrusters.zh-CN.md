@@ -29,7 +29,9 @@
 
 固件对应位置：[TaskSUB.cpp](../../firmware/SUB/Interface/Examples/TaskSUB.cpp)。不要将焊盘号直接填入固件通道映射。
 
-[系统 MCU 对照表](../../hardware/electrical/mcu-signal-map.csv)进一步追踪到 SUB 的 MCU 引脚：M1–M8 依次为 **PI6、PA1、PA3、PI5、PI7、PA2、PA0、PI2**。这是任务映射与 BSP GPIO 数组的源码结果，不是 A 板接插件针号。DShot 索引与 PWM 索引不同；EC-08/09 对插板及信号地仍需逐针核查。完整对应见[系统通信图](../../hardware/electrical/diagrams/system-signals.svg)。
+[系统 MCU 对照表](../../hardware/electrical/mcu-signal-map.csv)进一步追踪到 SUB 的 MCU 引脚：M1–M8 依次为 **PI6、PA1、PA3、PI5、PI7、PA2、PA0、PI2**。这是任务映射与 BSP GPIO 数组的源码结果，不是 A 板接插件针号。DShot 索引与 PWM 索引不同；EC-08/09 已有板内设计网络，跨板配插与信号地仍需逐针核查。完整对应见[系统通信图](../../hardware/electrical/diagrams/system-signals.svg)。
+
+[两块对插板原始制板包与板内网络](../../hardware/pcb/esc-adapter/README.zh-CN.md)已归档。电调侧结构对应 EC-08，插头侧结构对应 EC-09；后者 Gerber 约 100 × 75.554 mm，CAD 完整外廓约 99.975 × 75.529 mm；旧 BOM 的 93 × 74.5 mm 是漏计圆弧的顶点跨度，已纠正。制板前确认板厚/铜厚/材料/表处与实装版，装联前确认连接器完整料号、面别、方向及同版装联清单。板内 U/CN/PAD 编号不能直接替代下表的物理电机号，先记录两板插合后的通断和到 ESC/J-M 的对应。
 
 电调对插板背面：M3、M4、M5、M6 的线从上侧走，其余从下侧走。
 

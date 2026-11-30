@@ -28,18 +28,18 @@ H-SYS-SHORE,以太网,待测,待测,待定义,待记录,未进行导通/上电�
 H-SYS-CAM,USB,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;JET
 H-SYS-DBG,烧写,待测,待测,待定义,待记录,未进行导通/上电验证,EQ
 H-SYS-DS-M1,DShot 通道 3,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M01,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M01,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
 H-SYS-DS-M2,DShot 通道 7,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M02,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M02,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
 H-SYS-DS-M3,DShot 通道 5,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M03,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M03,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
 H-SYS-DS-M4,DShot 通道 4,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M04,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M04,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
 H-SYS-DS-M5,DShot 通道 2,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M05,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M05,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
 H-SYS-DS-M6,DShot 通道 6,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M06,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M06,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
 H-SYS-DS-M7,DShot 通道 8,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M07,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M07,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
 H-SYS-DS-M8,DShot 通道 1,待测,待测,待定义,待记录,未进行导通/上电验证,BOARD;TASK;THR
-H-SYS-M08,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;THR
+H-SYS-M08,三相线（同组）,待测,待测,待定义,待记录,未进行导通/上电验证,ADAPTER;ADAPTER_FILES;EQ;THR
