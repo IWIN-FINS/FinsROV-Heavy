@@ -1,5 +1,5 @@
 import './style.css';
-import {devices,deviceById,type Device} from './devices';
+import {devices,deviceById,photoReferences,type Device} from './devices';
 import wiring from './generated/wiring.json';
 import {parseRoute} from './routes.mjs';
 import type {ModelViewer} from './viewer';
@@ -57,7 +57,8 @@ function renderDevice(d:Device){
   <section class="detail-section" id="device-position"><h3>位置与实物</h3><p>${e(d.position)}</p>
   ${d.id==='aux-board'?'<div class="face-tabs" role="group" aria-label="安装板观察面"><button data-face="front" aria-pressed="true">正面 · 端子与无线烧写器</button><button data-face="back" aria-pressed="false">背面 · IMU</button></div>':''}
   <a class="photo-link" id="device-photo-link" href="${asset(`media/${d.id}-photo.jpg`)}" target="_blank" rel="noopener"><img id="device-photo" src="${asset(`media/${d.id}-photo.jpg`)}" alt="${e(d.name)}所在实拍视频帧" loading="lazy"><span>查看实拍原图 ↗</span></a>
-  ${d.locationNote?`<p class="location-note">${e(d.locationNote)}</p>`:''}</section>
+  ${d.locationNote?`<p class="location-note">${e(d.locationNote)}</p>`:''}
+  <h3>作者标注照片与说明</h3><div class="source-list">${(photoReferences[d.id]??[]).map(ref=>`<a class="source-link" href="${asset(ref.image)}" target="_blank" rel="noopener"><span>照片</span>${e(ref.label)}<span aria-hidden="true">↗</span></a><a class="source-link" href="${asset(ref.notes)}" download><span>说明</span>${e(ref.label)}的依据与待核项<span aria-hidden="true">↓</span></a>`).join('')}</div></section>
   <section class="detail-section" id="device-wiring"><h3>供电与信号连接</h3>${list(d.known)}${motorTable(d)}${connectionTable(d)}${interfaceTable(d)}<p class="small-note">数据来自 ${e(wiring.revision)}。功能确认和源码映射不等于已完成实机导通验证。</p></section>
   <section class="detail-section" id="device-documents"><h3>图纸与来源</h3>${d.diagrams.map(name=>`<a class="diagram" href="${asset(`reference/hardware/electrical/diagrams/${name}`)}" target="_blank" rel="noopener"><img src="${asset(`reference/hardware/electrical/diagrams/${name}`)}" alt="${e(name)} 接线图" loading="lazy"><span>打开完整图纸 ↗</span></a>`).join('')}<div class="source-list">${sourceLinks(d)}</div></section>
   <section class="detail-section pending-section" id="device-missing"><p class="eyebrow">完善复刻资料</p><h3>这台设备还需要补充</h3>${list(d.missing)}<p class="small-note">补充带接口标号的近照、接线两端和验证记录后，可以按同一设备编号更新。</p></section>`;
@@ -76,7 +77,7 @@ function renderOverview(scene:string){
  else inspector.innerHTML=`<div class="overview-intro"><p class="eyebrow">设备舱 / 设备目录</p><h2>选择要了解的设备</h2><p>点击模型标记或下方设备。看不到背面器件时，使用列表直接定位。</p></div>${deviceList()}<div class="overview-note"><p>安装板位置按实拍视频标定。精确板卡身份和端子功能对应将随标注资料补充。</p></div>`;
 }
 function renderWiring(){
- inspector.innerHTML=`<div class="wiring-intro"><div><p class="eyebrow">${e(wiring.revision)} · ${e(wiring.date)}</p><h2>连接关系，保留依据</h2><p>74 条连接记录与原工程台账对应。可搜索信号、设备名或连接编号。</p></div><a class="download-button" href="${asset('reference/hardware/electrical/diagrams/system-wiring.pdf')}" target="_blank" rel="noopener">打开系统接线图册</a></div><label class="search-label">查找连接<input id="wiring-search" type="search" placeholder="例如 NX、485、W-SYS-012" autocomplete="off"></label><p id="search-count" aria-live="polite">共 74 条连接</p>${connectionTable()}`;
+ inspector.innerHTML=`<div class="wiring-intro"><div><p class="eyebrow">${e(wiring.revision)} · ${e(wiring.date)}</p><h2>连接关系，保留依据</h2><p>${wiring.connections.length} 条连接记录与原工程台账对应。可搜索信号、设备名或连接编号。</p></div><a class="download-button" href="${asset('reference/hardware/electrical/diagrams/system-wiring.pdf')}" target="_blank" rel="noopener">打开系统接线图册</a></div><label class="search-label">查找连接<input id="wiring-search" type="search" placeholder="例如 NX、485、W-SYS-012" autocomplete="off"></label><p id="search-count" aria-live="polite">共 ${wiring.connections.length} 条连接</p>${connectionTable()}`;
  inspector.querySelector<HTMLInputElement>('#wiring-search')!.addEventListener('input',event=>{const term=(event.target as HTMLInputElement).value.trim().toLowerCase();let count=0;inspector.querySelectorAll<HTMLTableRowElement>('tbody tr').forEach(row=>{row.hidden=!row.textContent!.toLowerCase().includes(term);if(!row.hidden)count++;});document.querySelector('#search-count')!.textContent=`找到 ${count} 条连接`;});
 }
 async function render(){
@@ -90,7 +91,7 @@ async function render(){
  const title=d?d.short:route.page==='wiring'?'系统接线资料':route.page==='missing'?'没有找到这个页面':scene==='robot'?'整机装配':'走进设备舱';
  document.querySelector('#page-title')!.textContent=title;document.title=`${title} · FinsROV`;
  document.querySelector('#page-subtitle')!.textContent=d?'在实物位置与接线依据之间对应查看。':route.page==='wiring'?'功能关系、来源和待核项，一处查阅。':scene==='robot'?'从外部框架到内部设备，逐层了解 FinsROV-Heavy。':'找到设备，了解它与其他模块如何连接。';
- document.querySelector('#heading-tag')!.textContent=route.page==='device'?'实物位置 + 接线依据':route.page==='wiring'?'74 条连接记录':'可旋转 · 可缩放 · 可点击';
+ document.querySelector('#heading-tag')!.textContent=route.page==='device'?'实物位置 + 接线依据':route.page==='wiring'?`${wiring.connections.length} 条连接记录`:'可旋转 · 可缩放 · 可点击';
  document.querySelector('#scene-label')!.textContent=scene==='robot'?'FinsROV-Heavy / 整机':'Equipment enclosure / 设备舱';
  if(d)renderDevice(d);else if(route.page==='wiring')renderWiring();else if(route.page==='missing')inspector.innerHTML='<h2>链接可能已变更</h2><p><a href="#/equipment">返回设备舱目录</a></p>';else renderOverview(scene);
  inspector.scrollTop=0;previous=route;

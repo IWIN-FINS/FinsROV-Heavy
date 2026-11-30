@@ -1,0 +1,2 @@
+这个RS485模块需要RX接RX TX接TX 5V供电
+连接RoboMaster A开发板的8号串口，可参考三维实物图

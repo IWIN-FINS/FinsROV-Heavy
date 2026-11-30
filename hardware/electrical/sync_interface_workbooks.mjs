@@ -25,7 +25,7 @@ const specs=[
   ['equipment','接口清单','equipment-connectors.csv','A10:J24'],
   ['equipment','逐针定义','equipment-pinout.csv','A30:I45'],
 ];
-for(const stem of ['battery','equipment']) {
+for(const stem of ['battery','equipment'].filter(name=>!process.env.FINS_INTERFACE_TARGET||process.env.FINS_INTERFACE_TARGET===name)) {
   const workbook=await SpreadsheetFile.importXlsx(await FileBlob.load(path.join(dir,`${stem}-wiring.xlsx`)));
   const renderSpecs=[];
   for(const [book,name,file,range] of specs.filter(row=>row[0]===stem)) {

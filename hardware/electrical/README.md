@@ -2,7 +2,7 @@
 
 [Project home](../../README.md) · [简体中文](README.zh-CN.md)
 
-The wiring package covers the battery enclosure and the equipment enclosure's motor and signal interfaces. The 2026-11-30 Rev C system register (including ESC adapter archive sources) retains 74 connection records, 17 MCU mappings and 44 harness groups, and adds 10 terminal allocation groups. Detailed instructions and tables are currently in Chinese.
+The wiring package covers the battery enclosure and the equipment enclosure's motor and signal interfaces. The 2026-11-30 Rev C system register includes ESC adapter fabrication archives and has 74 connection records, 17 MCU mappings, 44 harness groups, and 10 terminal allocation groups. New photo evidence confirms 12 V from the RoboMaster A board for the four pressure sensors and four positions each for the shared lamp/NX positive and negative terminal groups. Detailed instructions and tables are currently in Chinese.
 
 - [System wiring and verification guide](system-wiring.zh-CN.md), [three-page PDF](diagrams/system-wiring.pdf), [power SVG](diagrams/system-power.svg), [signal SVG](diagrams/system-signals.svg), [terminal SVG](diagrams/system-terminal-allocation.svg)
 - [System workbook](system-wiring.xlsx), [connections](system-connections.csv), [MCU map](mcu-signal-map.csv), [harness register](system-harness.csv), [terminal allocation](system-terminal-allocation.csv)

@@ -17,3 +17,6 @@ software/jetson/fins_bridge/generated/** -text -whitespace
 software/jetson/fins_bridge/*.py text eol=lf
 software/jetson/deploy/* text eol=lf
 firmware/integrated/** text eol=lf
+
+# Author-supplied wiring notes are byte-hashed alongside the original photos.
+hardware/electrical/references/**/*.txt -text -whitespace

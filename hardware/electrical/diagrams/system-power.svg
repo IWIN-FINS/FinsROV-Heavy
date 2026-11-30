@@ -21,26 +21,26 @@
 <polyline points="400,310 500,310" fill="none" stroke="#2467AD" stroke-width="2.5"/>
 <rect x="1040" y="230" width="510" height="170" rx="8" fill="#FFF7E6" stroke="#B9C7D4" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="1058" y="262" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">EC-07 LM5069 电源控制板</text>
-<text x="1058" y="294" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">压力计供电直接取自本板；板端针号待核</text>
+<text x="1058" y="294" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">压力计已改由 A 板提供 12V</text>
 <text x="1058" y="323" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">最终 EDA 工程已删除 R12</text>
 <text x="1058" y="352" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">输入接线与其他负载保护路径待核</text>
 <polyline points="900,310 1040,310" fill="none" stroke="#94600C" stroke-width="2.5" stroke-dasharray="8 6"/>
-<text x="50" y="447" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20">所有 24V 标签均指电池直供，随电量波动（16.8–25.2 V）；不表示稳压 24 V。</text>
+<text x="50" y="447" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20">保留的 24V 标签指电池直供（16.8–25.2 V）；压力计用 A 板 12V。</text>
 <rect x="50" y="475" width="480" height="135" rx="8" fill="#FFF7E6" stroke="#B9C7D4" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="68" y="507" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">P-ESC1 / P-ESC2   两块四合一电调</text>
-<text x="68" y="539" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">电源端、返回线和支路保护待核</text>
+<text x="68" y="539" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">分电板 → 每块独立 12AWG / XT60</text>
 <text x="68" y="568" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">实际端子、支路保护与适配范围仍需核验</text>
 <rect x="560" y="475" width="480" height="135" rx="8" fill="#FFF7E6" stroke="#B9C7D4" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="578" y="507" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">P-NX   NX 载板 XT30</text>
-<text x="578" y="539" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">手册输入 12–28 V；实接来源待核</text>
+<text x="578" y="539" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">三灯供电端子分支；6S 电池直供</text>
 <text x="578" y="568" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">实际端子、支路保护与适配范围仍需核验</text>
 <rect x="1070" y="475" width="480" height="135" rx="8" fill="#FFF7E6" stroke="#B9C7D4" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="1088" y="507" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">P-MCU   RoboMaster A</text>
-<text x="1088" y="539" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">供电端定义和实际输入电压待核</text>
+<text x="1088" y="539" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">实物分电板经 XT30 供电</text>
 <text x="1088" y="568" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">实际端子、支路保护与适配范围仍需核验</text>
 <rect x="50" y="635" width="480" height="135" rx="8" fill="#FFF7E6" stroke="#B9C7D4" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="68" y="667" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">P-PRS   4 只水压计</text>
-<text x="68" y="699" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-07 → 20P 的 24V/GND 组 → 压力计</text>
+<text x="68" y="699" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">A 板 12V → 20P 的 12V/GND 组 → 压力计</text>
 <text x="68" y="728" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">实际端子、支路保护与适配范围仍需核验</text>
 <rect x="560" y="635" width="480" height="135" rx="8" fill="#FFF7E6" stroke="#B9C7D4" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="578" y="667" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">P-EXT / P-LGT   云台 2 路 / 灯 3 路</text>
@@ -48,7 +48,7 @@
 <text x="578" y="728" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">实际端子、支路保护与适配范围仍需核验</text>
 <rect x="1070" y="635" width="480" height="135" rx="8" fill="#FFF7E6" stroke="#B9C7D4" stroke-width="1.5" stroke-dasharray="7 5"/>
 <text x="1088" y="667" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">P-PLC   舱端 PLC</text>
-<text x="1088" y="699" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">板卡输入端、电压与回路待核</text>
+<text x="1088" y="699" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">A 板 XT30 提供 12V → PLC 1.25 插座</text>
 <text x="1088" y="728" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">实际端子、支路保护与适配范围仍需核验</text>
 <rect x="50" y="835" width="735" height="175" rx="8" fill="#F2F6FA" stroke="#B9C7D4" stroke-width="1.5"/>
 <text x="68" y="867" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21">电池开关 / 充电</text>

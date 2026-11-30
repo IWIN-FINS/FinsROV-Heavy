@@ -4,7 +4,7 @@ import {readFile,stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {parseRoute,isClick} from '../src/routes.mjs';
-import {devices} from '../src/devices.ts';
+import {devices,photoReferences} from '../src/devices.ts';
 
 const file=path=>new URL(path,import.meta.url);
 const json=async path=>JSON.parse(await readFile(file(path),'utf8'));
@@ -44,6 +44,7 @@ test('all device content links and scene assets are shipped with the site',async
   assert.ok(d.harnesses.every(h=>wiring.connections.some(c=>c.harness===h)),`Unknown harness for ${d.id}`);
   assert.ok(d.sources.every(s=>wiring.sources[s]),`Unknown source for ${d.id}`);
   for(const path of [`media/${d.id}-photo.jpg`,...d.diagrams.map(p=>`reference/hardware/electrical/diagrams/${p}`)])assert.ok((await stat(file(`../public/${path}`))).size>0);
+  for(const ref of photoReferences[d.id]??[])for(const path of [ref.image,ref.notes])assert.deepEqual(await readFile(file(`../public/${path}`)),await readFile(file(`../../${path.slice('reference/'.length)}`)));
  }
  for(const scene of Object.values(scenes)){
   for(const path of [scene.asset,scene.poster])assert.ok((await stat(file(`../public/${path}`))).size>0);

@@ -40,7 +40,7 @@ npm run preview
 
 唯一接线定义来自仓库的 `hardware/electrical/system-wiring.json`。先更新原台账及其依据，再执行 `npm run prepare:data`；构建会自动执行此步骤。网页保留连接编号、来源、状态和待核项，不另建一套针脚定义。
 
-设备的 `harnesses` 指向原台账线束 ID，`sources` 指向其来源表；`prepare-data.mjs` 将图纸及参考文件复制到站内 `public/reference/`。生成文件不应手工修改。网页中的静态说明也需要随原资料复核，尤其不能把 MCU GPIO 当作连接器针号。
+设备的 `harnesses` 指向原台账线束 ID，`sources` 指向其来源表；`prepare-data.mjs` 将图纸及参考文件复制到站内 `public/reference/`，包括接线参考目录和电调对插板目录中的原始附件。`devices.ts` 的 `photoReferences` 将设备关联到作者标注照片及说明，原图仅在点击后打开。生成文件不应手工修改。网页中的静态说明也需要随原资料复核，尤其不能把 MCU GPIO 当作连接器针号。
 
 蓝板正面端子与无线烧写器、背面 IMU 的位置关系来自作者说明。无线烧写器型号、IMU 实装型号和端子功能对应仍待补；不会据视频线色推导逐针连接。
 

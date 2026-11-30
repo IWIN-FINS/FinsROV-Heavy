@@ -1,4 +1,4 @@
-import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,copyFile,readdir} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -15,6 +15,15 @@ const files=new Set([ ...Object.values(register.sources).map(s=>s.path), 'hardwa
  'hardware/electrical/diagrams/system-power.svg','hardware/electrical/diagrams/system-signals.svg','hardware/electrical/diagrams/system-terminal-allocation.svg',
  'hardware/electrical/diagrams/equipment-panel.svg','hardware/electrical/diagrams/equipment-circuits.svg','hardware/electrical/diagrams/equipment-terminals.svg',
  'hardware/electrical/diagrams/system-wiring.pdf','hardware/electrical/diagrams/equipment-wiring.pdf']);
+// Keep the original attachments beside their source notes, including relative links.
+async function includeDirectory(directory){
+ for(const entry of await readdir(resolve(root,directory),{withFileTypes:true})){
+  const path=`${directory}/${entry.name}`;
+  if(entry.isDirectory())await includeDirectory(path);
+  else if(entry.isFile())files.add(path);
+ }
+}
+for(const directory of ['hardware/electrical/references','hardware/pcb/esc-adapter'])await includeDirectory(directory);
 for(const file of files){const out=resolve(site,'public/reference',file);await mkdir(dirname(out),{recursive:true});await copyFile(resolve(root,file),out);}
 const notices=await Promise.all(['@sparkjsdev/spark','three'].map(async name=>`${name}\n\n${await readFile(resolve(site,'node_modules',name,'LICENSE'),'utf8')}`));
 await writeFile(resolve(site,'public/third-party-notices.txt'),notices.join('\n\n--------------------\n\n'));

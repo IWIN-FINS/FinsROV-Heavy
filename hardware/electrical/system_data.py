@@ -26,6 +26,14 @@ SOURCES = {
     "ADAPTER": "hardware/pcb/esc-adapter/README.zh-CN.md",
     "ADAPTER_FILES": "hardware/pcb/esc-adapter/manifest.json",
     "PWR": "docs/build/03-power-board.zh-CN.md",
+    "PPWR": "hardware/electrical/references/power-distribution/README.zh-CN.md",
+    "PPLC": "hardware/electrical/references/plc/README.zh-CN.md",
+    "P485": "hardware/electrical/references/rs485/README.zh-CN.md",
+    "PPRS": "hardware/electrical/references/pressure-rs485/README.zh-CN.md",
+    "PLGT": "hardware/electrical/references/lighting/README.zh-CN.md",
+    "PIMU": "hardware/electrical/references/imu/README.zh-CN.md",
+    "PNX": "hardware/electrical/references/nx-wiring/README.zh-CN.md",
+    "PESC": "hardware/electrical/references/motor-esc/README.zh-CN.md",
 }
 
 # Fields: ID, harness, signal, from, to, evidence status, source IDs, remaining work.
@@ -37,25 +45,38 @@ def add(harness, signal, origin, destination, status, sources, missing):
 add("H-SYS-PWR", "放电回路", "BAT-01 单个 LCB60 放电口及匹配插头", "J-BAT-PWR：1/2 正、3/4 负；各同极性两线剥开拧合后焊至插头对应极", "功能确认", "AUTH;BAT", "插头型号/焊接工艺、每芯电流与端面方向待核；未做导通测试；无需并联两个放电口")
 add("H-SYS-PWR", "主供电", "J-BAT-PWR：1/2 电池正，3/4 电池负", "P-PWR 设备舱电源穿舱位置", "功能确认", "AUTH;BAT;EQ", "外缆端面方向、线径、长度及密封件待核；标注 24V 均为电池直供，随电量变化")
 add("H-SYS-PWR", "保护板输入", "P-PWR", "EC-07 输入端待核", "待核", "PWR;EQ", "输入/输出端名称、极性和实际连接路径")
-for key, label in [("ESC1", "四合一电调 1"), ("ESC2", "四合一电调 2"), ("NX", "NX 载板 XT30"), ("MCU", "RoboMaster A 供电端"), ("PRS", "四只水压计 24V/GND"), ("EXT", "两只云台舵机 24V/GND"), ("LGT", "三只灯 24V/GND"), ("PLC", "舱端 PLC 电源")]:
+for key, label in [("ESC1", "四合一电调 1"), ("ESC2", "四合一电调 2"), ("NX", "NX 载板 XT30"), ("MCU", "RoboMaster A 供电端"), ("PRS", "四只水压计 12V/GND"), ("EXT", "两只云台舵机 24V/GND"), ("LGT", "三只灯 24V/GND"), ("PLC", "舱端 PLC 电源")]:
     direct = key in {"PRS", "EXT", "LGT"}
-    origin = "EC-07 电源控制板直接取电（电池直供，非稳压 24V）" if key=="PRS" else "电池直供（图纸 24V 标签；16.8–25.2 V）" if direct else "舱内供电分配待核"
-    missing = "EC-07 板端针号、返回线、支路保护与负载适配范围待核" if key=="PRS" else "经过 EC-07 的保护路径、支路保护、返回线、端子和负载适配范围待核；不表示已验证耐压" if direct else "实际来源/保护路径、支路保护、返回线、端子和负载额定值待核"
-    add(f"H-SYS-P-{key}", "负载供电", origin, label, "功能确认" if direct else "待核", "AUTH;BAT;EQ;PWR" if direct else "EQ;PWR", missing)
+    origin = "RoboMaster A 板 12V 输出" if key=="PRS" else "电池直供（图纸 24V 标签；16.8–25.2 V）" if direct else "舱内供电分配待核"
+    missing = "A 板 12V 输出连接器与针号、返回线、支路保护和额定电流待核" if key=="PRS" else "经过 EC-07 的保护路径、支路保护、返回线、端子和负载适配范围待核；不表示已验证耐压" if direct else "实际来源/保护路径、支路保护、返回线、端子和负载额定值待核"
+    photos = {
+        "ESC1": ("分电板 → 独立 12AWG / XT60", "PPWR", "分电板是否即 EC-07、板端正负极、支路保护、线长及温升待核"),
+        "ESC2": ("分电板 → 独立 12AWG / XT60", "PPWR", "分电板是否即 EC-07、板端正负极、支路保护、线长及温升待核"),
+        "NX": ("三灯供电端子组分支（6S 电池直供）", "PPWR;PLGT;PNX", "正负端子、线径、保护及端子额定值待核；不得接到 PWM"),
+        "MCU": ("实物分电板经 XT30", "PPWR", "分电板是否即 EC-07、板端正负极、保护与 A 板接口版本待核"),
+        "PRS": (origin, "PPRS", missing),
+        "LGT": ("实物分电板 → 三灯与 NX 共用正负端子组（6S 电池直供）", "PPWR;PLGT", "正负组各 4P 互联；实际端子、保护、线径和电流容量待核"),
+        "PLC": ("A 板中间 XT30 供电接口提供 12V → PLC 1.25 插座", "PPLC", "具体 XT30 选择、正负极、1.25 插座针号及支路保护待核"),
+    }
+    if key in photos:
+        origin,source,missing=photos[key]
+        add(f"H-SYS-P-{key}", "负载供电", origin, label, "功能确认", f"AUTH;EQ;{source}", missing)
+    else:
+        add(f"H-SYS-P-{key}", "负载供电", origin, label, "功能确认" if direct else "待核", "AUTH;BAT;EQ;PWR" if direct else "EQ;PWR", missing)
 add("H-SYS-NX", "MCU TX → NX RX", "MCU USART3 TX / PD8", "NX U1 RX / 手册针 1", "逻辑核对", "UART;JET;NX", "MCU 板端插座针号、载板实装版及视图核对")
 add("H-SYS-NX", "NX TX → MCU RX", "NX U1 TX / 手册针 2", "MCU USART3 RX / PD9", "逻辑核对", "UART;JET;NX", "MCU 板端插座针号、载板实装版及视图核对")
 add("H-SYS-NX", "串口参考地", "NX U1 GND / 手册针 3", "MCU 串口 GND", "逻辑核对", "JET;NX", "MCU 板端 GND 针号；不扩展为外壳/CAN 接地结论")
-add("H-SYS-IMU", "IMU 数据", "H30 TX（设备针号待核）", "MCU UART7 RX / PE7", "源码推导", "TASK;UART", "实装 H30 型号、电平、供电、物理针号和线束")
-add("H-SYS-PRS", "压力串口 TX/RX", "MCU UART8 TX PE1 / RX PE0", "串口转 RS-485 模块 → 20P → 四只压力计", "功能确认", "AUTH;TASK;UART", "转换模块型号、电平、方向控制和物理端子待核；PE0/PE1 不是 485A/485B")
+add("H-SYS-IMU", "IMU 数据", "H30 TX（设备针号待核）", "MCU UART7 RX / PE7", "功能确认", "AUTH;TASK;UART", "作者确认实装接 UART7；H30 型号、电平、供电、物理针号和线束待核")
+add("H-SYS-PRS", "压力串口 TX/RX", "MCU UART8 TX PE1 / RX PE0", "串口转 RS-485 模块（作者确认 RX/RX、TX/TX，5V）→ 20P → 四只压力计", "功能确认", "AUTH;TASK;UART;P485", "该模块原机接法仍需丝印与导通核对；型号、5V 取电点、电平、方向控制和物理针号待核；GPIO 不是 A/B")
 for label, address in [("LF", "0x01"), ("LB", "0x02"), ("RB", "0x03"), ("RF", "0x04")]:
-    for pin, signal in [(1,"24V"),(2,"GND"),(3,"485A"),(4,"485B")]:
+    for pin, signal in [(1,"12V"),(2,"GND"),(3,"485A"),(4,"485B")]:
         add(f"H-SYS-PRS-{label}", signal, f"J-PRS-{label}:{pin}", f"水压计 {address} 的 {signal} 引线；20P 中对应信号的 4P 组", "功能确认", "AUTH;EQ", "同信号 4P 用一件 4P 互联短接件；各信号组隔离；20P 顺序按布线记录；传感器线色、端面方向及线径/长度待核")
 for label in ["L", "R"]:
     for pin, signal in [(1,"24V"),(2,"GND"),(3,"485A"),(4,"485B")]:
         add(f"H-SYS-EXT-{label}", signal, f"J-EXT-{label}:{pin}", f"云台舵机的 {signal} 引线", "功能确认", "AUTH;EQ", "24V 为电池直供；两轴对应、舵机适配电压/型号/地址、RS-485 分组/端子与线束待核")
 for label in ["LF", "GM", "RF"]:
     for pin, signal in [(1,"24V"),(2,"GND"),(3,"PWM")]:
-        add(f"H-SYS-LGT-{label}", signal, f"J-LGT-{label}:{pin}", f"补光灯的 {signal} 引线；18P 中对应信号的 3P 分配", "功能确认", "AUTH;EQ", "24V 为电池直供；三路 PWM 分别接独立通道，禁止短接；LF/GM/RF 与 L1/2/3 对应、电平、18P 位置及电源组连接工艺待核")
+        add(f"H-SYS-LGT-{label}", signal, f"J-LGT-{label}:{pin}", f"补光灯的 {signal} 引线；18P 中电源组各 4P、PWM 3P", "功能确认", "AUTH;EQ", "24V 为电池直供；三灯与 NX 共用正负端子组；三路 PWM 分别接独立通道，禁止短接；LF/GM/RF 与 L1/2/3 对应待核")
 for pin, signal, batpin in [(1,"CAN_H",3),(2,"CAN_L",4)]:
     add("H-SYS-CAN", signal, f"J-BAT-SVC:{batpin}", f"J-CAN:{pin}", "功能确认", "BAT;EQ", "实际外缆/端面视图、终端、参考地与支线长度")
 add("H-SYS-CAN-IN", "CAN_H / CAN_L", "J-CAN:1/2；20P 中 CAN 的两个独立位置", "舱内 CAN 控制器待核", "待核", "AUTH;EQ", "CAN_H/L 不短接；20P 顺序按布线记录；控制器、波特率与终端待核；不能默认接 NX 或 MCU")
@@ -88,13 +109,13 @@ for name, channel, gpio, tim in [("L1",10,"PH11","TIM5_CH2"),("L2",11,"PH12","TI
 
 # These are allocation groups, not numbered terminal positions or connector pins.
 TERMINALS = []
-for signal in ["24V", "GND", "485A", "485B"]:
-    TERMINALS.append([f"T-20-{signal}", "20P 压力转接", signal, 4, "同信号 4P 由一件 4P 互联短接件连接；四组相互独立", "无固定顺序，按布线安排并记录；不是针号", "AUTH;EQ", "未导通验证；EC-07 直接取电，电池直供 16.8–25.2 V" if signal=="24V" else "未导通验证；仅连接本组同信号，禁止跨组短接"])
+for signal in ["12V", "GND", "485A", "485B"]:
+    TERMINALS.append([f"T-20-{signal}", "20P 压力转接", signal, 4, "同信号 4P 由一件 4P 互联短接件连接；四组相互独立", "无固定顺序，按布线安排并记录；不是针号", "AUTH;EQ", "未导通验证；A 板提供 12V，具体输出接口和保护待核" if signal=="12V" else "未导通验证；仅连接本组同信号，禁止跨组短接"])
 for signal, pair in [("PLC", "PLC_L1 / PLC_L2"), ("CAN", "CAN_H / CAN_L")]:
     TERMINALS.append([f"T-20-{signal}", "20P 压力转接", pair, 2, "两根不同信号各占一位置，禁止互相短接", "无固定顺序，按布线安排并记录；不是针号", "AUTH;EQ", "未导通验证；板端端子与总线配置另行核验"])
 for signal in ["24V", "GND", "PWM"]:
-    TERMINALS.append([f"T-18-{signal}", "18P 灯转接", signal, 3, "三路 PWM 各接独立通道 L1/L2/L3，禁止短接" if signal=="PWM" else "只确认功能分配；组内连接工艺未确认", "物理端子位置待记录；不是针号", "AUTH;EQ", "未导通验证；24V 为电池直供 16.8–25.2 V" if signal=="24V" else "未导通验证；灯具端定义及各路对应待核"])
-TERMINALS.append(["T-18-FREE", "18P 灯转接", "自由分配", 9, "未指定连接，不假定已接线或已短接", "由复刻者安排并记录；不是针号", "AUTH;EQ", "实际用途需实物补录；未导通验证"])
+    TERMINALS.append([f"T-18-{signal}", "18P 灯转接", signal, 3 if signal=="PWM" else 4, "三路 PWM 各接独立通道 L1/L2/L3，禁止短接" if signal=="PWM" else "三灯与 NX 分支使用一件 4P 短接端子", "物理端子位置待记录；不是针号", "AUTH;EQ", "未导通验证；24V 为电池直供 16.8–25.2 V" if signal=="24V" else "未导通验证；灯具端定义及各路对应待核"])
+TERMINALS.append(["T-18-FREE", "18P 灯转接", "自由分配", 7, "未指定连接，不假定已接线或已短接", "由复刻者安排并记录；不是针号", "AUTH;EQ", "实际用途需实物补录；未导通验证"])
 
 HEADERS = {
     "connections": ["连接编号","线束编号","信号","起点","终点","依据状态","来源编号","尚缺信息"],

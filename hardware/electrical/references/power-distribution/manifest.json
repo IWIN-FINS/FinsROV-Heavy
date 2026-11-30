@@ -1,0 +1,36 @@
+{
+  "received": "2026-11-30",
+  "source": "作者提供的分电板以及各设备供电文件夹",
+  "files": [
+    {
+      "file": "3个补光灯的供电线一端连接接线端子一端连接分电板.jpeg",
+      "bytes": 2150103,
+      "sha256": "faf4da86fc394726ee1b388b2dc4e470389ba9a30aab0dedffc3be0ec8772732"
+    },
+    {
+      "file": "电调供电-通过12AWG硅胶线XT60供电-每个电调独立占有一个电源线-这里有一个电调的线因为焊短了所以有延长.jpeg",
+      "bytes": 2980576,
+      "sha256": "f6490ff3bc79d0b1e3026daac40896f5410eadf46c5d48889c1acff6d8532b15"
+    },
+    {
+      "file": "分电板接线-1.jpeg",
+      "bytes": 1871884,
+      "sha256": "bb5f8f3f7f2796b7103c0c1883e36e9da297cb5f9fc7d2a5153984fad13e3153"
+    },
+    {
+      "file": "分电板接线-2.jpeg",
+      "bytes": 2196332,
+      "sha256": "bc9a07d7d75645553393b7e0ed64eb54c7d14104e45f13ca3e665c9f2e2396c8"
+    },
+    {
+      "file": "分电板直接通过XT30供电A板.jpeg",
+      "bytes": 2196332,
+      "sha256": "bc9a07d7d75645553393b7e0ed64eb54c7d14104e45f13ca3e665c9f2e2396c8"
+    },
+    {
+      "file": "NX的供电线从3个补光灯的接线端子上分出.jpeg",
+      "bytes": 2836019,
+      "sha256": "462e92809f47977ffd61a587bbe6d1940fff0e9cefc886389472cf7a5caef539"
+    }
+  ]
+}

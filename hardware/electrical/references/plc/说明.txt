@@ -1,0 +1,3 @@
+PLC换成了这家https://item.taobao.com/item.htm?id=926792704040&mi_id=0000AGRWXAenpZf0rTAvDhctHLvGFdRSz248sMNEC_z_B78&spm=tbpc.boughtlist.suborder_itemtitle.1.78762e8dBTOu2a&sku_properties=-2%3A-2
+
+供电和网线都从那个1.25插座取，网线的接法直接就参照百兆网RJ45定义即可，供电需要12V，从ROBOMASTER A开发板的中间三个XT30接口上取。
