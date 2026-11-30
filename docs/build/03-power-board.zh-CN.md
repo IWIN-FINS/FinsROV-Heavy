@@ -22,6 +22,8 @@ GitHub 文件页不会直接运行交互式 HTML；使用 **Download raw file** 
 
 使用[EC-07 版本核对单](../../hardware/pcb/assembly/revision-checklist.zh-CN.md)记录 PCB、Gerber、装联数据和 R12 的对应关系。输入输出端、各路负载及返回线见[系统供电核验图](../../hardware/electrical/system-wiring.zh-CN.md#供电总图)。作者已确认原称“24V”的供电均为电池直供，随电量波动；EC-07 的具体接入路径、限流和线径仍待补，不将其画成 24V 稳压器。
 
+作者新增的[分电板与设备供电照片](../../hardware/electrical/references/power-distribution/README.zh-CN.md)记录了 A 板 XT30、两块电调各自的 12 AWG/XT60 供电线，以及灯端子到 NX 的供电分支。照片中的“分电板”与本章 `EC-07` 的板号对应尚未确认；接线时仍需核对板端输入输出、正负极和支路保护。
+
 ![原教程圈出的 R12 位置](../assets/power/image_01.png)
 
 ## 焊接顺序

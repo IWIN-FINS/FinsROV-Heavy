@@ -1,0 +1,16 @@
+{
+  "source": "作者提供的 IMU 文件夹",
+  "received": "2026-11-30",
+  "files": [
+    {
+      "sha256": "b924067bd53a0608b94a96e6af0f33615e1669ab7a738219c20c1bf893fdfefd",
+      "file": "IMG_20261130_170816.jpeg",
+      "bytes": 2790105
+    },
+    {
+      "sha256": "1d3a3e998a5ea1825dac7207f9a9705ceec5b581a93d083d450cd3f993a3b9d6",
+      "file": "IMU说明.txt",
+      "bytes": 20
+    }
+  ]
+}

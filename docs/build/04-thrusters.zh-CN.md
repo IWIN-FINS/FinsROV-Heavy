@@ -6,6 +6,8 @@
 
 ## 1. 对照舱外线号
 
+[作者 2026-11-30 补充的电机编号、穿舱位置及对插板标注照片](../../hardware/electrical/references/motor-esc/README.zh-CN.md)按原件保存。照片中的红字为电机 M1–M8 编号，不是插针序号。
+
 | 整机上的编号 | 电机端穿舱线缆编号 |
 | --- | --- |
 | ![整机电机位置](../assets/design/image_02.jpg) | ![电机端线缆编号](../assets/design/image_03.jpg) |
@@ -15,6 +17,10 @@
 ## 2. 连接两块四合一电调
 
 靠近 RoboMaster A 主控板的一块为 **电调 1**，靠外侧的一块为 **电调 2**。以下焊盘号来自原设计记录；最后一列为当前 `SUB` 的 DShot 通道索引，与焊盘号含义不同。
+
+作者补充确认：**电调 1 接 M2/M3/M6/M7（垂直电机），电调 2 接 M1/M4/M5/M8（水平电机）**，与下表原有映射一致。原机使用两种不同型号的电调，因此按水平与垂直电机分组；两块若采用相同型号，作者说明无需因型号差异维持这个分组。变更实接分组时仍要逐路核对线束、固件映射和旋向。
+
+[供电实物照片](../../hardware/electrical/references/power-distribution/README.zh-CN.md)另说明两块电调各有一条独立的 12 AWG 硅胶电源线，使用 XT60；其中一条原机线因焊短而延长。分电板端连接位置、极性和支路保护尚需逐端核对。
 
 | 物理电机号 | 四合一电调 | 该电调电机焊盘号 | SUB 的 DShot 通道 |
 | --- | --- | --- | --- |
@@ -28,6 +34,8 @@
 | M8 | 2 | 4 | 1 |
 
 固件对应位置：[TaskSUB.cpp](../../firmware/SUB/Interface/Examples/TaskSUB.cpp)。不要将焊盘号直接填入固件通道映射。
+
+作者在同批[说明原件](../../hardware/electrical/references/motor-esc/说明.txt)中指定目标旋向：**M1、M3、M7、M8 逆时针；M2、M4、M5、M6 顺时针**。旋向按作者原文记录，实装后须在约定观察方向下逐台验证；照片及文字没有给出这一观察方向。
 
 [系统 MCU 对照表](../../hardware/electrical/mcu-signal-map.csv)进一步追踪到 SUB 的 MCU 引脚：M1–M8 依次为 **PI6、PA1、PA3、PI5、PI7、PA2、PA0、PI2**。这是任务映射与 BSP GPIO 数组的源码结果，不是 A 板接插件针号。DShot 索引与 PWM 索引不同；EC-08/09 对插板及信号地仍需逐针核查。完整对应见[系统通信图](../../hardware/electrical/diagrams/system-signals.svg)。
 

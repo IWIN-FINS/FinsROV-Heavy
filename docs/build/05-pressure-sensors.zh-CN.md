@@ -6,11 +6,11 @@
 
 ## 参数表
 
-四个水压计的设备舱插座均为 **00W4PIN**，作者确认 `1=24V、2=GND、3=485A、4=485B`。这里的 24V 为电池直供、随电量波动。位置和接口编号见[设备舱接线](../../hardware/electrical/equipment-wiring.zh-CN.md)，脚号不表示端面排列。
+四个水压计的设备舱插座均为 **00W4PIN**，作者 2026-11-30 根据[新端子标注照片](../../hardware/electrical/references/pressure-rs485/README.zh-CN.md)更正为 `1=12V、2=GND、3=485A、4=485B`；**12V 来自 RoboMaster A 板**，旧版“24V 电池直供”记录作废。位置和接口编号见[设备舱接线](../../hardware/electrical/equipment-wiring.zh-CN.md)，脚号不表示端面排列。
 
-舱内用 **20P 接线端子**转接四只水压计的插座与供电、信号线：24V、GND、485A、485B 各占 4P，同一信号的四位分别用一个[4P 互联短接件](https://item.taobao.com/item.htm?id=720074181347)连通，共四组，组间不连通。剩余四位由 PLC 两线和电池 CAN 两线占用，两条差分线不能彼此短接。作者明确端子顺序没有固定要求，复刻者按布线方便分组并记录实际分配，四只压力计的 ID 不得冲突。
+舱内用 **20P 接线端子**转接四只水压计的插座与供电、信号线：12V、GND、485A、485B 各占 4P，同一信号的四位分别用一个[4P 互联短接件](https://item.taobao.com/item.htm?id=720074181347)连通，共四组，组间不连通。剩余四位由 PLC 两线和电池 CAN 两线占用，两条差分线不能彼此短接。作者明确端子顺序没有固定要求，复刻者按布线方便分组并记录实际分配，四只压力计的 ID 不得冲突。
 
-压力计电源由 **EC-07 电源控制板**直接引入 20P。作者确认通信路径为 **A 板串口 → 串口转 RS-485 → 20P → 四只压力计**。SUB 源码的四个压力实例共用 UART8，MCU 配置为 **PE1=TX、PE0=RX**，详见[系统接线说明](../../hardware/electrical/system-wiring.zh-CN.md#传感器灯光与辅助接口)。TX/RX 不能直接当作 RS-485 的 A/B；转换模块型号、供电、方向控制、板端针号和终端电阻仍需记录，压力总线不自动与云台总线合并。
+压力计 12V 电源由 **RoboMaster A 板**引入 20P；A 板供电输出的具体接口及针号待核。作者确认通信路径为 **A 板 UART8 → 串口转 RS-485 → 20P → 四只压力计**。新增[模块照片与说明](../../hardware/electrical/references/rs485/README.zh-CN.md)指出这块模块用 5 V，原接法为 RX 对 RX、TX 对 TX。SUB 源码的四个压力实例共用 UART8，MCU 配置为 **PE1=TX、PE0=RX**，详见[系统接线说明](../../hardware/electrical/system-wiring.zh-CN.md#传感器灯光与辅助接口)。TX/RX 不能直接当作 RS-485 的 A/B；转换模块型号、5 V 来源、方向控制、板端针号和终端电阻仍需记录，压力总线不自动与云台总线合并。
 
 | 参数 | 本机配置 |
 | --- | --- |

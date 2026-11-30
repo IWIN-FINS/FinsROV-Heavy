@@ -1,0 +1,21 @@
+{
+  "received": "2026-11-30",
+  "source": "作者提供的 PLC 文件夹",
+  "files": [
+    {
+      "file": "说明.txt",
+      "bytes": 380,
+      "sha256": "62abad369eafe6c86ec1e6cc3809c82bc61b02646b58b625ddf0effc866aa3e3"
+    },
+    {
+      "file": "IMG_20261130_170130.jpeg",
+      "bytes": 2980576,
+      "sha256": "f6490ff3bc79d0b1e3026daac40896f5410eadf46c5d48889c1acff6d8532b15"
+    },
+    {
+      "file": "IMG_20261130_170233.jpeg",
+      "bytes": 3319580,
+      "sha256": "d7afba91665d0f3c98e0ce53b75bd9b1c50bd46740befafbda315142f62e4791"
+    }
+  ]
+}

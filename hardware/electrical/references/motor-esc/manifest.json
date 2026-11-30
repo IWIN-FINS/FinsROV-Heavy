@@ -1,0 +1,56 @@
+{
+  "received": "2026-11-30",
+  "source": "作者提供的电机编号和电调对插板编号文件夹",
+  "files": [
+    {
+      "file": "电机编号俯视图.jpg",
+      "bytes": 178087,
+      "sha256": "0e5634abc39fd49f5bc5581e4e9e813c1115643adad74e07c04e262f998a7261"
+    },
+    {
+      "file": "电机侧开孔和编号匹配.jpg",
+      "bytes": 108657,
+      "sha256": "c9190ef24535c29443484ca81034ed628e23213145328a812160bda36877eaf7"
+    },
+    {
+      "file": "对插板插座侧编号-1.jpeg",
+      "bytes": 1107170,
+      "sha256": "f9f99cd4d06e24bb1ed9ed49fc3c8be11d7ab9f1f929d78de4ab67e86f0de684"
+    },
+    {
+      "file": "对插板插座侧编号.jpeg",
+      "bytes": 1198092,
+      "sha256": "e3ea031a215256a6092629ddedd3044c7fcc322d6d87b7676babfa5c74f60b3b"
+    },
+    {
+      "file": "对插板电调侧 (2).jpeg",
+      "bytes": 3160294,
+      "sha256": "c3c1cd18d4bd369e043241c35dae6e53f776978119d3e26a7192afb5c96fe3a0"
+    },
+    {
+      "file": "对插板电调侧-侧视图.jpeg",
+      "bytes": 2229681,
+      "sha256": "2c722d91751c0ac665ef3c17bb315bd1c18ca20b9b7a62fa047b665aacfa5e6c"
+    },
+    {
+      "file": "对插板电调侧.jpeg",
+      "bytes": 3332295,
+      "sha256": "81dcfa0d30ac5deb259811c2297b2726084c4f6b745960e6cd9c4bb9e2b0adda"
+    },
+    {
+      "file": "对插板电调侧编号.jpeg",
+      "bytes": 1854494,
+      "sha256": "b864281867a70f3087e1dd02a64addc1af83c752c61b770f57d6202d691a5221"
+    },
+    {
+      "file": "设备侧开孔.png",
+      "bytes": 289406,
+      "sha256": "43185199eb7b448f55c2a58ec98140304788b100317117330ea00079bcdc615d"
+    },
+    {
+      "file": "说明.txt",
+      "bytes": 401,
+      "sha256": "5129958dddabff06e959db23d50bcbc1c96f0d230a2d492923684dd6b6481bf1"
+    }
+  ]
+}

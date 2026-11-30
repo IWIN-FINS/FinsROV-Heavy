@@ -9,12 +9,12 @@ H-SYS-P-EXT,负载供电,待测,待测,待定义,待记录,未进行导通/上�
 H-SYS-P-LGT,负载供电,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;BAT;EQ;PWR
 H-SYS-P-PLC,负载供电,待测,待测,待定义,待记录,未进行导通/上电验证,EQ;PWR
 H-SYS-NX,MCU TX → NX RX; NX TX → MCU RX; 串口参考地,待测,待测,待定义,待记录,未进行导通/上电验证,JET;NX;UART
-H-SYS-IMU,IMU 数据,待测,待测,待定义,待记录,未进行导通/上电验证,TASK;UART
+H-SYS-IMU,IMU 数据,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;TASK;UART
 H-SYS-PRS,压力串口 TX/RX,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;TASK;UART
-H-SYS-PRS-LF,24V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
-H-SYS-PRS-LB,24V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
-H-SYS-PRS-RB,24V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
-H-SYS-PRS-RF,24V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
+H-SYS-PRS-LF,12V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
+H-SYS-PRS-LB,12V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
+H-SYS-PRS-RB,12V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
+H-SYS-PRS-RF,12V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
 H-SYS-EXT-L,24V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
 H-SYS-EXT-R,24V; GND; 485A; 485B,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ
 H-SYS-LGT-LF,24V; GND; PWM,待测,待测,待定义,待记录,未进行导通/上电验证,AUTH;EQ

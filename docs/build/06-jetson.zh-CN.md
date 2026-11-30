@@ -37,6 +37,8 @@ ping 192.168.0.2
 
 相机接载板 USB-C。原实装串口为载板最下方的 U1，对应 `/dev/ttyTHS1`；具体引脚须对照手中载板版本的说明书。
 
+[2026-11-30 NX 载板实物标注照片](../../hardware/electrical/references/nx-wiring/README.zh-CN.md)标出有线网络、供电、串口和相机接口位置。原图 `ETH-NET` 可简写为 `ETH`，`POWER` 可明确为 `PWR IN`，`UART` 可标为 `U1 UART`，`CAM` 可标为 `USB-C CAM`；原图按字节保留，接口针号仍需按载板版本核对。
+
 Jetson 连接 RoboMaster A 的 **UART3**。GH1.25 四针线中去掉 **5 V 供电线**，只保留信号和公共地：
 
 | Jetson | RoboMaster A |
