@@ -41,6 +41,8 @@ The LM5069 board provides soft start and overcurrent protection. The author conf
 
 [Open the EasyEDA project](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban) · [Download PCB fabrication files](hardware/pcb/PowerBoard.zip?raw=true) · [Assembly guide and interactive BOM](docs/build/03-power-board.zh-CN.md)
 
+[All PCB files](hardware/pcb/README.md) · [ESC adapter fabrication archives and board-local nets](hardware/pcb/esc-adapter/README.zh-CN.md). The original exports were archived on 2026-11-30; fabrication settings, installed revision, assembly and mating pinout remain unverified.
+
 ## Embedded firmware
 
 **SUB is the default firmware for joystick operation.** The inertial-odometry and MAVLink integration versions remain optional experimental configurations.

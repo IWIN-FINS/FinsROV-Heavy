@@ -2,8 +2,8 @@
 <rect x="0" y="0" width="1600" height="1131" rx="8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
 <text x="50" y="60" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32">FinsROV-Heavy</text>
 <text x="50" y="108" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26">通信与执行端对照 / Communications and actuators</text>
-<text x="1260" y="60" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">SYS-01 Rev B</text>
-<text x="1260" y="93" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">2026-11-18</text>
+<text x="1260" y="60" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">SYS-01 Rev C</text>
+<text x="1260" y="93" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">2026-11-30</text>
 <polyline points="50,135 1550,135" fill="none" stroke="#B9C7D4" stroke-width="1"/>
 <text x="50" y="1092" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">来源及连接编号：system-wiring.json / system-connections.csv；未进行实机导通、上电或通信验证。</text>
 <text x="1460" y="1092" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">2 / 3</text>
@@ -40,7 +40,7 @@
 <text x="1068" y="529" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">扩展两口均为 24V/GND/485A/485B</text>
 <text x="1068" y="558" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">灯 L1/2/3：PWM10/11/12；独立接线</text>
 <text x="1068" y="587" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">三路 PWM 禁止短接；空间对应待核</text>
-<text x="50" y="663" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19">八路执行链：来自现有面板定义、实装记录与 SUB 源码；EC-08/09 中间针脚仍待补。</text>
+<text x="50" y="663" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19">八路执行链：来自现有面板定义、实装记录与 SUB 源码；EC-08/09 板内网表已归档，跨板针序待核。</text>
 <rect x="50" y="685" width="1500" height="42" rx="8" fill="#203047" stroke="#203047" stroke-width="1.5"/>
 <text x="70" y="713" fill="#FFFFFF" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">推进器</text>
 <text x="260" y="713" fill="#FFFFFF" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">ESC</text>
@@ -56,7 +56,7 @@
 <text x="650" y="751" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">3</text>
 <text x="850" y="751" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PI6</text>
 <text x="1080" y="751" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M01</text>
-<text x="1335" y="751" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="751" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <rect x="50" y="762" width="1500" height="35" rx="8" fill="#FFFFFF" stroke="#E6ECF1" stroke-width="1.5"/>
 <text x="70" y="786" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">M2</text>
 <text x="260" y="786" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">1</text>
@@ -64,7 +64,7 @@
 <text x="650" y="786" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">7</text>
 <text x="850" y="786" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PA1</text>
 <text x="1080" y="786" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M02</text>
-<text x="1335" y="786" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="786" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <rect x="50" y="797" width="1500" height="35" rx="8" fill="#F2F6FA" stroke="#E6ECF1" stroke-width="1.5"/>
 <text x="70" y="821" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">M3</text>
 <text x="260" y="821" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">1</text>
@@ -72,7 +72,7 @@
 <text x="650" y="821" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">5</text>
 <text x="850" y="821" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PA3</text>
 <text x="1080" y="821" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M03</text>
-<text x="1335" y="821" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="821" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <rect x="50" y="832" width="1500" height="35" rx="8" fill="#FFFFFF" stroke="#E6ECF1" stroke-width="1.5"/>
 <text x="70" y="856" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">M4</text>
 <text x="260" y="856" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">2</text>
@@ -80,7 +80,7 @@
 <text x="650" y="856" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">4</text>
 <text x="850" y="856" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PI5</text>
 <text x="1080" y="856" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M04</text>
-<text x="1335" y="856" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="856" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <rect x="50" y="867" width="1500" height="35" rx="8" fill="#F2F6FA" stroke="#E6ECF1" stroke-width="1.5"/>
 <text x="70" y="891" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">M5</text>
 <text x="260" y="891" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">2</text>
@@ -88,7 +88,7 @@
 <text x="650" y="891" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">2</text>
 <text x="850" y="891" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PI7</text>
 <text x="1080" y="891" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M05</text>
-<text x="1335" y="891" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="891" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <rect x="50" y="902" width="1500" height="35" rx="8" fill="#FFFFFF" stroke="#E6ECF1" stroke-width="1.5"/>
 <text x="70" y="926" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">M6</text>
 <text x="260" y="926" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">1</text>
@@ -96,7 +96,7 @@
 <text x="650" y="926" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">6</text>
 <text x="850" y="926" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PA2</text>
 <text x="1080" y="926" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M06</text>
-<text x="1335" y="926" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="926" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <rect x="50" y="937" width="1500" height="35" rx="8" fill="#F2F6FA" stroke="#E6ECF1" stroke-width="1.5"/>
 <text x="70" y="961" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">M7</text>
 <text x="260" y="961" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">1</text>
@@ -104,7 +104,7 @@
 <text x="650" y="961" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">8</text>
 <text x="850" y="961" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PA0</text>
 <text x="1080" y="961" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M07</text>
-<text x="1335" y="961" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="961" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <rect x="50" y="972" width="1500" height="35" rx="8" fill="#FFFFFF" stroke="#E6ECF1" stroke-width="1.5"/>
 <text x="70" y="996" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">M8</text>
 <text x="260" y="996" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">2</text>
@@ -112,6 +112,6 @@
 <text x="650" y="996" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">1</text>
 <text x="850" y="996" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">PI2</text>
 <text x="1080" y="996" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">J-M08</text>
-<text x="1335" y="996" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">EC-08/09 待核</text>
+<text x="1335" y="996" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">跨板针序待核</text>
 <text x="50" y="1043" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">三相线同组、不固定相序；实际旋向在电调中调整后核对。DShot 索引与 PWM 索引不是同一编号体系。</text>
 </svg>

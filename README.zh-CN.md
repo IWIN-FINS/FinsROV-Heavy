@@ -41,6 +41,8 @@ FinsROV-Heavy 是我们在水下惯性里程计实验中使用的开放式遥控
 
 [查看立创开源工程](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban) · [下载 PCB 制板文件](hardware/pcb/PowerBoard.zip?raw=true) · [焊接教程与交互式 BOM](docs/build/03-power-board.zh-CN.md)
 
+[全部 PCB 资料](hardware/pcb/README.md) · [两块电调对插板制板包、网络表与待核说明](hardware/pcb/esc-adapter/README.zh-CN.md)。2026-11-30 原包已归档；制板工艺、实装版本、装联及跨板针序仍待核。
+
 ## 嵌入式固件
 
 **默认复刻采用 SUB，仅以手柄操控为当前目标。** 惯性里程计与 MAVLink 集成版保留为可选实验版本，不纳入默认部署。

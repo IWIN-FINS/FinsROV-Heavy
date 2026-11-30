@@ -1,4 +1,4 @@
-"""Evidence-backed electrical register for SYS-01 Rev B.
+"""Evidence-backed electrical register for SYS-01 Rev C.
 
 Run from any directory. Generates JSON/CSV only; PDF and Excel consume the JSON.
 MCU pin mappings describe the SUB snapshot, never connector-face pin positions.
@@ -23,6 +23,8 @@ SOURCES = {
     "TIM": "firmware/SUB/BSP/Robomaster_A/Core/Src/tim.c",
     "LIGHT": "firmware/SUB/Devices/FillLight/SUBLAB_FillLight.hpp",
     "THR": "docs/build/04-thrusters.zh-CN.md",
+    "ADAPTER": "hardware/pcb/esc-adapter/README.zh-CN.md",
+    "ADAPTER_FILES": "hardware/pcb/esc-adapter/manifest.json",
     "PWR": "docs/build/03-power-board.zh-CN.md",
 }
 
@@ -68,8 +70,8 @@ add("H-SYS-DBG", "烧写", "J-DBG", "MCU 调试接口待核", "待核", "EQ", "�
 MOTORS = [(1,2,2,3,"PI6"),(2,1,2,7,"PA1"),(3,1,4,5,"PA3"),(4,2,1,4,"PI5"),
           (5,2,3,2,"PI7"),(6,1,3,6,"PA2"),(7,1,1,8,"PA0"),(8,2,4,1,"PI2")]
 for motor, esc, output, channel, gpio in MOTORS:
-    add(f"H-SYS-DS-M{motor}", f"DShot 通道 {channel}", f"MCU {gpio}", f"ESC{esc} 输出组 {output} 对应控制输入", "源码推导", "TASK;BOARD;THR", "电调输入端名称、转接板 EC-08/09 逐针网络和信号地")
-    add(f"H-SYS-M{motor:02}", "三相线（同组）", f"ESC{esc} 电机输出组 {output}", f"J-M{motor:02} → M{motor}", "功能确认", "EQ;THR", "转接板针脚、三根相线不固定相序、端面视图及裁线长度")
+    add(f"H-SYS-DS-M{motor}", f"DShot 通道 {channel}", f"MCU {gpio}", f"ESC{esc} 输出组 {output} 对应控制输入", "源码推导", "TASK;BOARD;THR", "电调输入端名称和信号地待核；EC-08/09 已有相线板内网络，不推定 DShot 经过对插板")
+    add(f"H-SYS-M{motor:02}", "三相线（同组）", f"ESC{esc} 电机输出组 {output}", f"J-M{motor:02} → M{motor}", "功能确认", "EQ;THR;ADAPTER;ADAPTER_FILES", "已归档两板板内设计网络；跨板配插与 ESC/J-M 对应、端面视图及线长待核；同组相线不固定相序")
 
 MCU = [
     ["NX 接收", "USART3 RX", "PD9", "NX U1 TX / 手册针 2", "默认 SUB 手柄：115200 / 8N1；实验快照 460800 仅参考", "AUTH;UART;UART_IO;JET;NX", "板端端子与实装载板待核"],
@@ -113,7 +115,7 @@ def build():
         rows = [r for r in CONNECTIONS if r[1] == key]
         harness.append([key, "; ".join(dict.fromkeys(r[2] for r in rows)), "待测", "待测", "待定义", "待记录", "未进行导通/上电验证", ";".join(sorted(set(s for r in rows for s in r[6].split(';'))))])
     return {
-        "revision":"SYS-01 Rev B", "date":"2026-11-18", "firmware_baseline":"SUB aebf944b803303c2d26dd1476c9a3496fb3a9a91；默认手柄控制",
+        "revision":"SYS-01 Rev C", "date":"2026-11-30", "firmware_baseline":"SUB aebf944b803303c2d26dd1476c9a3496fb3a9a91；默认手柄控制",
         "source_note":"逻辑图与核验台账，不是可直接裁线下单的定版线束图；源码引脚不等于连接器针号。",
         "sources": {k:source_record(v) for k,v in SOURCES.items()},
         "headers": HEADERS, "connections":CONNECTIONS,"mcu":MCU,"harness":harness,"motors":MOTORS,"terminals":TERMINALS,

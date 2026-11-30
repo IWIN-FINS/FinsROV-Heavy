@@ -1,0 +1,93 @@
+{
+  "source": "hardware/cad/舱内装配.step.zip",
+  "archive_sha256": "56cd4ea83a2c7a0fcbf646f39373a80e7938bc567c49a617086a3f5889b50cc2",
+  "member": "舱内装配.step",
+  "member_sha256": "d7c46d05ebe0c6245fa5b066b540d17c1e69134f4addb5efe2bedd5185b2cb6b",
+  "method": "Board solid local coordinates; LINE endpoints and trimmed CIRCLE extrema; no assembly transform or tolerance equivalence.",
+  "boards": [
+    {
+      "bom_id": "EC-08",
+      "assembly_product_definition": 3176855,
+      "board_product_definition": 3176856,
+      "shape_representation": 37090,
+      "manifold_solid_brep": 69385,
+      "edge_count": 252,
+      "vertex_bounds": {
+        "min_mm": [
+          -39.987379,
+          -19.987338,
+          0.0
+        ],
+        "max_mm": [
+          39.987381,
+          19.987341,
+          1.600028
+        ],
+        "size_mm": [
+          79.97476,
+          39.974679,
+          1.600028
+        ]
+      },
+      "edge_bounds": {
+        "min_mm": [
+          -39.987379,
+          -19.987338,
+          0.0
+        ],
+        "max_mm": [
+          39.987381,
+          19.987341,
+          1.600028
+        ],
+        "size_mm": [
+          79.97476,
+          39.974679,
+          1.600028
+        ]
+      }
+    },
+    {
+      "bom_id": "EC-09",
+      "assembly_product_definition": 3176883,
+      "board_product_definition": 3176884,
+      "shape_representation": 37093,
+      "manifold_solid_brep": 69388,
+      "edge_count": 234,
+      "vertex_bounds": {
+        "min_mm": [
+          -48.000003,
+          -37.258334,
+          0.0
+        ],
+        "max_mm": [
+          44.999997,
+          37.258334,
+          1.600051
+        ],
+        "size_mm": [
+          93.0,
+          74.516669,
+          1.600051
+        ]
+      },
+      "edge_bounds": {
+        "min_mm": [
+          -49.987305,
+          -37.764387,
+          0.0
+        ],
+        "max_mm": [
+          49.987305,
+          37.764387,
+          1.600051
+        ],
+        "size_mm": [
+          99.974611,
+          75.528775,
+          1.600051
+        ]
+      }
+    }
+  ]
+}

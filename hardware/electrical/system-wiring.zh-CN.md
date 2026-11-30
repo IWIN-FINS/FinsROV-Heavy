@@ -2,7 +2,7 @@
 
 [电气目录](README.zh-CN.md) · [三页 PDF](diagrams/system-wiring.pdf) · [连接与线束 Excel](system-wiring.xlsx) · [连接 CSV](system-connections.csv) · [MCU 对照 CSV](mcu-signal-map.csv) · [线束 CSV](system-harness.csv) · [端子分组 CSV](system-terminal-allocation.csv)
 
-版本 **SYS-01 Rev B，2026-11-18**。本资料把电池舱、设备舱面板、舱内板卡和固件接口连到同一份核验台账。本次按[作者确认记录](../../docs/development/author-confirmations.zh-CN.md)更新，保留 74 条连接、17 条 MCU 对照及 44 组线束编号，另增 10 组端子功能分配。现有资料仍不能直接用于全部线束裁线或确定整机供电额定值。
+版本 **SYS-01 Rev C，2026-11-30**。本次加入两块电调对插板制板归档和板内网络来源，跨板接线仍待核。本资料把电池舱、设备舱面板、舱内板卡和固件接口连到同一份核验台账。本次按[作者确认记录](../../docs/development/author-confirmations.zh-CN.md)更新，保留 74 条连接、17 条 MCU 对照及 44 组线束编号，另增 10 组端子功能分配。现有资料仍不能直接用于全部线束裁线或确定整机供电额定值。
 
 ## 依据如何读取
 
@@ -76,7 +76,7 @@
 
 八路 DShot 对应见[MCU 对照表](mcu-signal-map.csv)和图册第 2 页。映射由三个独立层次串联得到：实装电机/电调输出组 → `TaskSUB.cpp` 的 M1–M8 → `Robomaster_A.h` 的 DShot GPIO 数组。不要将 DShot 索引当成 PWM 索引。
 
-`EC-08/09` 对插公母板的逐针网络仍未获得。现阶段能确认每个电机接哪个电调输出组，但不能补猜对插板排针号。三相线须在同一输出组内，三针不固定相序；实际旋向由电调配置及桨叶布置共同核对。
+`EC-08/09` 的[原始制板包与板内设计网络](../pcb/esc-adapter/README.zh-CN.md)已归档，飞针导出各含 25 个板内网络；这不是实测报告。电调侧结构对应 EC-08，插头侧结构对应 EC-09，后者约 100 × 75.554 mm，旧 BOM 的顶点跨度已按 STEP 圆弧极值纠正；实装版本仍待核。两板之间 U 标号/针号配对、到 ESC 输出及 J-M 的映射仍待确认，不能直接把插头侧 M11…M83 网络名当作整机 M1…M8。三相线须在同一输出组内，三针不固定相序；实际旋向由电调配置及桨叶布置共同核对。
 
 ## 线束制作与验证记录
 
