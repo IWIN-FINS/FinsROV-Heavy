@@ -44,7 +44,7 @@ function connectionTable(d?:Device){const rows=connections(d);return `<div class
 function sourceLinks(d:Device){const sources=wiring.sources as Record<string,{path:string;url:string}>;return d.sources.filter(id=>sources[id]).map(id=>`<a class="source-link" href="${asset(sources[id].url)}" download><span>${e(id)}</span>${e(sources[id].path.split('/').at(-1))}<span aria-hidden="true">↓</span></a>`).join('');}
 function interfaceTable(d:Device){
  const terminal=d.id.startsWith('terminal-');
- const rows=terminal?wiring.terminals.filter(row=>row[1]===`${d.id.slice(9)}P`):wiring.mcu.filter(row=>d.id==='mcu'||(d.id==='nx'&&row[0].startsWith('NX'))||(d.id==='aux-board'&&row[0].startsWith('H30'))||(d.id==='rs485'&&row[1].includes('UART8')));
+ const rows=terminal?wiring.terminals.filter(row=>String(row[1]).startsWith(`${d.id.slice(9)}P`)):wiring.mcu.filter(row=>d.id==='mcu'||(d.id==='nx'&&row[0].startsWith('NX'))||(d.id==='aux-board'&&row[0].startsWith('H30'))||(d.id==='rs485'&&row[1].includes('UART8')));
  if(!rows.length)return '';
  const headers=terminal?wiring.terminalHeaders:wiring.mcuHeaders;
  return `<h3>接口对照</h3><div class="table-scroll"><table><thead><tr>${headers.map(h=>`<th>${e(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td>${e(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
