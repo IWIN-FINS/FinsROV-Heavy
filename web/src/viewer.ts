@@ -53,10 +53,6 @@ export class ModelViewer {
   renderer.domElement.tabIndex=0;
   this.host.prepend(renderer.domElement);
   this.spark=new SparkRenderer({renderer,enableLod:false});this.world.add(this.spark);
-  this.controls=new OrbitControls(this.camera,renderer.domElement);
-  this.controls.enableDamping=true;this.controls.dampingFactor=.09;
-  this.controls.addEventListener('start',()=>{this.transition=undefined;});
-  this.controls.addEventListener('end',()=>{window.setTimeout(()=>this.checkOcclusion(),120);});
   const canvas=renderer.domElement;
   canvas.addEventListener('pointerdown',event=>{
    this.pointers.add(event.pointerId);
@@ -93,6 +89,17 @@ export class ModelViewer {
   });
   this.resize();
  }
+ private configureControls(id:SceneId){
+  this.controls?.dispose();
+  this.transition=undefined;
+  // OrbitControls caches its orbit axis at construction. Set the scene's up
+  // direction first, and rebuild controls when switching reconstruction frames.
+  this.camera.up.copy(vec(scenes[id].up));
+  this.controls=new OrbitControls(this.camera,this.renderer!.domElement);
+  this.controls.enableDamping=true;this.controls.dampingFactor=.09;
+  this.controls.addEventListener('start',()=>{this.transition=undefined;});
+  this.controls.addEventListener('end',()=>{window.setTimeout(()=>this.checkOcclusion(),120);});
+ }
  private resize(){
   const width=this.host.clientWidth,height=this.host.clientHeight;
   if(!width||!height||!this.renderer)return;
@@ -107,7 +114,7 @@ export class ModelViewer {
   if(this.mesh){this.world.remove(this.mesh);this.mesh.dispose();this.mesh=undefined;}
   try{
    if(new URLSearchParams(location.search).has('fallback'))throw new Error('Fallback preview');
-   this.init();this.resize();this.fit(id);
+   this.init();this.resize();this.configureControls(id);this.fit(id);
    const response=await fetch(asset(scenes[id].asset),{signal:this.abort.signal});
    if(!response.ok)throw new Error(`HTTP ${response.status}`);
    const total=Number(response.headers.get('content-length'));let loaded=0;const chunks:Uint8Array[]=[];
