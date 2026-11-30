@@ -1,0 +1,32 @@
+[
+  {
+    "id": "robot",
+    "source": "build/gaussian-exterior/isolated/robot.ply",
+    "sourceSha256": "c57ceadf7dc13446db604d2f9a4ce0e7c4af41c0d0e805ffd5d86433a20c8ebe",
+    "sourceBytes": 40612177,
+    "asset": "models/robot.spz",
+    "sha256": "1a723806269c3a1a289bf6f719b66b879fa33e50263b3f72ac6265dae7be1fb4",
+    "bytes": 4921304,
+    "splats": 172079,
+    "shDegree": 3,
+    "fractionalBits": 16,
+    "spzVersion": 3,
+    "converter": "@sparkjsdev/spark 2.4.0",
+    "sourceChanged": false
+  },
+  {
+    "id": "equipment",
+    "source": "build/gaussian-equipment/isolated/equipment.ply",
+    "sourceSha256": "0b1f3489f773f7744908f46f684d296645d4232d0364708bc0008e3d9833b97b",
+    "sourceBytes": 72975585,
+    "asset": "models/equipment.spz",
+    "sha256": "8fa27bcd0847b1f8493a7fb097c4bdf14c5414074addb674776c9536e0200b8d",
+    "bytes": 8489654,
+    "splats": 309212,
+    "shDegree": 3,
+    "fractionalBits": 16,
+    "spzVersion": 3,
+    "converter": "@sparkjsdev/spark 2.4.0",
+    "sourceChanged": false
+  }
+]

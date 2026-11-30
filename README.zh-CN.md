@@ -8,6 +8,8 @@ FinsROV-Heavy 是我们在水下惯性里程计实验中使用的开放式遥控
 
 ## 制作教程
 
+[实物三维与接线指南](https://iwin-fins.github.io/FinsROV-Heavy/)：从整机进入设备舱，旋转查看布局，再访问设备接线详情。保留原台账编号与待核项；板卡定位随标注照片补充。[网站维护与部署说明](web/README.zh-CN.md)
+
 按 [图文制作教程](docs/README.zh-CN.md) 依次完成：备料 → 机架 → 电源板 → 推进器与电调 → 水压计 → 舱内试装 → Jetson → 联调 → 密封与配平。教程保留实装照片和原附件，并标明版本差异与尚未验证的步骤。
 
 [开始制作](docs/README.zh-CN.md) · [Jetson 脚本](software/jetson/README.md) · [后续开发与待补清单](docs/development/remaining-work.zh-CN.md)

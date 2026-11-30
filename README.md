@@ -8,6 +8,8 @@ FinsROV-Heavy is the open-frame remotely operated vehicle (ROV) used in our unde
 
 ## Build guide
 
+[Interactive 3D and wiring guide (Chinese)](https://iwin-fins.github.io/FinsROV-Heavy/): explore the vehicle and equipment enclosure, then open device wiring details with original connection IDs and evidence status. Unverified device locations await annotated photographs. [Website maintenance and deployment](web/README.zh-CN.md)
+
 Start with the [illustrated build tutorials](docs/README.md): parts → frame → power board → thrusters and ESCs → pressure sensors → enclosure trial assembly → Jetson → bring-up → sealing and trim. Detailed instructions are currently in Chinese, with original photographs and downloadable reference files. Unverified steps are identified explicitly.
 
 [Start building](docs/README.md) · [Jetson scripts](software/jetson/README.md) · [Remaining development work](docs/development/remaining-work.zh-CN.md)

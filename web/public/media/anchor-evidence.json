@@ -1,0 +1,102 @@
+[
+  {
+    "id": "nx",
+    "frame": "frame_000000.jpg",
+    "pixel": [
+      370,
+      628
+    ],
+    "source_gaussian": 224318,
+    "candidate_count": 192
+  },
+  {
+    "id": "mcu",
+    "frame": "frame_000900.jpg",
+    "pixel": [
+      390,
+      710
+    ],
+    "source_gaussian": 211636,
+    "candidate_count": 8
+  },
+  {
+    "id": "power",
+    "frame": "frame_000900.jpg",
+    "pixel": [
+      286,
+      376
+    ],
+    "source_gaussian": 24456,
+    "candidate_count": 107
+  },
+  {
+    "id": "esc-1",
+    "frame": "frame_000360.jpg",
+    "pixel": [
+      351,
+      817
+    ],
+    "source_gaussian": 163326,
+    "candidate_count": 323
+  },
+  {
+    "id": "esc-2",
+    "frame": "frame_000360.jpg",
+    "pixel": [
+      347,
+      972
+    ],
+    "source_gaussian": 150346,
+    "candidate_count": 84
+  },
+  {
+    "id": "rs485",
+    "frame": "frame_000900.jpg",
+    "pixel": [
+      286,
+      645
+    ],
+    "source_gaussian": 32301,
+    "candidate_count": 108
+  },
+  {
+    "id": "terminal-20",
+    "frame": "frame_000000.jpg",
+    "pixel": [
+      365,
+      449
+    ],
+    "source_gaussian": 110233,
+    "candidate_count": 327
+  },
+  {
+    "id": "terminal-18",
+    "frame": "frame_000000.jpg",
+    "pixel": [
+      371,
+      752
+    ],
+    "source_gaussian": 214657,
+    "candidate_count": 260
+  },
+  {
+    "id": "aux-board",
+    "frame": "frame_000000.jpg",
+    "pixel": [
+      372,
+      815
+    ],
+    "source_gaussian": 25766,
+    "candidate_count": 263
+  },
+  {
+    "id": "equipment",
+    "frame": "frame_000000.jpg",
+    "pixel": [
+      487,
+      111
+    ],
+    "source_gaussian": 130888,
+    "candidate_count": 102
+  }
+]
