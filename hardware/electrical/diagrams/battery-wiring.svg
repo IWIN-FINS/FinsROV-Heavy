@@ -3,7 +3,7 @@
 <desc>主供电1/2正、3/4负，同极性两线并到一个LCB60；不并联电池两口。图中顺序不表示物理针位。</desc>
 <rect x="0" y="0" width="1600" height="1131" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1.5"/>
 <text x="50" y="64" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700">FinsROV-Heavy</text>
-<text x="50" y="104" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400">电池舱逻辑接线 / Battery enclosure wiring</text>
+<text x="50" y="104" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400">电池舱功能档案 / Battery enclosure records</text>
 <text x="1190" y="60" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700">BATT-01  /  Rev C</text>
 <text x="1190" y="91" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">2026-11-18  ·  电池舱部分</text>
 <polyline points="50,130 1550,130" fill="none" stroke="#B8C4CF" stroke-width="1"/>
@@ -26,11 +26,11 @@
 <rect x="700" y="266" width="340" height="88" rx="8" fill="#FFFFFF" stroke="#B8C4CF" stroke-width="1.5"/>
 <text x="718" y="290" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">SW-BAT  电池开关</text>
 <text x="718" y="316" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">约 Ø10 mm 光孔（非攻丝孔）</text>
-<text x="718" y="340" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">焊接或经 2P 接头，动作待核</text>
+<text x="718" y="340" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">原记录为开关功能线对</text>
 <text x="75" y="405" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">单个匹配 LCB60 放电口</text>
-<text x="75" y="450" fill="#B6373F" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">正端：两根正极线拧合焊接</text>
-<text x="75" y="490" fill="#5E6B7B" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">负端：两根负极线拧合焊接</text>
-<text x="75" y="527" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">照片两口不并联；一个口够用</text>
+<text x="75" y="450" fill="#B6373F" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">作者记录：正端同极性两线并组</text>
+<text x="75" y="490" fill="#5E6B7B" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">作者记录：负端同极性两线并组</text>
+<text x="75" y="527" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">作者确认：单口供电，两口不并联</text>
 <rect x="700" y="390" width="340" height="145" rx="8" fill="#FFFFFF" stroke="#B8C4CF" stroke-width="1.5"/>
 <text x="718" y="420" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">J-BAT-PWR  主供电</text>
 <text x="718" y="453" fill="#B6373F" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">1 / 2   BAT+  电池正极</text>
@@ -46,7 +46,7 @@
 <rect x="1220" y="390" width="330" height="145" rx="8" fill="#FFFFFF" stroke="#B8C4CF" stroke-width="1.5" stroke-dasharray="8 6"/>
 <text x="1240" y="420" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700">主舱供电入口</text>
 <text x="1240" y="450" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">电池直供 16.8-25.2 V</text>
-<text x="1240" y="482" fill="#966000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">具体接点 / 保护路径待核</text>
+<text x="1240" y="482" fill="#966000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">虚线为功能边界</text>
 <text x="1240" y="516" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">不是稳压 24 V</text>
 <polyline points="1040,450 1220,450" fill="none" stroke="#B6373F" stroke-width="2.6" stroke-dasharray="9 7"/>
 <polyline points="1040,490 1220,490" fill="none" stroke="#5E6B7B" stroke-width="2.6" stroke-dasharray="9 7"/>
@@ -57,7 +57,7 @@
 <text x="75" y="683" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">CAN 通信引线</text>
 <text x="75" y="716" fill="#18734A" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">CAN_H（照片标签：绿 H）</text>
 <text x="75" y="761" fill="#2467AC" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">CAN_L（照片标签：蓝 L）</text>
-<text x="75" y="811" fill="#966000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">CAN 参考地：去向未确认</text>
+<text x="75" y="811" fill="#966000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">本图不定义CAN参考地</text>
 <rect x="700" y="550" width="340" height="260" rx="8" fill="#FFFFFF" stroke="#B8C4CF" stroke-width="1.5"/>
 <text x="718" y="578" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700">J-BAT-SVC  1W4PIN</text>
 <polyline points="420,610 700,610" fill="none" stroke="#B6373F" stroke-width="2.6"/>
@@ -95,7 +95,7 @@
 <rect x="1220" y="570" width="330" height="100" rx="8" fill="#FFFFFF" stroke="#B8C4CF" stroke-width="1.5"/>
 <text x="1275" y="600" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700">充电器</text>
 <text x="1275" y="630" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">25.2 V / 5 A DC</text>
-<text x="1275" y="654" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400">型号、配插线待补</text>
+<text x="1275" y="654" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="400">原功能接口记录</text>
 <polyline points="1040,610 1220,610" fill="none" stroke="#B6373F" stroke-width="2.6"/>
 <circle cx="1220" cy="610" r="4" fill="white" stroke="#B6373F" stroke-width="2"/>
 <text x="1236" y="616" fill="#B6373F" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400">+</text>
@@ -106,7 +106,7 @@
 <rect x="1220" y="700" width="330" height="110" rx="8" fill="#FFFFFF" stroke="#B8C4CF" stroke-width="1.5"/>
 <text x="1275" y="729" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700">设备舱 J-CAN</text>
 <text x="1275" y="759" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">00W2PIN · 1=H / 2=L</text>
-<text x="1275" y="790" fill="#966000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">舱内控制器 / 参考地待核</text>
+<text x="1275" y="790" fill="#966000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">仅H/L功能配对</text>
 <polyline points="1040,725 1220,725" fill="none" stroke="#18734A" stroke-width="2.6"/>
 <circle cx="1220" cy="725" r="4" fill="white" stroke="#18734A" stroke-width="2"/>
 <text x="1233" y="731" fill="#18734A" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">1 H</text>
@@ -116,8 +116,8 @@
 <text x="1085" y="705" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="400">H-BAT-06</text>
 <text x="50" y="880" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700">读图说明</text>
 <rect x="50" y="900" width="480" height="130" rx="8" fill="#FBF7EE" stroke="#DACBA9" stroke-width="1.5"/>
-<text x="70" y="928" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">01  物理针位尚未绘制</text>
-<text x="70" y="958" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">插座端面 / 焊线面、定位键仍待核实。</text>
+<text x="70" y="928" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">01  本图使用逻辑脚号</text>
+<text x="70" y="958" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">图中脚号不表示插合面或焊线面排列。</text>
 <text x="70" y="986" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">图中的排列顺序不能用于确定插针位置。</text>
 <text x="70" y="1014" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">三孔的相对位置与尺寸以机械图为准。</text>
 <rect x="560" y="900" width="480" height="130" rx="8" fill="#F4F7FA" stroke="#B8C4CF" stroke-width="1.5"/>
@@ -128,11 +128,11 @@
 <rect x="1070" y="900" width="480" height="130" rx="8" fill="#F4F7FA" stroke="#B8C4CF" stroke-width="1.5"/>
 <text x="1090" y="928" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700">03  导线和证据</text>
 <polyline points="1090,952 1140,952" fill="none" stroke="#5E6B7B" stroke-width="2.6"/>
-<text x="1155" y="958" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">实线：信号连接已确认</text>
+<text x="1155" y="958" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">实线：作者功能记录</text>
 <polyline points="1090,980 1140,980" fill="none" stroke="#966000" stroke-width="2.6" stroke-dasharray="9 7"/>
-<text x="1155" y="986" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">虚线：连接细节待核</text>
-<text x="1090" y="1014" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">线色仅作分组；实装配色见线束表。</text>
-<text x="50" y="1068" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">来源：作者确认、供应商电池参数表及接口照片。完整依据、协议和待核项见 battery-wiring.zh-CN.md。</text>
+<text x="1155" y="986" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">虚线：功能边界</text>
+<text x="1090" y="1014" fill="#162235" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">线色作分组；不定义实物配线颜色。</text>
+<text x="50" y="1068" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">来源：作者确认、供应商电池参数表及接口照片。原件依据见 battery-wiring.zh-CN.md。</text>
 <text x="50" y="1100" fill="#966000" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">实物接线、导通、充电和 CAN 通信尚未验证。</text>
 <text x="1435" y="1100" fill="#556579" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="400">1 / 1</text>
 </svg>

@@ -1,0 +1,19 @@
+{
+  "transform": "EXIF orientation; fit 1600 pixels; JPEG quality90; no crop or annotation changes",
+  "images": [
+    {
+      "id": "terminal-18",
+      "path": "docs/assets/terminal-guides/terminal-18.jpg",
+      "source": "hardware/electrical/references/lighting/图片2.png",
+      "source_sha256": "e4f7df30171fd2464e281a93f163bde7d5c1cf9650119a55abee9b0514ef6545",
+      "sha256": "eae742c3b98db5d258c0929472864f2a4c21d1cc83b8a6897ae9f3dfc226e73f"
+    },
+    {
+      "id": "terminal-20",
+      "path": "docs/assets/terminal-guides/terminal-20.jpg",
+      "source": "hardware/electrical/references/pressure-rs485/图片5.png",
+      "source_sha256": "346607dee8cbe6ac4bbc467e6a19717141222e81c8e0797515f6b16151554a10",
+      "sha256": "4105e9fd51610c116d269d5165c92b85900424b2c9c42f165c012fcac6e48a75"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 [English](README.md) · [项目首页](../README.zh-CN.md)
 
-**当前默认选择 `firmware/SUB`，以手柄控制复刻机器人。** 默认组合为 SUB 固件 → [SUB Jetson 转发与视频脚本](../software/jetson/README.md) → 原 SUB 手柄上位机，配置步骤见 [Jetson 教程](../docs/build/06-jetson.zh-CN.md)。原 SUB Windows 手柄程序及其可复现启动配置尚待补齐，不能用新 MAVLink 上位机直接替代。
+**当前默认选择 `firmware/SUB`，以手柄控制复刻机器人。** 默认组合为 SUB 固件 → [SUB Jetson 转发与视频脚本](../software/jetson/README.md) → 原 SUB 手柄上位机，网络检查见 [Jetson 网络任务](../docs/build/06-jetson.zh-CN.md)。原SUB Windows程序不在本仓库分发，不能用新 MAVLink 上位机直接替代。
 
 SUB 的对外控制入口以手柄为限，本次默认部署不包含轨迹控制或在线惯性里程计推理；源码中已有的姿态、深度和灯光辅助控制保留。两套快照均基于 FineSUB，目标为搭载 STM32F427 的 RoboMaster A 型开发板。此处“默认”指复刻配置，不改变仓库的 Git 默认分支。
 

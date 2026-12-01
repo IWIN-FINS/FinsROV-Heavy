@@ -25,7 +25,7 @@ Current configuration is checked against the released CAD/BOM, the author's fabr
 
 The frame tutorial supplies four additional fastener quantities, now recorded as `HW-06`–`HW-09`. Their counts are installation quantities for those steps, subject to reconciling kit contents. Other unresolved counts remain blank. The tutorial's eight motor cable clamps are explicitly distinguished from the existing four clamp-body STEP instances.
 
-The author confirmed on 2026-11-18 that R12 was deleted from the final EDA design, resolving the earlier disagreement between the notes and historical interactive BOM. The original HTML and Gerber were not altered; matching final assembly and fabrication exports still need to be synchronized. Frame hole corrections, cable-cut lengths, the default SUB PC sender and validated sealing instructions remain on the [open-items list](build/07-bring-up.zh-CN.md#待补资料).
+The author confirmed on 2026-11-18 that R12 was deleted from the final EDA design, resolving the earlier disagreement between the notes and historical interactive BOM. The original HTML and Gerber were not altered; Historical export versions are preserved.
 
 ### Manufacturing and assembly records added on 2026-11-18
 

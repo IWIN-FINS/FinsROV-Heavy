@@ -21,6 +21,45 @@
         "hardware/electrical/references/motor-esc/说明.txt",
         "docs/assets/device-guides/manifest.json"
       ]
+    },
+    {
+      "id": "terminal-identification",
+      "title": "上下排端子用途识别",
+      "path": "docs/build/terminal-identification.zh-CN.md",
+      "device_ids": [
+        "terminal-18",
+        "terminal-20"
+      ],
+      "photo_manifest": "docs/assets/terminal-guides/manifest.json",
+      "evidence": [
+        "docs/development/author-confirmations.zh-CN.md"
+      ]
+    },
+    {
+      "id": "pressure-modbus",
+      "title": "本机压力Modbus读取与地址设置",
+      "path": "docs/build/05-pressure-sensors.zh-CN.md",
+      "device_ids": [
+        "terminal-20",
+        "rs485"
+      ],
+      "evidence": [
+        "hardware/electrical/references/pressure-rs485/protocol-manifest.json",
+        "firmware/SUB/Devices/PressureSensor/XS_PressureSensor.hpp"
+      ]
+    },
+    {
+      "id": "jetson-ethernet",
+      "title": "PC与Jetson直连网络检查",
+      "path": "docs/build/06-jetson.zh-CN.md",
+      "device_ids": [
+        "nx"
+      ],
+      "operation": "检查已运行系统的静态IPv4直连及只读设备信息",
+      "evidence": [
+        "docs/assets/jetson/image_01.jpg",
+        "docs/assets/jetson/image_02.png"
+      ]
     }
   ]
 }

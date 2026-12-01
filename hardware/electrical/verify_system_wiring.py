@@ -10,12 +10,26 @@ import csv
 import hashlib
 import json
 import re
+import argparse
+import subprocess
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--source-revision", help="Verify archived source bytes at this Git commit; does not validate current source text or hardware.")
+args=parser.parse_args()
+revision=None
+if args.source_revision:
+    revision=subprocess.check_output(["git", "rev-parse", "--verify", args.source_revision+"^{commit}"], cwd=ROOT, text=True).strip()
+def source_bytes(path):
+    if revision:
+        return subprocess.check_output(["git", "show", revision+":"+path], cwd=ROOT)
+    return (ROOT/path).read_bytes()
+def source_text(path):
+    return source_bytes(path).decode("utf-8-sig")
 data=json.loads((HERE/"system-wiring.json").read_text(encoding="utf-8"))
 for code,source in data["sources"].items():
-    raw=(ROOT/source["path"]).read_bytes()
+    raw=source_bytes(source["path"])
     if source["hash_policy"]=="text-lf":
         raw=raw.replace(b"\r\n",b"\n").replace(b"\r",b"\n")
     actual=hashlib.sha256(raw).hexdigest()
@@ -47,8 +61,8 @@ for row in terminal_rows:
         assert row[3]==4 and "一件 4P" in row[4] and "相互独立" in row[4]
 
 # Confirm MCU mappings against actual firmware arrays, not a second copied map.
-task=(ROOT/data["sources"]["TASK"]["path"]).read_text(encoding="utf-8")
-board=(ROOT/data["sources"]["BOARD"]["path"]).read_text(encoding="utf-8")
+task=source_text(data["sources"]["TASK"]["path"])
+board=source_text(data["sources"]["BOARD"]["path"])
 portbody=re.search(r"BSP_DHOSTPortList[^=]*=\s*\{(.*?)\};",board,re.S).group(1)
 pinbody=re.search(r"BSP_DHOSTPinList[^=]*=\s*\{(.*?)\};",board,re.S).group(1)
 ports=re.findall(r"GPIO([A-K])",portbody)
@@ -56,16 +70,16 @@ pins=[int(n) for n in re.findall(r"GPIO_PIN_(\d+)",pinbody)]
 for motor,esc,output,index,gpio in data["motors"]:
     assert int(re.search(rf"#define M{motor}\s+(\d+)",task).group(1))==index
     assert f"P{ports[index-1]}{pins[index-1]}"==gpio
-    existing=(HERE/"equipment-wiring.zh-CN.md").read_text(encoding="utf-8")
+    existing=source_text("hardware/electrical/equipment-wiring.zh-CN.md")
     assert re.search(rf"\| J-M{motor:02} \| M{motor} \| {esc} \| {output} \| {index} \|",existing)
-uart=(ROOT/data["sources"]["UART"]["path"]).read_text(encoding="utf-8")
-uart_io=(ROOT/data["sources"]["UART_IO"]["path"]).read_text(encoding="utf-8")
+uart=source_text(data["sources"]["UART"]["path"])
+uart_io=source_text(data["sources"]["UART_IO"]["path"])
 assert re.search(r"huart3.Init.BaudRate\s*=\s*115200",uart)
 assert re.search(r"huart3.Init.BaudRate\s*=\s*460800",uart_io)
 for row in data["mcu"][:6]:
     peripheral=row[1].replace(" ","_")
     assert re.search(rf"{row[2]}\s+------>\s+{peripheral}",uart),row
-tim=(ROOT/data["sources"]["TIM"]["path"]).read_text(encoding="utf-8")
+tim=source_text(data["sources"]["TIM"]["path"])
 pwmbody=re.search(r"BSP_PWMList[^=]*=\s*\{(.*?)\};",board,re.S).group(1)
 pwm_entries=re.findall(r"\{([^{}]+)\}",pwmbody)
 for row in data["mcu"][-3:]:
@@ -99,3 +113,5 @@ with ZipFile(HERE/"system-wiring.xlsx") as z:
 for svg in ["system-power.svg","system-signals.svg","system-terminal-allocation.svg"]:
     ET.parse(HERE/"diagrams"/svg)
 print(f"PASS: {len(ids)} connections, {len(data['mcu'])} MCU mappings, {len(harness)} harness groups, {len(terminal_rows)} terminal groups; CSV/XLSX parity, provenance, source GPIOs and SVG XML.")
+
+print("Source scope: " + ("archived Git commit " + revision if revision else "current working tree") + "; no hardware verification.")

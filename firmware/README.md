@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Project home](../README.md)
 
-**Use `firmware/SUB` for the default joystick-controlled build.** Pair it with the [SUB Jetson bridge and video scripts](../software/jetson/README.md) and the original SUB joystick application; follow the [Jetson setup tutorial](../docs/build/06-jetson.zh-CN.md). The original Windows SUB application and reproducible launch configuration still need to be supplied. The new MAVLink PC application is not a compatible replacement.
+**Use `firmware/SUB` for the default joystick-controlled build.** Pair it with the [SUB Jetson bridge and video scripts](../software/jetson/README.md) and the original SUB joystick application; use the [Ethernet check](../docs/build/06-jetson.zh-CN.md) for network diagnostics. The original Windows SUB application is not distributed in this repository. The new MAVLink PC application is not a compatible replacement.
 
 The default control entry is joystick input; trajectory control and online inertial-odometry inference are outside this deployment. Existing SUB attitude, depth and light assistance remain in the source. Both snapshots use FineSUB and target the RoboMaster Type A board with an STM32F427. “Default” here describes the reproduction configuration, not a change to the Git default branch.
 

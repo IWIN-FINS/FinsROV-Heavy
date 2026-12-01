@@ -4,11 +4,11 @@
 <text x="50" y="60" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="32">FinsROV-Heavy</text>
 <text x="50" y="108" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="26">舱内端子功能分组 / Terminal functional groups</text>
 <text x="1210" y="60" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20">EQ-01 / Rev C</text>
-<text x="1210" y="93" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">2026-11-30</text>
+<text x="1210" y="93" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">说明更新 2026-12-01</text>
 <polyline points="50,135 1550,135" fill="none" stroke="#B9C7D4" stroke-width="1"/>
 <text x="50" y="1092" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">来源：作者确认及设备舱标注图；未进行实机导通、通信、转向或烧写验证。</text>
 <text x="1450" y="1092" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17">3 / 3</text>
-<text x="50" y="178" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19">这是同信号分组图，不是端子物理排列；20P 可按布线方便安排，记录本机位序即可。</text>
+<text x="50" y="178" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19">本页为原功能分组；作者确认下排20P压力、上排18P灯光，不是逐针排列图。</text>
 <rect x="50" y="210" width="970" height="480" rx="8" fill="#F4F7FA" stroke="#B9C7D4" stroke-width="1.5"/>
 <text x="75" y="245" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23">20P：压力计 4 × 4P + PLC 2P + CAN 2P</text>
 <text x="75" y="307" fill="#AE3941" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22">12V</text>
@@ -76,13 +76,13 @@
 <rect x="1050" y="210" width="500" height="480" rx="8" fill="#FFFFFF" stroke="#B9C7D4" stroke-width="1.5"/>
 <text x="1075" y="248" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23">已确认的接入关系</text>
 <text x="1075" y="295" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">压力电源：A 板提供 12V</text>
-<text x="1075" y="337" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">A 板 12V 输出针号待核</text>
+<text x="1075" y="337" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">功能来源：作者说明</text>
 <text x="1075" y="379" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">A 板 UART8 → 串口转 RS-485</text>
 <text x="1075" y="421" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">转接器 A/B → 20P 的 A/B 组</text>
 <text x="1075" y="476" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">其他 24V 接口：电池直供</text>
 <text x="1075" y="518" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">电压随电量变化：16.8-25.2 V</text>
 <text x="1075" y="575" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">4P 互联件：作者提供选件</text>
-<text x="1075" y="617" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">商品 720074181347；适配参数待核</text>
+<text x="1075" y="617" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">原选件编号720074181347</text>
 <text x="1075" y="659" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">未进行通断/带载测试</text>
 <rect x="50" y="720" width="1500" height="310" rx="8" fill="#FFFFFF" stroke="#B9C7D4" stroke-width="1.5"/>
 <text x="75" y="760" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23">18P：灯与 NX 24V 4P + GND 4P + 独立 PWM 3P + 预留 7P</text>
@@ -95,7 +95,7 @@
 <rect x="1100" y="790" width="290" height="60" rx="8" fill="#F4F7FA" stroke="#B9C7D4" stroke-width="1.5"/>
 <text x="1135" y="830" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22">预留 × 7P</text>
 <text x="80" y="886" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20">三路 PWM 独立：PWM10/11/12 → PH11/PH12/PI0，不短接。</text>
-<text x="80" y="926" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">左前/云台/右前与通道对应待核；SUB 现有软件仍以同一灯光状态同步控制三路。</text>
-<text x="80" y="966" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">预留 7P 自行接线；正负组各用 4P 短接端子连接三灯和 NX 分支。</text>
-<text x="80" y="1006" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">互联件间距/电流/适配、线径线长、其余保护路径和实际通断结果仍需补录。</text>
+<text x="80" y="926" fill="#596B80" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">SUB源码使用同一灯光状态同步控制三路；本图不分配灯位到通道。</text>
+<text x="80" y="966" fill="#203047" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">原记录：7P 未分配功能；正负各 4P 为三灯和 NX 分支分组。</text>
+<text x="80" y="1006" fill="#94600C" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18">分组记录不能替代互联件规格、线束制作图或实际导通记录。</text>
 </svg>
