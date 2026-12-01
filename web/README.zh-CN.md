@@ -1,12 +1,10 @@
-# FinsROV 实物三维与接线指南
+# FinsROV 实物三维与电机编号指南
 
-中文静态网站：整机 → 设备舱 → 设备接线详情。Vite、TypeScript、Three.js 与 Spark 的版本固定在 `package-lock.json`。运行时模型、脚本、照片、图纸均由网站本身提供。
-
-预定公开入口：[FinsROV 在线预览](https://iwin-fins.github.io/FinsROV-Heavy/)。部署状态以仓库 Actions 中的 **Publish interactive wiring guide** 为准；本地构建成功不表示公开发布成功。
+网站使用 Vite、TypeScript、Three.js 和 Spark 加载仓库的真实 SPZ 模型。整机与设备舱保留原高斯数据、照片及模型坐标。
 
 ## 本地运行
 
-使用 Node.js 24，在本目录执行：
+使用 Node.js 24，在 `web/` 执行：
 
 ```sh
 npm ci
@@ -14,7 +12,7 @@ npm run prepare:data
 npm run dev
 ```
 
-验证并构建：
+验证与生产预览：
 
 ```sh
 npm run build
@@ -22,56 +20,24 @@ npm test
 npm run preview
 ```
 
-输出为 `dist/`，可放在任意静态网站子目录。所有页面使用哈希路由，例如 `#/device/nx`；刷新和分享详情链接不需要服务器重写规则。`?fallback#/equipment` 可检查无三维显示的替代入口。
+输出为 `dist/`，资源支持静态网站子目录。页面沿用 `#/robot`、`#/equipment`、`#/device/<id>` 和 `#/wiring`；最后一个路由现在提供电机编号指南目录。`?fallback#/equipment` 用于检查实物预览模式。
 
-## 三类配置
+## 内容与资源
 
-| 内容 | 文件 | 修改要点 |
-| --- | --- | --- |
-| 场景资源、上方向、默认视角 | `src/generated/scenes.json` | `asset`、`poster`、`center`、`up`、`radius`、`direction` |
-| 设备位置与观察方向 | `src/generated/anchors.json` | 与原模型共用世界坐标；`position`、`normal`、`radius`、`viewDirection`；蓝板另有 `backDirection` |
-| 设备资料与来源引用 | `src/devices.ts` | 设备 ID、名称、说明、待补项、线束编号、图纸和来源编号 |
+`src/devices.ts` 保存九个稳定设备 ID 及设备识别事实。`esc-1`、`esc-2` 关联 `motor-identification`，完整展示 `docs/build/motor-identification.zh-CN.md` 的断电编号核对步骤、表格和四张标注图片。
 
-设备详情地址使用 `#/device/<设备ID>`，目录按类别自动列出，实拍图位于 `public/media/<设备ID>-photo.jpg`。只有可靠辨认且具有模型坐标依据的设备才在 `devices.ts` 设置 `marker: true`；当前为 NX、蓝色辅助安装板与整机的设备舱入口。其余设备从目录访问照片和接口资料，模型保持设备舱总览，不使用其坐标定位。新增标记必须同时核准设备身份、场景坐标和实拍来源。
+`scripts/prepare-data.mjs` 生成指南 HTML，并复制四张衍生图及哈希清单到 `public/guide/`。`scripts/render-guide.mjs` 仅允许清单和四张图片的资源链接；指南中的历史装配记录及原始说明保留名称，不生成下载链接。生成资源不手工编辑。
 
-返回设备舱时恢复本次浏览中保留的相机位置。拖动和双指手势不触发设备跳转。键盘聚焦模型后可用方向键旋转、`0` 复位；设备列表和标记都支持 Tab/Enter。移动端支持单指旋转、双指缩放和平移。
+原始电气台账生成到 `src/generated/wiring.json` 供数据完整性检查，前端不导入它。构建不发布旧接线图册、接口表或整套参考目录，并清理旧构建遗留的 `public/reference/`。测试分别验证台账原字段完整性、指南图片源文件哈希，以及公开操作入口的允许范围。
 
-详情中的设备选择器支持直接切换设备，章节按钮将键盘焦点移到对应内容。窄屏进入详情会滚动到设备资料，返回总览会回到模型。HTTP 请求失败显示实际状态码，并提供重新加载按钮；WebGL 中断时保留实物图和资料入口，恢复后重新载入模型。
+作者于 2026-12-01 确认上排 18P 用于灯光、下排 20P 用于压力计，两张指定示意图复制到 `public/identification/` 并按对应设备展示；压力传感器默认 RS-485 波特率 115200 同时显示在转换模块资料中。用途示意图不启用新的三维热点。
 
-## 更新接线内容
+## 模型操作
 
-唯一接线定义来自仓库的 `hardware/electrical/system-wiring.json`。先更新原台账及其依据，再执行 `npm run prepare:data`；构建会自动执行此步骤。网页保留连接编号、来源、状态和待核项，不另建一套针脚定义。
+只有 NX、蓝色辅助安装板及整机设备舱入口启用已有标记；其余设备不使用坐标定位。电调分组照片用于编号核对，不能作为精确三维坐标。
 
-设备的 `harnesses` 指向原台账线束 ID，`sources` 指向其来源表；`prepare-data.mjs` 将图纸及参考文件复制到站内 `public/reference/`，包括接线参考目录和电调对插板目录中的原始附件。`devices.ts` 的 `photoReferences` 将设备关联到作者标注照片及说明，原图仅在点击后打开。生成文件不应手工修改。网页中的静态说明也需要随原资料复核，尤其不能把 MCU GPIO 当作连接器针号。
+设备选择器支持切换，章节按钮移动键盘焦点。窄屏进入详情滚动到设备资料，返回总览回到模型。模型支持拖动旋转、缩放、平移；键盘方向键旋转、`0` 复位。HTTP 失败显示实际状态码并支持重试，三维不可用时保留实物图和资料入口。
 
-蓝板正面端子与无线烧写器、背面 IMU 的位置关系来自作者说明。无线烧写器型号、IMU 实装型号和端子功能对应仍待补；不会据视频线色推导逐针连接。
+场景与标记分别配置于 `src/generated/scenes.json`、`src/generated/anchors.json`，实拍像素与原高斯关联保存在 `public/media/anchor-evidence.json`。新增标记需要核准设备身份、场景坐标和实拍来源。更换重建模型必须重新核准坐标。
 
-## 更换或重新标定模型
-
-仓库直接保存 `public/models/*.spz`、预览图和 `provenance.json`，正常构建不需要本机重建目录。整机 172,079 个高斯，设备舱 309,212 个高斯；两者均保留三阶球谐颜色。
-
-有原始去背景 PLY 时，按 `scripts/convert-models.mjs` 指定路径放入仓库的 `build/` 目录，再执行：
-
-```sh
-npm run convert:models
-```
-
-脚本校验高斯数量、SH 阶数，并记录输入输出 SHA-256；原始 PLY 不被修改。更换重建版本时须显式更新预期数量，同时重新核准场景朝向和全部设备位置，不能沿用另一坐标系的热点。
-
-可选的 `scripts/prepare-scenes.py` 使用原重建的 COLMAP 相机、去背景 PLY 与实拍帧，将人工标定的像素投影回模型。它依赖 Python、NumPy、Pillow、plyfile、pycolmap 4.2.1，以及本机 `build/gaussian-*` 数据；不参与网站 CI。`public/media/anchor-evidence.json` 保存帧名、像素和选中的高斯记录。图片来自实拍帧和原高斯渲染，没有生成器件或补造遮挡结构。
-
-替换后对照原模型的正面、侧面、背面，检查轮廓、颜色、背景、标记遮挡与点击区域；照片无法确定身份时先保留目录入口。
-
-## 发布
-
-在 GitHub 仓库 Settings → Pages 中选择 **GitHub Actions**。根目录 `.github/workflows/pages.yml` 在主分支有关文件更新时构建、测试并发布，也支持手动运行。构建使用提交中的压缩模型，无需本地缓存或外部模型地址。
-
-首次启用 Pages 需要仓库管理权限；部署任务需要 `pages: write` 和 `id-token: write`。环境如配置人工审核则需要管理员处理。发布后检查公开入口、设备详情深链接、SPZ、照片及 SVG/PDF 均无需登录可访问。
-
-## 本轮验证与待补
-
-- 本地生产构建和 TypeScript 检查通过。
-- 自动检查路由、拖动/长按判别、原台账逐字段一致性、设备引用与文件存在性、SPZ 的哈希/数量/SH3。
-- 浏览器已验证两份三维模型、NX 详情、蓝板正反面、目录返回、连接编号搜索及 390 px 窄屏替代预览。
-- 实机触摸手感与低端手机性能尚需用户设备试用；照片标注后的热点精度需再验收。
-- 原视频遮挡与细线重建缺失仍存在；模型用于布局示意，接线操作以有依据的接口资料为准。
+`npm run convert:models` 使用 `scripts/convert-models.mjs` 约定的本地原始 PLY；正常构建无需重建。模型完整性测试检查原 SPZ 哈希、172079/309212 高斯数量和 SH3。
