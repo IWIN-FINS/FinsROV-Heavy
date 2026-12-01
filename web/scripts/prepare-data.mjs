@@ -1,5 +1,5 @@
 import {readFile,writeFile,mkdir,copyFile,rm} from 'node:fs/promises';
-import {renderGuide,photoIds} from './render-guide.mjs';
+import {renderGuide,guideAssets,assetPath} from './render-guide.mjs';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -16,15 +16,25 @@ await writeFile(resolve(site,'src/generated/wiring.json'),JSON.stringify({revisi
 const retired=resolve(site,'public/reference');
 if(retired!==resolve(root,'web/public/reference'))throw Error('Unexpected reference directory');
 await rm(retired,{recursive:true,force:true});
-const guideDir=resolve(site,'public/guide');
-await mkdir(guideDir,{recursive:true});
-const identification=resolve(site,'public/identification');
-await mkdir(identification,{recursive:true});
-for(const [name,source] of [['lighting-terminals.png','lighting/图片2.png'],['pressure-terminals.png','pressure-rs485/图片5.png']])await copyFile(resolve(root,'hardware/electrical/references',source),resolve(identification,name));
-for(const id of photoIds)await copyFile(resolve(root,`docs/assets/device-guides/${id}.jpg`),resolve(guideDir,`${id}.jpg`));
-await copyFile(resolve(root,'docs/assets/device-guides/manifest.json'),resolve(guideDir,'manifest.json'));
-await rm(resolve(guideDir,'motor-groups.txt'),{force:true});
-await writeFile(resolve(site,'src/generated/motor-guide.html'),renderGuide(await readFile(resolve(root,'docs/build/motor-identification.zh-CN.md'),'utf8')));
+for(const directory of ['guide','identification']){
+ const target=resolve(site,'public',directory);
+ if(dirname(target)!==resolve(site,'public'))throw Error('Unexpected generated directory');
+ await rm(target,{recursive:true,force:true});
+}
+for(const source of Object.values(guideAssets)){
+ const target=resolve(site,'public',assetPath(source));await mkdir(dirname(target),{recursive:true});await copyFile(resolve(root,source),target);
+}
+const identification=JSON.parse(await readFile(resolve(site,'src/identification.json'),'utf8'));
+for(const photo of identification){
+ const bytes=await readFile(resolve(root,photo.source));
+ const target=resolve(site,'public',photo.image);await mkdir(dirname(target),{recursive:true});await writeFile(target,bytes);
+ photo.sha256=createHash('sha256').update(bytes).digest('hex');
+}
+await writeFile(resolve(site,'public/identification/manifest.json'),JSON.stringify(identification,null,2)+'\n');
+const guideMap=JSON.parse(await readFile(resolve(root,'docs/build/device-guide-map.json'),'utf8'));
+const guides=await Promise.all(guideMap.guides.map(async guide=>({...guide,html:renderGuide(await readFile(resolve(root,guide.path),'utf8'))})));
+await writeFile(resolve(site,'src/generated/guides.json'),JSON.stringify(guides,null,2)+'\n');
+await rm(resolve(site,'src/generated/motor-guide.html'),{force:true});
 const notices=await Promise.all(['@sparkjsdev/spark','three'].map(async name=>`${name}\n\n${await readFile(resolve(site,'node_modules',name,'LICENSE'),'utf8')}`));
 await writeFile(resolve(site,'public/third-party-notices.txt'),notices.join('\n\n--------------------\n\n'));
-console.log(`Prepared ${records.length} source-backed connections and one reviewed guide and four provenance images.`);
+console.log(`Prepared ${records.length} internal connection records, ${guides.length} reviewed guides and ${Object.keys(guideAssets).length} public resources.`);

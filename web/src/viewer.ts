@@ -146,7 +146,7 @@ export class ModelViewer {
   if(this.controls){this.controls.minDistance=s.radius*.22;this.controls.maxDistance=s.radius*12;this.controls.update();}
  }
  store(){if(this.sceneId&&this.controls)this.bookmarks.set(this.sceneId,{position:this.camera.position.toArray(),target:this.controls.target.toArray()});}
- restore(id:SceneId){const b=this.bookmarks.get(id);if(b&&this.controls){this.camera.position.copy(vec(b.position));this.controls.target.copy(vec(b.target));this.controls.update();}this.activeDevice=undefined;this.makePins();}
+ restore(id:SceneId){this.transition=undefined;const b=this.bookmarks.get(id);if(b&&this.controls){this.camera.position.copy(vec(b.position));this.controls.target.copy(vec(b.target));this.controls.update();}this.activeDevice=undefined;this.makePins();this.checkOcclusion();}
  reset(){if(!this.sceneId)return;this.transition=undefined;this.bookmarks.delete(this.sceneId);this.fit(this.sceneId);this.checkOcclusion();}
  toggleLabels(){this.showPins=!this.showPins;this.pinLayer.hidden=!this.showPins;return this.showPins;}
  focus(id:string,back=false){

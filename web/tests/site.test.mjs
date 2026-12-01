@@ -12,6 +12,7 @@ test('shareable routes and malformed hashes resolve without exceptions',()=>{
  assert.deepEqual(parseRoute(''),{page:'scene',scene:'robot'});
  assert.equal(parseRoute('#/equipment').scene,'equipment');
  assert.equal(parseRoute('#/device/aux-board').device,'aux-board');
+ assert.equal(parseRoute('#/device/terminal-20/guide/pressure-modbus').guide,'pressure-modbus');
  for(const hash of ['#/device','#/device/%ZZ','#/robot/unexpected','#/missing'])assert.equal(parseRoute(hash).page,'missing');
  for(const d of devices)assert.equal(parseRoute(`#/device/${d.id}`).device,d.id);
 });
