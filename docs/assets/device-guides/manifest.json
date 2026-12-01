@@ -1,0 +1,69 @@
+{
+  "transform": "EXIF orientation; fit within 1600 × 1600; JPEG quality 88; no crop or added annotations",
+  "images": [
+    {
+      "id": "motor-layout",
+      "path": "docs/assets/device-guides/motor-layout.jpg",
+      "source": "hardware/electrical/references/motor-esc/电机编号俯视图.jpg",
+      "source_sha256": "0e5634abc39fd49f5bc5581e4e9e813c1115643adad74e07c04e262f998a7261",
+      "sha256": "dc10891666af5efe7d53cd7fcf7e2c6b971e7ae9dee0069ddbd6a5766143b3cb",
+      "source_size": [
+        981,
+        1280
+      ],
+      "size": [
+        981,
+        1280
+      ],
+      "caption": "作者红字标注整机电机编号 M1–M8。"
+    },
+    {
+      "id": "motor-panel",
+      "path": "docs/assets/device-guides/motor-panel.jpg",
+      "source": "hardware/electrical/references/motor-esc/电机侧开孔和编号匹配.jpg",
+      "source_sha256": "c9190ef24535c29443484ca81034ed628e23213145328a812160bda36877eaf7",
+      "sha256": "f640df44f85b6ce5a97a7e9a0d17dc6de5f14bbe0aa2588fc6425a4f967afebf",
+      "source_size": [
+        1280,
+        961
+      ],
+      "size": [
+        1280,
+        961
+      ],
+      "caption": "作者红字标注电机侧八个出线位置。"
+    },
+    {
+      "id": "motor-socket",
+      "path": "docs/assets/device-guides/motor-socket.jpg",
+      "source": "hardware/electrical/references/motor-esc/对插板插座侧编号.jpeg",
+      "source_sha256": "e3ea031a215256a6092629ddedd3044c7fcc322d6d87b7676babfa5c74f60b3b",
+      "sha256": "05efad721aba1bbd30b578b167b223fe1fa333f040fc00bc0cf9a795e294a86e",
+      "source_size": [
+        4080,
+        2296
+      ],
+      "size": [
+        1600,
+        900
+      ],
+      "caption": "从舱内观察插座侧，红字为电机编号。"
+    },
+    {
+      "id": "motor-esc",
+      "path": "docs/assets/device-guides/motor-esc.jpg",
+      "source": "hardware/electrical/references/motor-esc/对插板电调侧编号.jpeg",
+      "source_sha256": "b864281867a70f3087e1dd02a64addc1af83c752c61b770f57d6202d691a5221",
+      "sha256": "59482e292b7a20b4d42aa86e1d013b385b87b10ca3cfe0ab5e0ed47a110318ef",
+      "source_size": [
+        2304,
+        4096
+      ],
+      "size": [
+        900,
+        1600
+      ],
+      "caption": "电调侧全景，保留作者红色电机编号。"
+    }
+  ]
+}

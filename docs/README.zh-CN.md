@@ -20,6 +20,7 @@
 
 ## 配套资料
 
+- [电机线束编号与电调分组：按实物标注逐步核对](build/motor-identification.zh-CN.md)
 - [合并后的开发状态、优先级与待补清单](development/remaining-work.zh-CN.md)
 - [可选 PC—NX—MCU 集成开发版及当前限制](software/pc-nx-mcu.zh-CN.md)
 - [作者确认记录：供电、20P/18P 端子与默认 SUB](development/author-confirmations.zh-CN.md)

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "path_base": "repository-root",
+  "guides": [
+    {
+      "id": "motor-identification",
+      "title": "电机线束编号与电调分组",
+      "path": "docs/build/motor-identification.zh-CN.md",
+      "device_ids": [
+        "esc-1",
+        "esc-2"
+      ],
+      "operation": "断电状态下核对八台电机、穿舱出线和电调输出组的编号",
+      "photo_ids": [
+        "motor-layout",
+        "motor-panel",
+        "motor-socket",
+        "motor-esc"
+      ],
+      "evidence": [
+        "hardware/electrical/references/motor-esc/说明.txt",
+        "docs/assets/device-guides/manifest.json"
+      ]
+    }
+  ]
+}
