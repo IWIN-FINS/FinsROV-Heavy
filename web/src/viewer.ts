@@ -30,6 +30,7 @@ export class ModelViewer {
  private activeDevice?:string;
  private labels:Record<string,string>={};
  private ready=false;
+ private retry:HTMLButtonElement;
  private usingPoster=false;
  private transition?:{start:number;fromPosition:THREE.Vector3;fromTarget:THREE.Vector3;position:THREE.Vector3;target:THREE.Vector3};
  private pinLayer:HTMLDivElement;
@@ -42,7 +43,9 @@ export class ModelViewer {
   this.poster=document.createElement('img');this.poster.className='scene-poster';this.poster.alt='实物模型预览';
   this.pinLayer=document.createElement('div');this.pinLayer.className='pin-layer';
   this.status=document.createElement('div');this.status.className='load-status';this.status.setAttribute('role','status');
-  host.append(this.poster,this.pinLayer,this.status);
+  this.retry=document.createElement('button');this.retry.type='button';this.retry.className='retry-model';this.retry.textContent='重新加载三维模型';this.retry.hidden=true;
+  this.retry.addEventListener('click',()=>{if(this.sceneId){const selected=this.activeDevice;void this.setScene(this.sceneId,this.labels).then(()=>{if(selected)this.focus(selected);});}});
+  host.append(this.poster,this.pinLayer,this.status,this.retry);
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(host);
  }
  private init(){
@@ -68,7 +71,8 @@ export class ModelViewer {
   canvas.addEventListener('keydown',event=>{
    if(event.key==='0'){event.preventDefault();this.reset();}
    if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){
-    event.preventDefault();const target=this.controls!.target;
+    if(!this.controls||!this.ready)return;
+    event.preventDefault();this.transition=undefined;const target=this.controls.target;
     const offset=this.camera.position.clone().sub(target);
     const axis=event.key.includes('Left')||event.key.includes('Right')?this.camera.up:new THREE.Vector3(1,0,0).applyQuaternion(this.camera.quaternion);
     offset.applyAxisAngle(axis,(event.key==='ArrowLeft'||event.key==='ArrowUp')?.12:-.12);
@@ -76,6 +80,7 @@ export class ModelViewer {
    }
   });
   canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();this.fallback('三维显示暂时中断，可继续查看实物图与设备列表。');});
+  canvas.addEventListener('webglcontextrestored',()=>{const selected=this.activeDevice;if(this.sceneId)void this.setScene(this.sceneId,this.labels).then(()=>{if(selected)this.focus(selected);});});
   renderer.setAnimationLoop(()=>{
    if(document.hidden||!this.host.clientWidth||!this.host.clientHeight)return;
    if(this.transition&&this.controls){
@@ -110,13 +115,14 @@ export class ModelViewer {
   if(id===this.sceneId&&this.ready){this.makePins();return;}
   const generation=++this.generation;this.abort?.abort();this.abort=new AbortController();
   this.sceneId=id;this.ready=false;this.usingPoster=false;this.occluded.clear();this.pinLayer.replaceChildren();this.pins.clear();
+  this.retry.hidden=true;this.host.setAttribute('aria-busy','true');
   this.poster.src=asset(scenes[id].poster);this.poster.hidden=false;this.status.hidden=false;this.status.textContent='正在加载三维模型…';
   if(this.mesh){this.world.remove(this.mesh);this.mesh.dispose();this.mesh=undefined;}
   try{
    if(new URLSearchParams(location.search).has('fallback'))throw new Error('Fallback preview');
    this.init();this.resize();this.configureControls(id);this.fit(id);
    const response=await fetch(asset(scenes[id].asset),{signal:this.abort.signal});
-   if(!response.ok)throw new Error(`HTTP ${response.status}`);
+   if(!response.ok)throw new Error(`模型请求失败（HTTP ${response.status}）`);
    const total=Number(response.headers.get('content-length'));let loaded=0;const chunks:Uint8Array[]=[];
    if(response.body){const reader=response.body.getReader();while(true){const {done,value}=await reader.read();if(done)break;chunks.push(value);loaded+=value.length;if(generation!==this.generation)return;this.status.textContent=total?`加载模型 ${Math.min(100,Math.round(loaded/total*100))}%`:`已加载 ${(loaded/1e6).toFixed(1)} MB`;}}
    else{const bytes=new Uint8Array(await response.arrayBuffer());chunks.push(bytes);loaded=bytes.length;}
@@ -127,10 +133,11 @@ export class ModelViewer {
    await mesh.initialized;
    if(generation!==this.generation){mesh.dispose();return;}
    mesh.maxSh=3;this.mesh=mesh;this.world.add(mesh);this.ready=true;this.makePins();
+   this.host.setAttribute('aria-busy','false');
    this.poster.hidden=true;this.status.hidden=true;this.restore(id);this.checkOcclusion();
-  }catch(error){if(generation!==this.generation)return;console.warn('Model viewer:',error);this.fallback('当前使用实物预览图。可从设备列表继续查看接线详情。');}
+  }catch(error){if(generation!==this.generation)return;console.warn('Model viewer:',error);const reason=error instanceof Error&&error.message.startsWith('模型请求失败')?error.message:new URLSearchParams(location.search).has('fallback')?'已启用实物预览模式':'三维模型加载失败，请检查网络与浏览器 WebGL 支持';this.fallback(`${reason}。当前显示实物预览图，设备资料仍可访问。`);}
  }
- private fallback(message:string){this.usingPoster=true;this.ready=false;this.poster.hidden=false;this.pinLayer.replaceChildren();this.status.hidden=false;this.status.textContent=message;}
+ private fallback(message:string){this.usingPoster=true;this.ready=false;this.transition=undefined;this.host.setAttribute('aria-busy','false');this.poster.hidden=false;this.pinLayer.replaceChildren();this.status.hidden=false;this.status.textContent=message;this.retry.hidden=new URLSearchParams(location.search).has('fallback');}
  private fit(id:SceneId){
   const s=scenes[id];this.camera.up.copy(vec(s.up));
   const half=Math.min(THREE.MathUtils.degToRad(this.camera.fov)/2,Math.atan(Math.tan(THREE.MathUtils.degToRad(this.camera.fov)/2)*this.camera.aspect));
@@ -143,7 +150,7 @@ export class ModelViewer {
  reset(){if(!this.sceneId)return;this.transition=undefined;this.bookmarks.delete(this.sceneId);this.fit(this.sceneId);this.checkOcclusion();}
  toggleLabels(){this.showPins=!this.showPins;this.pinLayer.hidden=!this.showPins;return this.showPins;}
  focus(id:string,back=false){
-  this.activeDevice=id;this.makePins();const anchor=positions[id];if(!anchor||!this.controls||!this.ready)return;
+  this.activeDevice=id;this.transition=undefined;this.makePins();const anchor=positions[id];if(!anchor||!this.labels[id]||anchor.scene!==this.sceneId||!this.controls||!this.ready){if(this.sceneId)this.fit(this.sceneId);return;}
   const target=vec(anchor.position);const dir=vec(back&&anchor.backDirection?anchor.backDirection:anchor.viewDirection);
   const distance=Math.max(anchor.radius*9,scenes.equipment.radius*.72);
   const position=target.clone().addScaledVector(dir,distance);
