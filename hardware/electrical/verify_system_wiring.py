@@ -1,6 +1,6 @@
 """Read-only verification of generated tables and the SUB-source pin mappings.
 
-Run after system_data.py, render_system_wiring.py and build_system_workbook.mjs.
+Verify the packaged historical source bundle and the registered current guides.
 Uses only Python's standard library. It does not contact or energize hardware.
 """
 from pathlib import Path
@@ -16,18 +16,55 @@ import subprocess
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--source-revision", help="Verify archived source bytes at this Git commit; does not validate current source text or hardware.")
+parser.add_argument("--source-revision", help="Additionally replay original sources from the registered Git commit; current guides are still checked.")
 args=parser.parse_args()
+if not __debug__:
+    raise SystemExit("Run without -O: integrity assertions must remain enabled.")
+
+def normalized(raw, policy):
+    return raw.replace(b"\r\n", b"\n").replace(b"\r", b"\n") if policy == "text-lf" else raw
+
+def checked(raw, expected, label, policy="text-lf"):
+    if hashlib.sha256(normalized(raw, policy)).hexdigest() != expected:
+        raise ValueError("Integrity mismatch: " + label)
+
+provenance=HERE/"provenance"
+versions=json.loads((provenance/"source-versions.json").read_text(encoding="utf-8"))
+if versions["schema_version"] != 1:
+    raise ValueError("Unsupported source-versions schema")
+checked((HERE/"system-wiring.json").read_bytes(), versions["system_wiring_sha256"], "system-wiring.json")
+data=json.loads((HERE/"system-wiring.json").read_text(encoding="utf-8"))
+bundle=provenance/versions["original_bundle"]
+checked(bundle.read_bytes(), versions["original_bundle_sha256"], "original source bundle", "binary")
+edited=versions["edited_sources"]
+originals={}
+with ZipFile(bundle) as archive:
+    if sorted(archive.namelist()) != sorted(row["path"] for row in edited.values()):
+        raise ValueError("Original source bundle membership mismatch")
+    for code,row in edited.items():
+        source=data["sources"][code]
+        if row["path"] != source["path"] or row["original_sha256"] != source["sha256"]:
+            raise ValueError("Original source relationship mismatch: " + code)
+        if not row["change_reason"] or not row["relationship"] or not re.fullmatch(r"[0-9a-f]{40}", row["current_revision"]):
+            raise ValueError("Missing revision relationship: " + code)
+        raw=archive.read(row["path"])
+        checked(raw, source["sha256"], "original " + code, source["hash_policy"])
+        checked((ROOT/row["path"]).read_bytes(), row["current_sha256"], "current guide " + code, source["hash_policy"])
+        originals[row["path"]]=raw
 revision=None
 if args.source_revision:
     revision=subprocess.check_output(["git", "rev-parse", "--verify", args.source_revision+"^{commit}"], cwd=ROOT, text=True).strip()
+    if revision != versions["original_revision"]:
+        raise ValueError("Git replay must use the registered original revision")
+
 def source_bytes(path):
     if revision:
         return subprocess.check_output(["git", "show", revision+":"+path], cwd=ROOT)
-    return (ROOT/path).read_bytes()
+    return originals[path] if path in originals else (ROOT/path).read_bytes()
+
 def source_text(path):
     return source_bytes(path).decode("utf-8-sig")
-data=json.loads((HERE/"system-wiring.json").read_text(encoding="utf-8"))
+
 for code,source in data["sources"].items():
     raw=source_bytes(source["path"])
     if source["hash_policy"]=="text-lf":
@@ -114,4 +151,4 @@ for svg in ["system-power.svg","system-signals.svg","system-terminal-allocation.
     ET.parse(HERE/"diagrams"/svg)
 print(f"PASS: {len(ids)} connections, {len(data['mcu'])} MCU mappings, {len(harness)} harness groups, {len(terminal_rows)} terminal groups; CSV/XLSX parity, provenance, source GPIOs and SVG XML.")
 
-print("Source scope: " + ("archived Git commit " + revision if revision else "current working tree") + "; no hardware verification.")
+print(f"Source scope: original {versions['original_revision']} ({'Git replay' if revision else 'packaged bytes and unchanged files'}); {len(edited)} edited current guides independently verified; no hardware verification.")

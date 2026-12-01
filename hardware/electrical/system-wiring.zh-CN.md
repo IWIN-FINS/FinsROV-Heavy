@@ -23,14 +23,19 @@ SYS-01 Rev C（2026-11-30）保存74条功能连接、17条MCU映射、44组线�
 
 ## 来源完整性
 
-JSON 的 sources 保存原文路径和 SHA-256；文本采用 LF 规范化，二进制按字节计算。历史记录对应清理前的源文档，可从 Git 提交 `16e22840206267a2cfa4959fe1f5f4562852ddae` 追溯。本次更新了公开说明，保留原台账哈希，来源检查会提示源文变化；不能只更新哈希就认定硬件记录已复核。
-
-图表、CSV与工作簿一致，只能证明数据版本一致，不能证明机器人实装正确。当前可执行的断电任务见[电机编号指南](../../docs/build/motor-identification.zh-CN.md)。
-
-按登记时的源版本重放离线检查：
+标准检查使用 Python 3 标准库。在仓库根目录执行：
 
 ```powershell
-python -X utf8 hardware/electrical/verify_system_wiring.py --source-revision 16e22840206267a2cfa4959fe1f5f4562852ddae
+python -X utf8 hardware/electrical/verify_system_wiring.py
 ```
 
-该选项从指定 Git 提交读取来源，检查当前归档表与原版本的哈希、CSV/XLSX、源码 GPIO 及 SVG；不把当前改写的说明当作原文。省略选项仍严格检查当前工作树来源。
+普通 Git 克隆和不带 `.git` 的源代码归档均使用同一命令，不需要安装第三方包、取得 D 盘材料或访问网络。请保留仓库完整目录结构。
+
+检查分为两层：
+
+1. **历史电气来源**：`system-wiring.json` 的来源哈希保持原值。15个已编辑文档的原始字节来自随仓库提供的来源包，其余未变来源直接读取仓库文件。逐项核对原登记哈希，再检查74条记录、CSV/XLSX、源码GPIO与SVG。
+2. **当前指南关系**：[版本清单](provenance/source-versions.json)逐项记录15个文档的当前哈希、修订提交和改写原因，检查当前文件符合该修订。它们作为现行阅读入口，不替换历史台账的原证据。任何不匹配均以非零退出码终止。
+
+来源包及获取方式详见[来源版本说明](provenance/README.zh-CN.md)。校验不修改文件，不自动接受新哈希；后续修订须审查文档与原记录的关系并提交对应版本清单。
+
+文件完整性和源码映射校验不表示端面针序、硬件版本或导通已经实测。当前断电识别任务见[电机编号指南](../../docs/build/motor-identification.zh-CN.md)。
