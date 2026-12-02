@@ -5,8 +5,8 @@ export const devices:Device[]=[
  {id:'power',name:'配电板',short:'配电板',category:'供电与驱动',bom:'',description:'作者供电照片中的设备舱配电板。',position:'照片显示配电板及周围电源线。',known:[]},
  ...[1,2].map(n=>({id:`esc-${n}`,name:`四合一电调 ${n}`,short:`电调 ${n}`,category:'供电与驱动',bom:'EC-05',description:'断电核对电机线束编号与输出分组。',position:n===1?'作者电调侧标注图下方的一块。':'作者电调侧标注图上方的一块。',known:[n===1?'电调 1 对应 M2 / M3 / M6 / M7。':'电调 2 对应 M1 / M4 / M5 / M8。','照片中的红字为电机号，每号代表一台电机的三根相线。']})),
  {id:'rs485',name:'串口转 RS-485 模块',short:'RS-485 转换器',category:'信号与接口',bom:'',description:'作者近照中的串口转换模块。',position:'模块带绿色螺钉端子。',known:['近照可见 GND、A、B 丝印。','作者于 2026-12-01 确认，本机压力传感器默认 RS-485 波特率为 115200。']},
- {id:'terminal-20',name:'20P 压力端子排',short:'20P 压力端子排',category:'信号与接口',bom:'EC-10',description:'下排 20P 接线端子用于压力计。',position:'作者于 2026-12-01 确认：压力计使用下面一排 20P 端子。',known:['下图为作者指定的压力端子用途示意图。']},
- {id:'terminal-18',name:'18P 灯光端子排',short:'18P 灯光端子排',category:'信号与接口',bom:'EC-11',description:'上排 18P 接线端子用于灯光。',position:'作者于 2026-12-01 确认：灯光使用上面一排 18P 端子。',known:['下图为作者指定的灯光端子用途示意图。','三路 PWM 信号保持独立。']},
+ {id:'terminal-20',name:'20P 压力端子排',short:'20P 压力端子排',category:'信号与接口',bom:'EC-10',description:'下排 20P 接线端子用于压力计。',position:'作者于 2026-12-01 确认：压力计使用下面一排 20P 端子。',known:['作者指定的压力端子用途示意图见“上下排端子用途识别”指南。']},
+ {id:'terminal-18',name:'18P 灯光端子排',short:'18P 灯光端子排',category:'信号与接口',bom:'EC-11',description:'上排 18P 接线端子用于灯光。',position:'作者于 2026-12-01 确认：灯光使用上面一排 18P 端子。',known:['作者指定的灯光端子用途示意图见“上下排端子用途识别”指南。','三路 PWM 信号保持独立。']},
  {id:'aux-board',name:'IMU 与无线烧写器安装板',short:'蓝色辅助安装板',category:'计算与控制',bom:'实物安装组',marker:true,description:'NX 旁的蓝色安装板。',position:'可切换正反面观察。',known:['作者确认正面安装接线端子与无线烧写器，背面安装 IMU。']},
 ];
 export const deviceById=new Map(devices.map(device=>[device.id,device]));
