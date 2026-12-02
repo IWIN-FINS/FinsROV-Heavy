@@ -9,6 +9,7 @@
     "build": "npm run prepare:data && tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
+    "test:navigation": "node tests/guide-navigation.browser.mjs",
     "convert:models": "node scripts/convert-models.mjs"
   },
   "dependencies": {"@sparkjsdev/spark": "2.4.0", "three": "0.180.0"},

@@ -40,25 +40,27 @@ const getViewer=()=>viewerPromise??=import('./viewer').then(({ModelViewer})=>vie
 const deviceList=()=>['计算与控制','供电与驱动','信号与接口'].map(group=>`<div class="device-group"><h3>${group}</h3>${devices.filter(d=>d.category===group).map(d=>`<a class="device-row" href="#/device/${d.id}"><span class="device-symbol">${d.id.startsWith('esc')?'D':d.id==='nx'?'N':d.id.startsWith('terminal')?'T':d.id==='aux-board'?'I':'E'}</span><span><strong>${e(d.short)}</strong><small>${e(d.bom)}</small></span><span class="row-open" aria-hidden="true">↗</span></a>`).join('')}</div>`).join('');
 const list=(items:string[])=>`<ul class="prose-list">${items.map(item=>`<li>${e(item)}</li>`).join('')}</ul>`;
 const guideContent=(html:string)=>html.replace(new RegExp('(href|src)="guide/','g'),(_,attr)=>`${attr}="${asset('guide/')}`);
+// Re-selecting the current route must restore its content and keyboard focus too.
+function navigate(hash:string){if(location.hash===hash)void render();else location.hash=hash;}
 function renderDevice(d:Device,guideId?:string){
  const available=guides.filter(g=>g.device_ids.includes(d.id));
- const selected=available.find(g=>g.id===guideId)??available[0];
+ const selected=available.find(g=>g.id===guideId);
+ const chapter=selected??available[0];
  inspector.innerHTML=`<div class="detail-top"><a href="#/equipment" class="back-link">返回设备舱</a><span class="category-chip">${e(d.category)}</span></div>
   <label class="device-switch">当前设备<select id="device-select">${devices.map(device=>`<option value="${device.id}" ${device.id===d.id?'selected':''}>${e(device.short)}</option>`).join('')}</select></label>
   <div class="detail-title"><p class="eyebrow">${e(d.bom)}</p><h2 tabindex="-1">${e(d.name)}</h2><p>${e(d.description)}</p></div>
-  <div class="section-nav" aria-label="详情章节"><button data-scroll="device-position">位置</button>${selected?`<button data-scroll="device-guide">${e(selected.title)}</button>`:''}</div>
+  <div class="section-nav" aria-label="详情章节"><button data-scroll="device-position">位置</button>${chapter?`<button data-scroll="device-guide">${e(chapter.title)}</button>`:''}</div>
   <section class="detail-section" id="device-position"><h3>设备识别</h3><p>${e(d.position)}</p>${list(d.known)}
   ${d.id==='aux-board'?'<div class="face-tabs" role="group" aria-label="安装板观察面"><button data-face="front" aria-pressed="true">正面 · 端子与无线烧写器</button><button data-face="back" aria-pressed="false">背面 · IMU</button></div>':''}
   ${d.marker?`<a class="photo-link" id="device-photo-link" href="${asset(`media/${d.id}-photo.jpg`)}" target="_blank" rel="noopener"><img id="device-photo" src="${asset(`media/${d.id}-photo.jpg`)}" alt="${e(d.name)}实拍视角"><span>查看实拍原图 ↗</span></a>`:''}
   ${identification.filter(photo=>photo.device===d.id).map(photo=>`<figure class="identification-photo"><a href="${asset(photo.image)}" target="_blank" rel="noopener"><img src="${asset(photo.image)}" alt="${e(photo.caption)}" loading="lazy"></a><figcaption>${e(photo.caption)}</figcaption><a href="${asset('identification/manifest.json')}" target="_blank" rel="noopener">照片来源与校验清单</a></figure>`).join('')}</section>
-  ${available.length?`<nav class="guide-menu" aria-label="设备任务">${available.map(g=>`<a href="#/device/${d.id}/guide/${g.id}" ${g.id===selected.id?'aria-current="page"':''}>${e(g.title)}</a>`).join('')}</nav>`:''}
+  ${available.length?`<nav class="guide-menu" aria-label="设备任务">${available.map(g=>`<a href="#/device/${d.id}/guide/${g.id}" ${g.id===selected?.id?'aria-current="page"':''}>${e(g.title)}</a>`).join('')}</nav>`:''}
   ${selected?`<section class="detail-section motor-guide" id="device-guide" data-guide="${selected.id}">${guideContent(selected.html)}<div class="guide-return"><a class="back-link" href="#/device/${d.id}">返回设备识别</a><a class="back-link" href="#/equipment">返回设备舱模型</a>${d.id==='rs485'?'<a class="back-link" href="#/device/terminal-20/guide/terminal-identification">上下排端子识别</a>':''}</div></section>`:''}
 
 `;
  inspector.querySelector<HTMLSelectElement>('#device-select')!.addEventListener('change',event=>{location.hash=`#/device/${(event.target as HTMLSelectElement).value}`;});
  inspector.querySelectorAll<HTMLButtonElement>('[data-scroll]').forEach(button=>button.addEventListener('click',()=>{
-  const section=inspector.querySelector<HTMLElement>(`#${button.dataset.scroll}`);
-  if(section){section.tabIndex=-1;section.focus({preventScroll:true});section.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+  navigate(button.dataset.scroll==='device-guide'&&chapter?`#/device/${d.id}/guide/${chapter.id}`:`#/device/${d.id}`);
  }));
  inspector.querySelectorAll<HTMLButtonElement>('[data-face]').forEach(button=>button.addEventListener('click',()=>{
   const back=button.dataset.face==='back';inspector.querySelectorAll('[data-face]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
@@ -103,5 +105,11 @@ async function render(){
 document.querySelector('#reset-view')!.addEventListener('click',()=>viewer?.reset());
 document.querySelector<HTMLButtonElement>('#toggle-labels')!.addEventListener('click',event=>{const showing=viewer?.toggleLabels()??true;const button=event.currentTarget as HTMLButtonElement;button.textContent=showing?'隐藏标记':'显示标记';button.setAttribute('aria-pressed',String(showing));});
 document.querySelector('.skip-link')!.addEventListener('click',event=>{event.preventDefault();document.querySelector<HTMLElement>('#main-content')!.focus();});
+app.addEventListener('click',event=>{
+ const link=(event.target as Element).closest<HTMLAnchorElement>('a[href]');
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!link||link.target||link.hasAttribute('download'))return;
+ const hash=link.getAttribute('href')!;
+ if(hash===location.hash&&parseRoute(hash).page==='device'){event.preventDefault();navigate(hash);}
+});
 window.addEventListener('hashchange',()=>void render());
 void render();
