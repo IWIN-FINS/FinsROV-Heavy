@@ -1,6 +1,6 @@
 # FinsROV 3D 高斯实物与走线导览站
 
-[项目首页](../README.zh-CN.md) · [在线访问 ↗](https://iwin-fins.github.io/FinsROV-Heavy/)
+[项目首页](../README.zh-CN.md) · [复刻教程](../docs/README.zh-CN.md)
 
 本网站基于 **Vite、TypeScript、Three.js 和 Spark** 构建，直接加载仓库中的 3D Gaussian Splatting（`.spz`）实拍三维重建模型，将 FinsROV-Heavy 的整机外观、电子舱内部器件摆放与线束走向以可交互三维视图呈现，并与仓库中的图文复刻教程同步联动。
 

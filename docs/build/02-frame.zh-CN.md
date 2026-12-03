@@ -1,6 +1,6 @@
 # 02 · 机架、浮力块与推进器安装
 
-[复刻教程目录](../README.zh-CN.md) · 上一步：[01 · 系统总览与备料](01-overview.zh-CN.md) · 下一步：[03 · 电源保护板](03-power-board.zh-CN.md) · [在线整机 3D 视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/robot)
+[复刻教程目录](../README.zh-CN.md) · 上一步：[01 · 系统总览与备料](01-overview.zh-CN.md) · 下一步：[03 · 电源保护板](03-power-board.zh-CN.md) · [3D 导览站（`#/robot`）](../../web/README.zh-CN.md)
 
 本章说明铝合金主框架、电池舱滑座、浮力块预埋螺母及八台推进器的机械装配要点。
 

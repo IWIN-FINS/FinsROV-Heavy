@@ -1,6 +1,6 @@
 /*******************************************************************************
  * Copyright (c) 2023. 
- * IWIN-FINS Lab, Shanghai Jiao Tong University, Shanghai, China.
+ * Open-Source Underwater Robotics Contributors.
  * All rights reserved.
  ******************************************************************************/
 

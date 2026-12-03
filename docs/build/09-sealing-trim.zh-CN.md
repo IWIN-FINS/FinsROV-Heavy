@@ -1,6 +1,6 @@
 # 09 · 密封检查与水中配平
 
-[复刻教程目录](../README.zh-CN.md) · 上一步：[07 · 整机联调检查](07-bring-up.zh-CN.md) · [在线整机 3D 视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/robot)
+[复刻教程目录](../README.zh-CN.md) · 上一步：[07 · 整机联调检查](07-bring-up.zh-CN.md) · [3D 导览站（`#/robot`）](../../web/README.zh-CN.md)
 
 在台架联调全部通过后，按以下步骤完成电子舱与电池舱的密封装配、检漏测试及水中配平。
 

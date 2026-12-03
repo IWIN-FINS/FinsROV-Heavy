@@ -12,16 +12,14 @@ FinsROV-Heavy runs **FineSUB** firmware on the **DJI RoboMaster Development Boar
 | --- | --- | --- | --- |
 | [`SUB/`](SUB/) | **Default** — joystick teleoperation with attitude, depth, and lighting assistance | `115200 / 8N1` (28 B cmd / 64 B telemetry) | `aebf944` |
 | [`inertial-odometry/`](inertial-odometry/) | **Research** — high-rate IMU, 4× depth, 8× thruster RPM & throttle, voltage, and timestamp telemetry | `460800 / 8N1` (52 B cmd / 100 B telemetry) | `d2fbd78` |
-| [`integrated/`](integrated/) | **Experimental** — MAVLink 2 overlay paired with `fins_bridge` and [NXTelemetryMonitor](https://github.com/ganju2390/NXTelemetryMonitor/tree/5ebe00e2573c8df5b5ad376915fab2da0644c188) ([guide](../docs/software/pc-nx-mcu.zh-CN.md)) | `460800 / 8N1` (MAVLink 2) | Overlay on `inertial-odometry` |
-
-Upstream firmware history is maintained at [FineSUB (Gitee)](https://gitee.com/gan-ju/FineSUB).
+| [`integrated/`](integrated/) | **Experimental** — MAVLink 2 overlay paired with `fins_bridge` and the companion MAVLink 2 ground station (`commit 5ebe00e`, [guide](../docs/software/pc-nx-mcu.zh-CN.md)) | `460800 / 8N1` (MAVLink 2) | Overlay on `inertial-odometry` |
 
 ## Clone & Submodules
 
 Both firmware trees pin `CMSIS-DSP` (`4ee6da9`) and `ETL` (`a12dbbd`) as Git submodules:
 
 ```powershell
-git clone --recurse-submodules https://github.com/IWIN-FINS/FinsROV-Heavy.git
+git clone --recurse-submodules <repository-url>
 cd FinsROV-Heavy
 ```
 

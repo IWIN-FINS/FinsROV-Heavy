@@ -8,6 +8,6 @@ Download [interactive-bom.html](interactive-bom.html?raw=true) and open it local
 
 > [!IMPORTANT]
 > **`R12` is removed in the final design—do not populate `R12`.**
-> The interactive BOM HTML was exported before `R12` was deleted and still shows `R12` (`10 kΩ`, `R0603`). Skip `R12` when soldering, or export fresh fabrication/SMT files directly from the [EasyEDA Open-Source Project](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban).
+> The interactive BOM HTML was exported before `R12` was deleted and still shows `R12` (`10 kΩ`, `R0603`). Skip `R12` during hand soldering or SMT assembly.
 >
-> **最终版设计已移除 `R12`，焊接时请跳过 `R12`。** 如需直接发厂贴片，请从[立创开源工程](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban)导出最新 BOM 与坐标文件。
+> **最终版设计已移除 `R12`，手工焊接或贴片时请跳过 `R12`。**

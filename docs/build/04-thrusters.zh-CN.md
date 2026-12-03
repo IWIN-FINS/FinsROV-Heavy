@@ -1,6 +1,6 @@
 # 04 · 推进器、电调分组与固件通道映射
 
-[复刻教程目录](../README.zh-CN.md) · 上一步：[03 · 电源保护板](03-power-board.zh-CN.md) · 下一步：[08 · 电子舱装配](08-enclosure-assembly.zh-CN.md) · [电调 1 3D 视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/device/esc-1)
+[复刻教程目录](../README.zh-CN.md) · 上一步：[03 · 电源保护板](03-power-board.zh-CN.md) · 下一步：[08 · 电子舱装配](08-enclosure-assembly.zh-CN.md) · [3D 导览站（`#/device/esc-1`）](../../web/README.zh-CN.md)
 
 FinsROV-Heavy 使用 **2 块四合一 BLHeli_32 电调**驱动 8 台水下推进器，并通过一对定制电调对插板（`EC-08` / `EC-09`）连接电机端舱盖的 8 个 `1W3PIN` 水密插座。
 

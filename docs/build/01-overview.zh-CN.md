@@ -1,6 +1,6 @@
 # 01 · 系统总览与备料准备
 
-[复刻教程目录](../README.zh-CN.md) · 下一步：[02 · 机架、浮力块与推进器安装](02-frame.zh-CN.md) · [在线整机 3D 视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/robot)
+[复刻教程目录](../README.zh-CN.md) · 下一步：[02 · 机架、浮力块与推进器安装](02-frame.zh-CN.md) · [3D 导览站（`#/robot`）](../../web/README.zh-CN.md)
 
 本章帮助你快速熟悉 FinsROV-Heavy 的整体构成、CAD 模型与物料清单（BOM）的检索方式，以及整机坐标系定义，方便在采购和加工前建立全局认识。
 
@@ -20,7 +20,7 @@
 
 建议按以下顺序核对模型并组织采购和加工：
 
-1. **查看总装 CAD**：打开[主体装配 STEP](../../hardware/cad/主体装配.step?raw=true)了解整机外装布局，解压[舱内装配 STEP](../../hardware/cad/舱内装配.step.zip?raw=true)查看电子舱板卡支架与端盖结构；也可以同步打开[在线 3D 高斯导览](https://iwin-fins.github.io/FinsROV-Heavy/)直观查看实物摆放与走线。
+1. **查看总装 CAD**：打开[主体装配 STEP](../../hardware/cad/主体装配.step?raw=true)了解整机外装布局，解压[舱内装配 STEP](../../hardware/cad/舱内装配.step.zip?raw=true)查看电子舱板卡支架与端盖结构；也可以同步启动[3D 高斯导览站（`web/`）](../../web/README.zh-CN.md)直观查看实物摆放与走线。
 2. **按工艺拆分 BOM 下单**：分别打开[本体 BOM（CSV](../../hardware/bom/BOM.csv) / [Excel）](../../hardware/bom/BOM.xlsx?raw=true)与[舱内 BOM（CSV](../../hardware/bom/BOM-electronics.csv) / [Excel）](../../hardware/bom/BOM-electronics.xlsx?raw=true)，按“准备方式”列分组准备：成品采购、CNC 加工、铝合金钣金、FDM 3D 打印、浮力块定制及 PCB 制板。
 3. **定位单件加工文件**：按 BOM 编号在[机械单件索引](../../hardware/mechanical/FILES.md)中直接获取对应的 STEP / 3MF / PDF 原文件。
 
