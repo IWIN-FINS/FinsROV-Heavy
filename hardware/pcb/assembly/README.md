@@ -1,9 +1,13 @@
-# Power board assembly / 电源板装联
+# Power Board Interactive BOM / 电源板交互式装联 BOM
 
-[设计附件](../../../docs/build/03-power-board.zh-CN.md) · [Project home](../../../README.md)
+[03 · Power Board Guide](../../../docs/build/03-power-board.zh-CN.md) · [PCB Index](../README.md) · [Project Home](../../../README.md)
 
-Download [interactive-bom.html](interactive-bom.html?raw=true) and open it locally in a browser. GitHub does not execute the interactive HTML in its file viewer. The source attachment was named `InteractiveBOM_PCB2_1_2026-4-8 (1).html` and has been preserved byte-for-byte.
+Download [interactive-bom.html](interactive-bom.html?raw=true) and open it locally in a browser to highlight component pads and designators during hand soldering (GitHub does not render interactive HTML directly).
 
-**The author confirmed on 2026-11-18 that R12 was removed from the final EDA design.** The preserved historical HTML still lists R12 (10 kΩ, R0603, C25804) with `is_mount: true`; do not use it to add R12 to the final design. The preserved files document their original export versions. The archived board data is unchanged.
+请点击上方链接将 `interactive-bom.html` 下载到本地并用浏览器打开，即可按位号交互高亮焊盘位置，辅助手工焊接。
 
-下载后可在本地浏览器打开旧交互式 BOM。作者已确认最终 EDA 删除 R12，无需再决定焊或不焊；旧HTML不是最终版装联清单。旧 HTML 仅作历史参考，第三方生成器声明保留。
+> [!IMPORTANT]
+> **`R12` is removed in the final design—do not populate `R12`.**
+> The interactive BOM HTML was exported before `R12` was deleted and still shows `R12` (`10 kΩ`, `R0603`). Skip `R12` when soldering, or export fresh fabrication/SMT files directly from the [EasyEDA Open-Source Project](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban).
+>
+> **最终版设计已移除 `R12`，焊接时请跳过 `R12`。** 如需直接发厂贴片，请从[立创开源工程](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban)导出最新 BOM 与坐标文件。

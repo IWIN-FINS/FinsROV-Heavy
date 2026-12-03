@@ -10,7 +10,7 @@
         "esc-1",
         "esc-2"
       ],
-      "operation": "断电状态下核对八台电机、穿舱出线和电调输出组的编号",
+      "operation": "断电核对八台推进器、穿舱出线、对插板与两块电调的分组编号",
       "photo_ids": [
         "motor-layout",
         "motor-panel",
@@ -24,7 +24,7 @@
     },
     {
       "id": "terminal-identification",
-      "title": "上下排端子用途识别",
+      "title": "上下排接线端子说明（18P / 20P）",
       "path": "docs/build/terminal-identification.zh-CN.md",
       "device_ids": [
         "terminal-18",
@@ -37,7 +37,7 @@
     },
     {
       "id": "pressure-modbus",
-      "title": "本机压力Modbus读取与地址设置",
+      "title": "压力传感器 RS-485 Modbus 配置",
       "path": "docs/build/05-pressure-sensors.zh-CN.md",
       "device_ids": [
         "terminal-20",
@@ -50,12 +50,12 @@
     },
     {
       "id": "jetson-ethernet",
-      "title": "PC与Jetson直连网络检查",
+      "title": "Jetson Orin NX 网络、串口与图传配置",
       "path": "docs/build/06-jetson.zh-CN.md",
       "device_ids": [
         "nx"
       ],
-      "operation": "检查已运行系统的静态IPv4直连及只读设备信息",
+      "operation": "配置静态以太网直连、UART3 串口、控制转发、H.264 图传与开机自启",
       "evidence": [
         "docs/assets/jetson/image_01.jpg",
         "docs/assets/jetson/image_02.png"

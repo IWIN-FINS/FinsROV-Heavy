@@ -1,12 +1,12 @@
 export type Device = {id:string;name:string;short:string;category:string;bom:string;description:string;position:string;known:string[];marker?:boolean;};
 export const devices:Device[]=[
- {id:'nx',name:'Jetson Orin NX',short:'NX 机载计算机',category:'计算与控制',bom:'EC-02 / EC-03',marker:true,description:'设备舱内的机载计算模块。',position:'带黑色散热风扇的一侧，蓝色安装板上部。',known:['作者照片标出了载板的 ETH-NET、POWER、UART 和 CAM 接口区域。']},
- {id:'mcu',name:'RoboMaster A 主控板',short:'RoboMaster A',category:'计算与控制',bom:'EC-01',description:'原机使用的主控板。',position:'设备舱内的控制设备。',known:['作者标注照片用 A、B、C 标出灯光 PWM 接口区域。','三路 PWM 信号保持独立。']},
- {id:'power',name:'配电板',short:'配电板',category:'供电与驱动',bom:'',description:'作者供电照片中的设备舱配电板。',position:'照片显示配电板及周围电源线。',known:[]},
- ...[1,2].map(n=>({id:`esc-${n}`,name:`四合一电调 ${n}`,short:`电调 ${n}`,category:'供电与驱动',bom:'EC-05',description:'断电核对电机线束编号与输出分组。',position:n===1?'作者电调侧标注图下方的一块。':'作者电调侧标注图上方的一块。',known:[n===1?'电调 1 对应 M2 / M3 / M6 / M7。':'电调 2 对应 M1 / M4 / M5 / M8。','照片中的红字为电机号，每号代表一台电机的三根相线。']})),
- {id:'rs485',name:'串口转 RS-485 模块',short:'RS-485 转换器',category:'信号与接口',bom:'',description:'作者近照中的串口转换模块。',position:'模块带绿色螺钉端子。',known:['近照可见 GND、A、B 丝印。','作者于 2026-12-01 确认，本机压力传感器默认 RS-485 波特率为 115200。']},
- {id:'terminal-20',name:'20P 压力端子排',short:'20P 压力端子排',category:'信号与接口',bom:'EC-10',description:'下排 20P 接线端子用于压力计。',position:'作者于 2026-12-01 确认：压力计使用下面一排 20P 端子。',known:['作者指定的压力端子用途示意图见“上下排端子用途识别”指南。']},
- {id:'terminal-18',name:'18P 灯光端子排',short:'18P 灯光端子排',category:'信号与接口',bom:'EC-11',description:'上排 18P 接线端子用于灯光。',position:'作者于 2026-12-01 确认：灯光使用上面一排 18P 端子。',known:['作者指定的灯光端子用途示意图见“上下排端子用途识别”指南。','三路 PWM 信号保持独立。']},
- {id:'aux-board',name:'IMU 与无线烧写器安装板',short:'蓝色辅助安装板',category:'计算与控制',bom:'实物安装组',marker:true,description:'NX 旁的蓝色安装板。',position:'可切换正反面观察。',known:['作者确认正面安装接线端子与无线烧写器，背面安装 IMU。']},
+ {id:'nx',name:'Jetson Orin NX',short:'NX 机载计算机',category:'计算与控制',bom:'EC-02 / EC-03',marker:true,description:'机载计算单元，负责视频推流、地面站网络通信与串口控制转发。',position:'位于黑色散热风扇一侧、蓝色辅助安装板上方。',known:['载板标注有 ETH-NET、POWER、UART 与 CAM 四个主要接口区域。','经 U1 串口（/dev/ttyTHS1）三线连接至 RoboMaster A 主控板 UART3（不含 5V 电源线）。']},
+ {id:'mcu',name:'RoboMaster A 主控板',short:'RoboMaster A',category:'计算与控制',bom:'EC-01',description:'底层运动控制主板（STM32F427），负责 IMU、压力传感器采集与八路 DShot 电调控制。',position:'安装于电子舱中部主控支架（MTI-03）上。',known:['板上 A、B、C 三个杜邦公座对应三路独立灯光 PWM 输出。','UART3 接 Jetson、UART7 接 H30 IMU、UART8 经 RS-485 模块接四只压力传感器。']},
+ {id:'power',name:'配电与保护板',short:'电源保护板',category:'供电与驱动',bom:'EC-07',description:'基于 LM5069 的电源缓启动与过流保护板，承担整机主供电分配。',position:'安装于电子舱电源底板（MTI-07）上。',known:['XT30 直供 RoboMaster A，两块电调各由独立 12 AWG + XT60 供电。','最终版设计已移除 R12，焊接时请勿贴装 R12。']},
+ ...[1,2].map(n=>({id:`esc-${n}`,name:`四合一电调 ${n}`,short:`电调 ${n}`,category:'供电与驱动',bom:'EC-05',description:n===1?'驱动 4 台垂直推进器的四合一 BLHeli_32 电调（支持双向 DShot）。':'驱动 4 台水平推进器的四合一 BLHeli_32 电调（支持双向 DShot）。',position:n===1?'靠近主控板一侧（电调标注图下方）。':'靠外侧一端（电调标注图上方）。',known:[n===1?'电调 1 对应垂直推进器：M2 / M3 / M6 / M7。':'电调 2 对应水平推进器：M1 / M4 / M5 / M8。','红字编号代表电机号，每台电机的三根相线须保持成组连接。']})),
+ {id:'rs485',name:'串口转 RS-485 模块',short:'RS-485 转换器',category:'信号与接口',bom:'',description:'连接 RoboMaster A UART8 与下排 20P 压力传感器总线的电平转换模块。',position:'带绿色螺钉端子（丝印 GND、A、B），位于主控与端子排附近。',known:['模块采用 5 V 供电，与主控串口按 RX-RX、TX-TX 连接。','压力传感器默认 RS-485 通信参数为 115200 / 8N1。']},
+ {id:'terminal-20',name:'20P 压力与总线端子排',short:'20P 压力端子排',category:'信号与接口',bom:'EC-10',description:'下排 20 位 H3800 接线端子排，转接四只压力传感器、PLC 载波与电池 CAN。',position:'位于蓝色安装板下方一排（下排 20P）。',known:['四只压力计共用 12V（来自 A 板）、GND、485+、485- 四个独立 4P 短接组。','严禁将上排 6S 电池直供接到下排 12V 压力供电组；PLC（2P）与 CAN（2P）各自独立不短接。']},
+ {id:'terminal-18',name:'18P 灯光与供电端子排',short:'18P 灯光端子排',category:'信号与接口',bom:'EC-11',description:'上排 18 位 H3800 接线端子排，用于 3 盏补光灯与 NX 的 6S 供电及 PWM 信号分配。',position:'位于蓝色安装板上方一排（上排 18P）。',known:['6S 电池正/负极各占 4P（用 4P 短接件连通三灯与 NX 供电）。','三路灯光 PWM 各占 1P，分别接主控 A/B/C 口，切勿短接。']},
+ {id:'aux-board',name:'IMU 与无线烧写器安装板',short:'蓝色辅助安装板',category:'计算与控制',bom:'舱内辅助安装组',marker:true,description:'位于 NX 旁的蓝色双面安装板，用于集中布置接线端子、无线烧写器与 H30 IMU。',position:'支持切换正/反面视角查看双面器件布局。',known:['正面布置接线端子排与无线烧写器。','背面固定 H30 IMU（连接主控 UART7，921600 bps）。']},
 ];
 export const deviceById=new Map(devices.map(device=>[device.id,device]));

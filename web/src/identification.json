@@ -1,6 +1,6 @@
 [
- {"device":"nx","source":"hardware/electrical/references/nx-wiring/图片1.png","image":"identification/nx-ports.png","caption":"作者标注的 NX 载板接口区域：ETH-NET、POWER、UART、CAM。"},
- {"device":"mcu","source":"hardware/electrical/references/lighting/图片4.png","image":"identification/mcu-pwm.png","caption":"作者标注的主控板 PWM 区域与 A、B、C 位置。"},
- {"device":"power","source":"hardware/electrical/references/power-distribution/分电板接线-1.jpeg","image":"identification/power-board.jpeg","caption":"配电板与周围线束的原机照片。"},
- {"device":"rs485","source":"hardware/electrical/references/rs485/IMG_20261130_173012.jpeg","image":"identification/rs485-module.jpeg","caption":"串口转换模块近照，可见 GND、A、B 丝印。"}
+ {"device":"nx","source":"hardware/electrical/references/nx-wiring/图片1.png","image":"identification/nx-ports.png","caption":"Jetson Orin NX 载板接口布局：ETH-NET、POWER、UART、CAM。"},
+ {"device":"mcu","source":"hardware/electrical/references/lighting/图片4.png","image":"identification/mcu-pwm.png","caption":"RoboMaster A 主控板灯光 PWM 区域（A、B、C 三路独立接口）。"},
+ {"device":"power","source":"hardware/electrical/references/power-distribution/分电板接线-1.jpeg","image":"identification/power-board.jpeg","caption":"电子舱配电板及周围电源线束实拍。"},
+ {"device":"rs485","source":"hardware/electrical/references/rs485/IMG_20261130_173012.jpeg","image":"identification/rs485-module.jpeg","caption":"串口转 RS-485 模块实拍（丝印 GND、A、B）。"}
 ]

@@ -1,96 +1,91 @@
-# 嵌入式固件
+<p align="right"><a href="README.md" lang="en">English</a> · <strong>简体中文</strong></p>
 
-[English](README.md) · [项目首页](../README.zh-CN.md)
+# 嵌入式固件说明
 
-**当前默认选择 `firmware/SUB`，以手柄控制复刻机器人。** 默认组合为 SUB 固件 → [SUB Jetson 转发与视频脚本](../software/jetson/README.md) → 原 SUB 手柄上位机，网络检查见 [Jetson 网络任务](../docs/build/06-jetson.zh-CN.md)。原SUB Windows程序不在本仓库分发，不能用新 MAVLink 上位机直接替代。
+[项目首页](../README.zh-CN.md) · [复刻教程](../docs/README.zh-CN.md)
 
-SUB 的对外控制入口以手柄为限，本次默认部署不包含轨迹控制或在线惯性里程计推理；源码中已有的姿态、深度和灯光辅助控制保留。两套快照均基于 FineSUB，目标为搭载 STM32F427 的 RoboMaster A 型开发板。此处“默认”指复刻配置，不改变仓库的 Git 默认分支。
+FinsROV-Heavy 在 **DJI RoboMaster 开发板 A 型（`STM32F427IIH6`）** 上运行 **FineSUB** 嵌入式固件。常规复刻与手柄遥控请默认选用 **`firmware/SUB`**，配合 [Jetson 机载转发与图传脚本](../software/jetson/README.md) 使用。
 
-| 目录 | FineSUB 分支 | 用途 | 源提交 |
+## 固件版本选择
+
+| 目录 | 适用场景 | 上位机串口（`USART3`） | FineSUB 源提交 |
 | --- | --- | --- | --- |
-| [SUB](SUB/) | SUB | **默认**：手柄操控，保留姿态、深度与灯光辅助控制 | aebf944b803303c2d26dd1476c9a3496fb3a9a91 |
-| [inertial-odometry](inertial-odometry/) | 惯性里程计实验 | **可选实验**：输出 IMU、深度、8 路推进器转速与油门、电池电压及时间戳 | d2fbd78d23361b05f18b15ae8768a1a8b621330c |
+| [`SUB/`](SUB/) | **默认推荐** — 手柄操控，含姿态、定深与灯光辅助控制 | `115200 / 8N1`（28 B 下发 / 64 B 遥测） | `aebf944` |
+| [`inertial-odometry/`](inertial-odometry/) | **科研实验** — 扩展高频遥测（IMU、4 路深度、8 路转速/油门、电压与时间戳） | `460800 / 8N1`（52 B 下发 / 100 B 遥测） | `d2fbd78` |
+| [`integrated/`](integrated/) | **实验开发** — MAVLink 2 覆盖层，配套 `fins_bridge` 与 [NXTelemetryMonitor](https://github.com/ganju2390/NXTelemetryMonitor/tree/5ebe00e2573c8df5b5ad376915fab2da0644c188)（[说明](../docs/software/pc-nx-mcu.zh-CN.md)） | `460800 / 8N1`（MAVLink 2） | 复用 `inertial-odometry` |
 
-两份快照于 2026-11-11 从本地 FineSUB 对应分支头导出，与当时本地远端跟踪引用一致。快照包含各分支的源码树、板级支持和框架文档。整理时省略了 `.idea/` 编辑器配置，依赖声明移到仓库根目录的 `.gitmodules`，文本换行由原有 Git 属性处理。完整提交历史可在上游仓库查看。[FineSUB 上游](https://gitee.com/gan-ju/FineSUB)
+完整上游提交历史见 [FineSUB 仓库（Gitee）](https://gitee.com/gan-ju/FineSUB)。
 
-## 获取源码与依赖
+## 拉取源码与子模块依赖
 
-~~~powershell
+固件依赖 `CMSIS-DSP`（`4ee6da9`）和 `ETL`（`a12dbbd`）两个 Git 子模块：
+
+```powershell
 git clone --recurse-submodules https://github.com/IWIN-FINS/FinsROV-Heavy.git
 cd FinsROV-Heavy
-~~~
+```
 
-已有 Git 工作副本时，在仓库根目录执行以下命令。
+如已克隆仓库但未初始化子模块，在根目录执行：
 
-~~~powershell
+```powershell
 git submodule update --init --recursive
-~~~
+```
 
-使用带子模块的 Git 克隆获取依赖源码。两套固件分别固定以下相同版本。
+## Windows 编译方法
 
-| 依赖 | 提交 |
-| --- | --- |
-| CMSIS-DSP | 4ee6da97c239071283d869de7c636d7621280e7c |
-| ETL | a12dbbd91174e895bdd5492826b0226b9668fc5f |
+安装 **CMake 3.21+**、**Ninja** 与 Keil MDK 中的 **Arm Compiler 6**，并将 `cmake.exe`、`ninja.exe`、`armclang.exe`、`armlink.exe`、`fromelf.exe` 加入系统 `PATH`。
 
-## Windows 编译
+> [!TIP]
+> 请确保源码目录与构建目录均为**无空格的纯英文路径**（例如 `C:/src/FinsROV-Heavy`），避免 Arm Compiler 链接阶段路径报错。
 
-安装 CMake 3.21 或更高版本、Ninja，以及 Keil MDK 中的 Arm Compiler 6。将 `cmake.exe`、`ninja.exe`、`armclang.exe`、`armlink.exe` 和 `fromelf.exe` 所在目录加入 `PATH`。源码和构建目录采用无空格的纯英文路径，例如 `C:/src/FinsROV-Heavy`。此次验证中，原工程链接配置在含中文和空格的源码路径下报错。
+在仓库根目录编译默认 **`SUB`** 固件：
 
-默认只需在仓库根目录构建 SUB：
-
-~~~powershell
-# 默认：SUB 手柄操控
+```powershell
 cmake -S firmware/SUB -B build/SUB -G Ninja
 cmake --build build/SUB --target Robomaster_A --parallel
-~~~
+```
 
-仅在需要惯性里程计实验快照时，单独构建下列可选版本：
+按需编译可选科研版本：
 
-~~~powershell
-# 可选实验：不属于默认复刻步骤
+```powershell
+# 惯性里程计实验版
 cmake -S firmware/inertial-odometry -B build/inertial-odometry -G Ninja
 cmake --build build/inertial-odometry --target Robomaster_A --parallel
-~~~
 
-输出位于对应构建目录的 `bin/Robomaster_A.elf` 和 `bin/Robomaster_A.hex`。2026-11-11 已在纯英文源码与构建路径下，用 Arm Compiler 6.24、CMake 和 Ninja 完成两套固件的编译及链接验证。导出快照的烧录和实机下水验证尚待执行。
+# MAVLink 2 集成开发版
+cmake -S firmware/integrated -B build/integrated -G Ninja
+cmake --build build/integrated --target Robomaster_A --parallel
+```
 
-原有 MDK 工程位于各版本的 `BSP/Robomaster_A/MDK-ARM/Robomaster_A.uvprojx`。此次已验证的构建入口为 CMake 的 `Robomaster_A` 目标。
+编译产物输出至 `build/<版本>/bin/Robomaster_A.elf` 与 `Robomaster_A.hex`，可使用 ST-Link / DAP-Link 烧录（OpenOCD 配置位于 `<版本>/OpenOCD/`），也可打开 `<版本>/BSP/Robomaster_A/MDK-ARM/Robomaster_A.uvprojx`。
 
-## 上位机协议匹配
+## 外设与通信参数对照
 
-| 配置 | SUB | 惯性里程计实验 |
+| 接口 | `SUB`（默认） | `inertial-odometry` |
 | --- | --- | --- |
-| 上位机串口 | USART3，115200 波特率 | USART3，460800 波特率 |
-| 上位机下发帧 | 28 字节 | 52 字节 |
-| 单片机遥测帧 | 64 字节 | 100 字节 |
-| IMU 接口 | UART7，921600 波特率 | UART7，921600 波特率，DMA 接收 |
-| 水压计接口 | UART8，115200 波特率，地址 0x01–0x04 | UART8，115200 波特率，地址 0x01–0x04 |
+| **上位机串口（`USART3`）** | `115200 / 8N1` · 28 B 下发 / 64 B 遥测 | `460800 / 8N1` · 52 B 下发 / 100 B 遥测 |
+| **IMU（`UART7`）** | `921600`（H30 IMU） | `921600`，DMA 接收（H30 IMU） |
+| **压力传感器（`UART8`）** | `115200 / 8N1`，Modbus 地址 `0x01–0x04` | `115200 / 8N1`，Modbus 地址 `0x01–0x04` |
 
-下发帧以 `0xAA` 开头，末尾为低字节在前的两字节 CRC。载荷和 CRC 实现见所选版本的 `Services/V5Streamer/Streamer.hpp` 与 `Algorithms/Verification/CRC.cpp`。遥测字段和打包方式见 `Components/SUB/V5_SUB.hpp` 中的 `UploadData`。
+下发帧以 `0xAA` 起始，末尾附 2 字节小端序 Modbus CRC16（实现见 `Services/V5Streamer/Streamer.hpp` 与 `Algorithms/Verification/CRC.cpp`）；遥测结构体见 `Components/SUB/V5_SUB.hpp` 中的 `UploadData`。
 
-实验快照的 `TaskTest()` 将归一化上位机指令传给机器人控制器。按源码说明将 `enablePathTracking` 设为零，当前任务入口未调用文件中保留的轨迹跟踪类。实验版目标深度初值为 `-0.1f`，更新目标深度的函数体已注释。复现时需对照实机核对 `V5_SUB.hpp` 中记录的压力零偏和控制参数。
+> [!NOTE]
+> `SUB`、`inertial-odometry` 与 `integrated`（MAVLink 2）使用不同协议，请务必成套匹配对应固件与 Jetson 脚本。
 
-配套 SUB 的 [Jetson 控制转发与视频脚本](../software/jetson/README.md) 已提供，[配置教程](../docs/build/06-jetson.zh-CN.md) 包含网络、串口和开机自启。该脚本不适用于惯性里程计实验协议。
+## 核心源码入口
 
-## 可选 MAVLink 集成实验
+以下路径相对于所选固件目录：
 
-[MCU 集成覆盖层](integrated/)及其新 NX 桥接保留为可选实验，不作为默认复刻入口，也不与 SUB 转发脚本混用。[三端实验说明](../docs/software/pc-nx-mcu.zh-CN.md)记录已有本地闭环验证，以及该集成版本独有的未校准定深禁用、辅助动作未接入和真实推理缺项。这些限制不表示 SUB 源码中的灯光、姿态或深度辅助控制被删除。两套旧快照的构建和历史验证记录均保留。
-
-## 源码入口
-
-下表路径相对于所选固件目录。
-
-| 路径 | 用途 |
+| 路径 | 功能说明 |
 | --- | --- |
-| `Interface/Examples/TaskSUB.cpp` | 设备实例、电机通道、PID 参数与操控任务 |
+| `Interface/Examples/TaskSUB.cpp` | 设备实例、电机 DShot 通道、PID 参数与主控制任务 |
 | `Components/SUB/V5_SUB.hpp` | 机器人控制器、压力零偏与遥测定义 |
-| `Services/V5Streamer/Streamer.hpp` | 上位机指令解码 |
-| `Devices/IMU/H30_IMU.hpp` | H30 IMU 解码 |
-| `BSP/Robomaster_A/` | 外设配置、板级映射与工程文件 |
-| `OpenOCD/` | ST-Link 和 DAP-Link 配置 |
-| `Docs/` | 原有 FineSUB 框架文档 |
+| `Services/V5Streamer/Streamer.hpp` | 上位机控制帧解码 |
+| `Devices/IMU/H30_IMU.hpp` | H30 IMU 数据解析 |
+| `Devices/PressureSensor/XS_PressureSensor.hpp` | RS-485 Modbus 压力传感器驱动 |
+| `BSP/Robomaster_A/` | STM32 外设配置、引脚映射与 Keil 工程 |
+| `OpenOCD/` | ST-Link / DAP-Link 烧录配置 |
 
 ## 许可证
 
-两套 FineSUB 源码按各自目录内的 MPL-2.0 许可证发布，随附依赖和子模块适用其各自许可证。[SUB 许可证](SUB/LICENSE) · [实验版许可证](inertial-odometry/LICENSE)
+两套 FineSUB 固件源码采用 **MPL-2.0** 许可证（[SUB](SUB/LICENSE) · [惯性里程计实验版](inertial-odometry/LICENSE)），第三方依赖与子模块适用其各自许可证。

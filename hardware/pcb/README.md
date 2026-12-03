@@ -1,8 +1,8 @@
-# PCB files / PCB 资料
+# Custom PCBs / 定制 PCB 资料
 
-[Project home](../../README.md) · [中文首页](../../README.zh-CN.md) · [电气资料](../electrical/README.zh-CN.md)
+[Project Home](../../README.md) · [中文首页](../../README.zh-CN.md) · [Electrical Docs](../electrical/README.zh-CN.md)
 
-| Board / 板卡 | Files / 文件 | Status / 状态 |
+| Board / 板卡 | Files / 资料 | Notes / 说明 |
 | --- | --- | --- |
-| EC-07 power protection / 电源保护板 | [PowerBoard.zip](PowerBoard.zip?raw=true) · [Assembly / 装联](assembly/README.md) · [版本核对](assembly/revision-checklist.zh-CN.md) | Historical export. 原导出版本归档，最终EDA删除R12的作者说明另列。 |
-| ESC adapter pair / 两块电调对插板 | [归档、哈希、板内网络与制造说明](esc-adapter/README.zh-CN.md) · [电调侧 ZIP](esc-adapter/archives/电调对插板-电调侧.zip?raw=true) · [插头侧 ZIP](esc-adapter/archives/电调对插板-插头侧.zip?raw=true) | Original exports preserved on 2026-11-30; EC-08/09 structure comparison, fabrication settings, assembly and mating pinout are documented separately. 原制板图形和板内设计网络归档，不是实板检测或跨板配插记录。 |
+| **Power Protection Board (`EC-07`, LM5069)**<br/>电源缓启动与过流保护板 | [EasyEDA Project](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban) · [Gerber ZIP](PowerBoard.zip?raw=true) · [Interactive BOM](assembly/README.md) · [Build Guide](../../docs/build/03-power-board.zh-CN.md) | **`R12` is removed in the final design—leave `R12` unpopulated.**<br/>最终版设计已删除 `R12`，装联时请勿焊接。 |
+| **ESC Adapter Pair (`EC-08` / `EC-09`)**<br/>两块电调对插板 | [ESC-side ZIP](esc-adapter/archives/电调对插板-电调侧.zip?raw=true) · [Plug-side ZIP](esc-adapter/archives/电调对插板-插头侧.zip?raw=true) · [Detailed Notes & Netlists](esc-adapter/README.zh-CN.md) | 2-layer Gerber fabrication packages and board-local netlists for routing 8× 3-phase motor harnesses.<br/>两层板制板包与板内网络表，用于 8 路电机相线对插。 |

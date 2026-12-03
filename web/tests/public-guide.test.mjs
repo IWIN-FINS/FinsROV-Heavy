@@ -16,10 +16,10 @@ test('all four approved tasks retain source content and their own resources',asy
  }
  assert.equal((guides[0].html.match(/<img /g)||[]).length,4);
  const pressure=guides.find(g=>g.id==='pressure-modbus').html;
- assert.match(pressure,/单位与小数位为只读/);assert.match(pressure,/01 03 00 16 00 02 25 CF/);assert.match(pressure,/02 06 00 0F 00 00 B9 FA/);
- assert.match(pressure,/保持总线上一个主站/);assert.match(pressure,/0016起，2个寄存器/);
+ assert.match(pressure,/单位与小数位寄存器均为只读/);assert.match(pressure,/01 03 00 16 00 02 25 CF/);assert.match(pressure,/02 06 00 0F 00 00 B9 FA/);
+ assert.match(pressure,/仅有一个主站/);assert.match(pressure,/0x0016<\/code>（2 寄存器）/);
  const nx=guides.find(g=>g.id==='jetson-ethernet').html;
- assert.match(nx,/<pre><code>ping 192.168.0.2/);assert.match(nx,/<pre><code>cat \/etc\/os-release/);assert.equal((nx.match(/<img /g)||[]).length,3);
+ assert.match(nx,/<pre><code>ping 192.168.0.2/);assert.match(nx,/<pre><code>cat \/etc\/os-release/);assert.equal((nx.match(/<img /g)||[]).length,9);
  assert.doesNotMatch(guides.map(g=>g.html).join(''),/href="[^" ]*(04-thrusters|说明.txt|sys-01-original|software\/|development\/)/);
 });
 test('published allowlist bytes and identification evidence match originals',async()=>{

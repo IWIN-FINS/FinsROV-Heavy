@@ -3,7 +3,7 @@ export const guideAssets=Object.fromEntries([
  ...photoIds.map(id=>[`../assets/device-guides/${id}.jpg`,`docs/assets/device-guides/${id}.jpg`]),
  ['../assets/device-guides/manifest.json','docs/assets/device-guides/manifest.json'],
  ...['terminal-18.jpg','terminal-20.jpg','manifest.json'].map(name=>[`../assets/terminal-guides/${name}`,`docs/assets/terminal-guides/${name}`]),
- ...['image_01.jpg','image_02.png','image_07.png'].map(name=>[`../assets/jetson/${name}`,`docs/assets/jetson/${name}`]),
+ ...['image_01.jpg','image_02.png','image_03.jpg','image_04.jpg','image_05.jpg','image_06.jpg','image_07.png','image_08.png','image_09.png'].map(name=>[`../assets/jetson/${name}`,`docs/assets/jetson/${name}`]),
  ...['3131198342Modbus通讯协议 - FD.pdf','protocol-manifest.json'].map(name=>[`../../hardware/electrical/references/pressure-rs485/${name}`,`hardware/electrical/references/pressure-rs485/${name}`]),
 ]);
 export const assetPath=source=>`guide/${source}`;
@@ -11,6 +11,7 @@ export const guideLinks={
  ...Object.fromEntries(Object.entries(guideAssets).map(([link,source])=>[link,assetPath(source)])),
  '../README.zh-CN.md':'#/wiring',
  'terminal-identification.zh-CN.md':'#/device/terminal-20/guide/terminal-identification',
+ '05-pressure-sensors.zh-CN.md':'#/device/terminal-20/guide/pressure-modbus',
 };
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=path=>path.startsWith('<')&&path.endsWith('>')?path.slice(1,-1):path;

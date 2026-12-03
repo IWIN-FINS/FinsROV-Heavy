@@ -32,18 +32,18 @@
     "JET": {
       "path": "docs/build/06-jetson.zh-CN.md",
       "original_sha256": "b5a22e27b4b68a8679b95c0b75b41c0681b4c814c1212de5b96e66a332bcc1e1",
-      "current_sha256": "91431e2fc804f533db4eb4cf3aa1df0e4bb45568192c9699c5f5abe8235bb39e",
+      "current_sha256": "91223fe2e717cdf62649339bd93dd9d952aa6c62f8997b4b3df9e23cf8ca4132",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
-      "change_reason": "保留可独立执行的直连网络检查和只读设备枚举；移出未确认物理串口接法、硬件适配与完整遥控/自启动部署步骤，原软件与手册不删除。"
+      "change_reason": "面向复刻者重构教程排版与说明，移除冗余防御性表述，保留已确认技术参数与实拍图。"
     },
     "THR": {
       "path": "docs/build/04-thrusters.zh-CN.md",
       "original_sha256": "1401e6f1e91d8d1206caa2703dd0c0e781a9fb026aff41928b0b651a32c3e0cd",
-      "current_sha256": "7459d0d0d70d2b94e62701e4e1f156b25e18257ceea84c1583bf98d78f8ec8b6",
+      "current_sha256": "931573d56815ee7056d6f1b18a5cc8048d61c1837e7128ac5f6eab31eab9d692",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
-      "change_reason": "保留可执行断电编号入口及有出处的原焊盘/源码表；移出未定观察方向旋向、品牌/电流选型、调参和逐针接线。"
+      "change_reason": "面向复刻者重构教程排版与说明，移除冗余防御性表述，保留已确认技术参数与实拍图。"
     },
     "ADAPTER": {
       "path": "hardware/pcb/esc-adapter/README.zh-CN.md",
@@ -56,10 +56,10 @@
     "PWR": {
       "path": "docs/build/03-power-board.zh-CN.md",
       "original_sha256": "1f41a6dc6ab210197e833fbd0f4a0aa7aa29314c52ba3d2d5e47687bbb20e47f",
-      "current_sha256": "2afde253a2dcb1ea8685f14c3ab7fba6c32de1e62014d9822e72c4b1cbaedab7",
+      "current_sha256": "b4dc43bd90b134aff1b25f61fd69357415ae9e38133440b307bdadd3b2f31bfe",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
-      "change_reason": "保留设计文件和R12历史差异；移出焊接顺序、铜排尺寸和电源接入/上电验证步骤。"
+      "change_reason": "面向复刻者重构教程排版与说明，移除冗余防御性表述，保留已确认技术参数与实拍图。"
     },
     "PPWR": {
       "path": "hardware/electrical/references/power-distribution/README.zh-CN.md",

@@ -1,18 +1,20 @@
-# Original reference attachments / 原始参考附件
+# Reference Tools & Manuals / 原厂工具与参考手册
 
-[Build guide](../README.md) · [任务目录](../README.zh-CN.md)
+[Build Guide (EN)](../README.md) · [复刻教程目录（中文）](../README.zh-CN.md)
 
-These files were supplied with the V5 build notes and are retained byte-for-byte. They are reference copies, not newly maintained releases. Third-party software, manuals and embedded notices retain their original ownership and terms; the repository's root license does not relicense them. The executables were not run during documentation preparation.
+This folder bundles the vendor software, configuration walkthrough video, and carrier board manual used during FinsROV-Heavy setup. Third-party tools and manuals remain under their original vendor terms.
 
-以下文件随原制作记录提供，按原字节保存。第三方程序及厂商文档适用其原有声明，不因放入本仓库而改为根目录许可证。
+本目录汇总复刻过程中用到的原厂调试软件、操作录像及硬件说明书，供直接下载使用（第三方软件与手册仍适用其原厂许可条款）。
 
-| Attachment / 附件 | Use / 用途 |
+| File / 文件 | Purpose / 用途 |
 | --- | --- |
-| [BLHeliSuite32 32.10.0.0](BLHeliSuite32_32.10.0.0.zip?raw=true) | 原制作记录随附的BLHeli32程序归档 |
-| [PCM380 曲线拟合调试软件用户版 V0.1](PCM380曲线拟合调试软件用户版V0.1.rar?raw=true) | 原附软件包；文件名不确定实物型号或写寄存器权限 |
-| [水压计操作录像](<用户调试软件V0.1 2025-10-29 16-39-50.mp4?raw=true>) | 原记录的调参过程 |
-| [达妙 DM-ORIN NX V2.X 说明书 V1.0](<达妙科技DM-ORIN NX V2.X使用说明书V1.0.pdf?raw=true>) | DM-ORIN NX V2.X文档版本，按该版本阅读 |
+| [BLHeliSuite32 32.10.0.0](BLHeliSuite32_32.10.0.0.zip?raw=true) | BLHeli_32 ESC configuration tool (motor direction & DShot settings) / 四合一电调调参软件 |
+| [PCM380 Utility V0.1](PCM380曲线拟合调试软件用户版V0.1.rar?raw=true) | Vendor pressure-sensor utility / 水压计调试软件 |
+| [Pressure Sensor Setup Video](<用户调试软件V0.1 2025-10-29 16-39-50.mp4?raw=true>) | Screen recording of pressure-sensor parameter configuration / 水压计参数调试操作录像 |
+| [DM-Orin-NX V2.X Manual V1.0](<达妙科技DM-ORIN NX V2.X使用说明书V1.0.pdf?raw=true>) | Carrier board pinout and hardware manual / 达妙 Orin NX V2.X 载板使用说明书 |
 
-The original interactive PCB BOM is under [hardware/pcb/assembly](../../hardware/pcb/assembly/README.md). The three Jetson script attachments have publication fixes and are under [software/jetson](../../software/jetson/README.md). See [sources and hashes](../SOURCES.md).
+## Related Files
 
-[2026-12-01作者提供的Modbus协议与校验](../build/05-pressure-sensors.zh-CN.md)另行归档；本机默认115200，单位和小数位寄存器只读。
+- **Interactive Power Board BOM (`EC-07`):** [`hardware/pcb/assembly/`](../../hardware/pcb/assembly/README.md)
+- **Pressure Sensor Modbus Protocol PDF:** See [05 · Pressure Sensors (RS-485 Modbus)](../build/05-pressure-sensors.zh-CN.md)
+- **Jetson Host Scripts:** [`software/jetson/`](../../software/jetson/README.md)
