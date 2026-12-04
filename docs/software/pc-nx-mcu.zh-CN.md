@@ -7,7 +7,7 @@
 
 本方案面向多模式操控与轨迹控制研发，采用三端协同架构：
 
-- **地面站 PC**：配套 MAVLink 2 地面站（固定版本 `5ebe00e`） — 负责输入映射、轨迹规划与水平闭环；
+- **地面站 PC**：[NXTelemetryMonitor（固定版本 `5ebe00e`）](https://github.com/ganju2390/NXTelemetryMonitor/tree/5ebe00e2573c8df5b5ad376915fab2da0644c188) — 负责输入映射、轨迹规划与水平闭环；
 - **机载 NX**：[`software/jetson/fins_bridge/`](../../software/jetson/fins_bridge/) — 管理 MAVLink 2 通信、时间同步与本地定位输入；
 - **底层 MCU**：[`firmware/integrated/`](../../firmware/integrated/) — 基于实验版 BSP 的集成覆盖层，负责执行控制、看门狗超时停机与遥测回传（`UART3 @ 460800 / 8N1`）。
 
@@ -21,8 +21,8 @@
 New-Item -ItemType Directory -Force build/integration
 g++ -std=c++17 -O2 -Wno-address-of-packed-member -Iprotocol/generated/c -Ifirmware/integrated/Services firmware/integrated/tests/endpoint_host.cpp -o build/integration/endpoint_host.exe
 $env:FINS_ENDPOINT_HOST = (Resolve-Path build/integration/endpoint_host.exe).Path
-# 如本地已克隆配套地面站仓库，可设置其路径以运行联合测试
-$env:FINS_PC_ROOT = '<path-to-groundstation>'
+# 如本地已克隆 NXTelemetryMonitor，可设置其路径以运行联合测试
+$env:FINS_PC_ROOT = 'D:\FINS\NXTelemetryMonitor'
 python -m unittest discover -s software/jetson/tests -v
 ```
 

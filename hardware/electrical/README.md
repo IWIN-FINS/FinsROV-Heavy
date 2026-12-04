@@ -2,9 +2,9 @@
 
 # Electrical Wiring & Interface Documentation
 
-[Project Home](../../README.md) · [Build Guide](../../docs/README.md) · [Interactive 3D Enclosure View (`web/`)](../../web/README.zh-CN.md)
+[Project Home](../../README.md) · [Build Guide](../../docs/README.md) · [Interactive 3D Enclosure View ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/equipment)
 
-This directory contains the wiring diagrams, connector tables, battery/BMS documentation, and annotated hardware photos for FinsROV-Heavy. Pair these tables with the **[Interactive 3D Enclosure Explorer (`web/`, `#/equipment`)](../../web/README.zh-CN.md)** to inspect real harness routing inside the electronics tube.
+This directory contains the wiring diagrams, connector tables, battery/BMS documentation, and annotated hardware photos for FinsROV-Heavy. Pair these tables with the **[Interactive 3D Enclosure Explorer](https://iwin-fins.github.io/FinsROV-Heavy/#/equipment)** to inspect real harness routing inside the electronics tube.
 
 ## Recommended Starting Guides
 

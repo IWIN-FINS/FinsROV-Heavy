@@ -2,8 +2,8 @@
   "schema_version": 1,
   "original_revision": "16e22840206267a2cfa4959fe1f5f4562852ddae",
   "original_bundle": "sys-01-original-sources.zip",
-  "original_bundle_sha256": "2636bef30a42c80d2b5e34ff04aa3cc75707ea011870d21046ec35b1986f6fdf",
-  "system_wiring_sha256": "57fe1e04a8ff5250aee47fc7dba5240e67c565ffd005f08f9a191c7c71c01f53",
+  "original_bundle_sha256": "3b1e28ad02379f0e959b8c8a7248bbbd844138618942806474109405c5301b6b",
+  "system_wiring_sha256": "0af3555f7d1581a687d8cf18504fcc5015b58923718f7ba7358b96b0c313bdd6",
   "edited_sources": {
     "AUTH": {
       "path": "docs/development/author-confirmations.zh-CN.md",
@@ -40,7 +40,7 @@
     "THR": {
       "path": "docs/build/04-thrusters.zh-CN.md",
       "original_sha256": "1401e6f1e91d8d1206caa2703dd0c0e781a9fb026aff41928b0b651a32c3e0cd",
-      "current_sha256": "0345f53848b0305bf25c5f4e09753b84bb49c1dd67b96acdd5edce3a3b31d3db",
+      "current_sha256": "931573d56815ee7056d6f1b18a5cc8048d61c1837e7128ac5f6eab31eab9d692",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
       "change_reason": "面向复刻者重构教程排版与说明，移除冗余防御性表述，保留已确认技术参数与实拍图。"
@@ -55,15 +55,15 @@
     },
     "PWR": {
       "path": "docs/build/03-power-board.zh-CN.md",
-      "original_sha256": "0e2fd1a60402b1a00b8d970e735da603e5696d250a9d6161095a4d659916c129",
-      "current_sha256": "5d0b4f9e579b28d626db77f1997d55139d7b9ea95dd4c16700c3f2350bf15458",
+      "original_sha256": "1f41a6dc6ab210197e833fbd0f4a0aa7aa29314c52ba3d2d5e47687bbb20e47f",
+      "current_sha256": "b4dc43bd90b134aff1b25f61fd69357415ae9e38133440b307bdadd3b2f31bfe",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
       "change_reason": "面向复刻者重构教程排版与说明，移除冗余防御性表述，保留已确认技术参数与实拍图。"
     },
     "PPWR": {
       "path": "hardware/electrical/references/power-distribution/README.zh-CN.md",
-      "original_sha256": "70562f4f99769bca84a018d3c8cbd116fa88f7885cfa3c89524d79be5d32d7d3",
+      "original_sha256": "a8210c67701007e6724fd5b6ce7073a83c648b44ad1b66e06a29d30e32d07902",
       "current_sha256": "4a13abd569db9b8b6b68dcdb423ab172bf5cf66e04aacfe3e539c7f22efafa2c",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
@@ -71,7 +71,7 @@
     },
     "PPLC": {
       "path": "hardware/electrical/references/plc/README.zh-CN.md",
-      "original_sha256": "ea21bd506b51620626346d6ef1df7388a9bbce7e439d8cd3523f28453ee87fce",
+      "original_sha256": "4b512aa07eedbb999911837ccccfdde03cc75b291e1e4177c69a43b137d0d266",
       "current_sha256": "ff0b4519d08d2a21d10547265caaa62a9de690dcf55f97599f926c8370efa10c",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
@@ -79,7 +79,7 @@
     },
     "P485": {
       "path": "hardware/electrical/references/rs485/README.zh-CN.md",
-      "original_sha256": "07629e1d8cb0bc8c5c0068b5db0f1b82ffa0e180dff918ec25fc1be12f34f53c",
+      "original_sha256": "f32cf754b5a64a4c755c91efbd37124f122e6d5995058eae587749e982654771",
       "current_sha256": "ea906967dcb922d12e0dee494be134d4bf8863ef763f974fe05e2a3afd9e3883",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
@@ -111,7 +111,7 @@
     },
     "PNX": {
       "path": "hardware/electrical/references/nx-wiring/README.zh-CN.md",
-      "original_sha256": "4a52c927a8cedbe65be0805fac061d79a2840784383e1733d956c268e4eee3de",
+      "original_sha256": "97f89002cf3ead3a1ac8d6094fa5ef054196ef695204b514543aa9679631f397",
       "current_sha256": "5bd306106fef50ee1ba98f92ecb5690081c19ea04a07aec30ac04eac2072e4ec",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",
@@ -119,7 +119,7 @@
     },
     "PESC": {
       "path": "hardware/electrical/references/motor-esc/README.zh-CN.md",
-      "original_sha256": "3507febb1882017ca3ee82009d81b15b0e168103f133a6bf56fadb770eef0a3c",
+      "original_sha256": "d600c5bed53fdd7630f1daadccc25d1abcbafd1035b132dda848b989509e34a6",
       "current_sha256": "0053e6756cb54664812924256d238bb2257eecb7adf4a7d70cfcce4102d9721e",
       "current_revision": "6e66cc8e49b8eea2372ab40930472199919de426",
       "relationship": "编辑后的指南替代阅读入口；原文只用于历史台账溯源，不提升电气记录状态",

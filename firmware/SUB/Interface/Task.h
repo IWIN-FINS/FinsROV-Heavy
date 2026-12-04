@@ -1,5 +1,5 @@
 // Copyright (c) 2025.
-// Open-Source Underwater Robotics Contributors.
+// IWIN-FINS Lab, Shanghai Jiao Tong University, Shanghai, China.
 // All rights reserved.
 
 #ifndef FINEMOTE_TASK_H

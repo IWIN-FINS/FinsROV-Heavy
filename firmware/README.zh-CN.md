@@ -12,14 +12,16 @@ FinsROV-Heavy 在 **DJI RoboMaster 开发板 A 型（`STM32F427IIH6`）** 上运
 | --- | --- | --- | --- |
 | [`SUB/`](SUB/) | **默认推荐** — 手柄操控，含姿态、定深与灯光辅助控制 | `115200 / 8N1`（28 B 下发 / 64 B 遥测） | `aebf944` |
 | [`inertial-odometry/`](inertial-odometry/) | **科研实验** — 扩展高频遥测（IMU、4 路深度、8 路转速/油门、电压与时间戳） | `460800 / 8N1`（52 B 下发 / 100 B 遥测） | `d2fbd78` |
-| [`integrated/`](integrated/) | **实验开发** — MAVLink 2 覆盖层，配套 `fins_bridge` 与配套 MAVLink 2 地面站（`commit 5ebe00e`，[说明](../docs/software/pc-nx-mcu.zh-CN.md)） | `460800 / 8N1`（MAVLink 2） | 复用 `inertial-odometry` |
+| [`integrated/`](integrated/) | **实验开发** — MAVLink 2 覆盖层，配套 `fins_bridge` 与 [NXTelemetryMonitor](https://github.com/ganju2390/NXTelemetryMonitor/tree/5ebe00e2573c8df5b5ad376915fab2da0644c188)（[说明](../docs/software/pc-nx-mcu.zh-CN.md)） | `460800 / 8N1`（MAVLink 2） | 复用 `inertial-odometry` |
+
+完整上游提交历史见 [FineSUB 仓库（Gitee）](https://gitee.com/gan-ju/FineSUB)。
 
 ## 拉取源码与子模块依赖
 
 固件依赖 `CMSIS-DSP`（`4ee6da9`）和 `ETL`（`a12dbbd`）两个 Git 子模块：
 
 ```powershell
-git clone --recurse-submodules <repository-url>
+git clone --recurse-submodules https://github.com/IWIN-FINS/FinsROV-Heavy.git
 cd FinsROV-Heavy
 ```
 

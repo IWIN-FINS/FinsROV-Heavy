@@ -2,9 +2,9 @@
 
 # 电气接线与接口资料
 
-[项目首页](../../README.zh-CN.md) · [复刻教程](../../docs/README.zh-CN.md) · [电子舱 3D 导览（`web/`）](../../web/README.zh-CN.md)
+[项目首页](../../README.zh-CN.md) · [复刻教程](../../docs/README.zh-CN.md) · [在线电子舱 3D 视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/equipment)
 
-本目录收录 FinsROV-Heavy 的系统接线图、电子舱与电池舱接口表、电池及 BMS 协议文档与各模块实拍标注图。布线时建议同步打开**[电子舱 3D 导览（`web/`，`#/equipment`）](../../web/README.zh-CN.md)**，直观对照实际板卡朝向与走线路径。
+本目录收录 FinsROV-Heavy 的系统接线图、电子舱与电池舱接口表、电池及 BMS 协议文档与各模块实拍标注图。布线时建议同步打开**[在线电子舱 3D 导览](https://iwin-fins.github.io/FinsROV-Heavy/#/equipment)**，直观对照实际板卡朝向与走线路径。
 
 ## 优先阅读（实操指南）
 

@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="#在线-3d-高斯实物与走线导览"><strong>3D 实物导览</strong></a> ·
+  <a href="https://iwin-fins.github.io/FinsROV-Heavy/"><strong>在线 3D 实物导览</strong></a> ·
   <a href="docs/README.zh-CN.md">复刻教程</a> ·
   <a href="#硬件与-cad-资料">硬件与 BOM</a> ·
   <a href="#固件与机载软件">固件与软件</a> ·
@@ -20,7 +20,7 @@
 
 ---
 
-**FinsROV-Heavy** 是一款开放式遥控水下机器人（ROV），整机采用 4 台水平推进器 + 4 台垂直推进器的八推构型，搭载 **RoboMaster A 型主控板**与 **NVIDIA Jetson Orin NX** 机载计算平台，既支持完整的手柄遥控复刻，也适用于水下状态估计与惯性里程计等科研实验。
+**FinsROV-Heavy** 是由 **IWIN-FINS 实验室** 开发的开放式遥控水下机器人（ROV）。整机采用 4 台水平推进器 + 4 台垂直推进器的八推构型，搭载 **RoboMaster A 型主控板**与 **NVIDIA Jetson Orin NX** 机载计算平台，既支持完整的手柄遥控复刻，也适用于水下状态估计与惯性里程计等科研实验。
 
 为降低硬件复刻与走线门槛，本仓库将**图文分步教程**与**实物高斯三维重建（3D Gaussian Splatting）**结合起来：你可以直接在浏览器中旋转、缩放真实装机与电子舱内部，直观查看每个器件的摆放位置与线束走向。
 
@@ -71,10 +71,10 @@ flowchart LR
 
 | 整机装配（`#/robot`） | 电子舱内部布局（`#/equipment`） |
 | :---: | :---: |
-| [<img src="web/public/media/robot-poster.jpg" alt="FinsROV-Heavy 整机高斯三维重建预览" height="260">](web/README.zh-CN.md) | [<img src="web/public/media/equipment-poster.jpg" alt="FinsROV-Heavy 电子舱高斯三维重建预览" height="260">](web/README.zh-CN.md) |
-| 本地路由 `#/robot`（[`web/`](web/README.zh-CN.md)） | 本地路由 `#/equipment`（[`web/`](web/README.zh-CN.md)） |
+| [<img src="web/public/media/robot-poster.jpg" alt="FinsROV-Heavy 整机高斯三维重建预览" height="260">](https://iwin-fins.github.io/FinsROV-Heavy/#/robot) | [<img src="web/public/media/equipment-poster.jpg" alt="FinsROV-Heavy 电子舱高斯三维重建预览" height="260">](https://iwin-fins.github.io/FinsROV-Heavy/#/equipment) |
+| [打开整机 3D 视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/robot) | [打开电子舱 3D 视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/equipment) |
 
-> **本地运行：** 参照[3D 导览站说明（`web/`）](web/README.zh-CN.md)执行 `npm ci && npm run prepare:data && npm run dev`，即可在浏览器中交互查看 `#/robot`、`#/equipment`、`#/device/<id>` 与 `#/wiring`。
+> **快速入口：** [在线三维导览站](https://iwin-fins.github.io/FinsROV-Heavy/) · [设备识别与操作指南](https://iwin-fins.github.io/FinsROV-Heavy/#/wiring) · [本地运行说明（`web/`）](web/README.zh-CN.md)
 
 ## 复刻路线图
 
@@ -82,7 +82,7 @@ flowchart LR
 
 1. **物料采购与结构加工** — 查看总装 STEP 与双 BOM，完成 CNC 舱盖、钣金机架、浮力块、FDM 3D 打印支架及 PCB 制板。
 2. **机架与密封舱装配** — 组装铝合金框架、浮力块、推进器与舱内分层支架。
-3. **电子舱器件安装与接线** — 配合[电子舱 3D 导览（`web/`）](web/README.zh-CN.md)，参照[电机编号与电调分组](docs/build/motor-identification.zh-CN.md)和[上下排端子识别](docs/build/terminal-identification.zh-CN.md)完成线束标记与连接。
+3. **电子舱器件安装与接线** — 配合[在线电子舱 3D 导览](https://iwin-fins.github.io/FinsROV-Heavy/#/equipment)，参照[电机编号与电调分组](docs/build/motor-identification.zh-CN.md)和[上下排端子识别](docs/build/terminal-identification.zh-CN.md)完成线束标记与连接。
 4. **固件烧录与传感器配置** — 编译并烧录默认 `SUB` 固件至 RoboMaster A 主控板，将四只 RS-485 压力传感器设为 `115200 / 8N1` 与地址 `1–4`（[配置教程](docs/build/05-pressure-sensors.zh-CN.md)）。
 5. **Jetson 网络与图传联调** — 配置直连网段（`192.168.0.1` ↔ `192.168.0.2`），运行控制转发与 H.264 图传脚本（[配置教程](docs/build/06-jetson.zh-CN.md)）。
 
@@ -103,7 +103,7 @@ flowchart LR
 ### 机械单件、PCB 与电气资料
 
 - **机械加工与单件模型（`hardware/mechanical/`）**：[机械文件索引](hardware/mechanical/README.zh-CN.md) · [65 个单件完整清单](hardware/mechanical/FILES.md) — 按 BOM 编号检索 CNC 铝合金舱盖、6 mm 钣金机架板件（`V2`）、浮力块及 FDM 3D 打印安装件。
-- **电源缓启动与过流保护板（`EC-07`，LM5069）**：[下载制板文件 ZIP](hardware/pcb/PowerBoard.zip?raw=true) · [电源板资料与交互式 BOM](docs/build/03-power-board.zh-CN.md)
+- **电源缓启动与过流保护板（`EC-07`，LM5069）**：[立创开源工程](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban) · [下载制板文件 ZIP](hardware/pcb/PowerBoard.zip?raw=true) · [电源板资料与交互式 BOM](docs/build/03-power-board.zh-CN.md)
   > [!IMPORTANT]
   > **最终版设计已移除 `R12`** —— 焊接贴装时请勿焊接 `R12`（即使历史导出的交互式 BOM 中仍显示该位号）。
 - **电调对插板（`EC-08` / `EC-09`）**：[全部 PCB 资料](hardware/pcb/README.md) · [电调对插板制板包与网络说明](hardware/pcb/esc-adapter/README.zh-CN.md)
@@ -126,7 +126,7 @@ flowchart LR
 快速拉取与编译（Windows，确保纯英文无空格路径，并已将 CMake 3.21+、Ninja 和 Arm Compiler 6 加入 `PATH`）：
 
 ```powershell
-git clone --recurse-submodules <repository-url>
+git clone --recurse-submodules https://github.com/IWIN-FINS/FinsROV-Heavy.git
 cd FinsROV-Heavy
 cmake -S firmware/SUB -B build/SUB -G Ninja
 cmake --build build/SUB --target Robomaster_A --parallel
@@ -139,7 +139,7 @@ cmake --build build/SUB --target Robomaster_A --parallel
 | 版本 | 位置 | 用途 |
 | --- | --- | --- |
 | **惯性里程计实验版** | [`firmware/inertial-odometry/`](firmware/inertial-odometry/) | 面向水下惯性里程计实验的高频扩展遥测（IMU、四路深度、八路推进器转速与油门、电压及时间戳，`USART3 @ 460800`） |
-| **MAVLink 2 集成开发版** | [`firmware/integrated/`](firmware/integrated/) · [`docs/software/pc-nx-mcu.zh-CN.md`](docs/software/pc-nx-mcu.zh-CN.md) | 配合 `fins_bridge` 与配套 MAVLink 2 地面站（固定版本 `5ebe00e`）的多模式与轨迹控制开发链路 |
+| **MAVLink 2 集成开发版** | [`firmware/integrated/`](firmware/integrated/) · [`docs/software/pc-nx-mcu.zh-CN.md`](docs/software/pc-nx-mcu.zh-CN.md) | 配合 `fins_bridge` 与 [NXTelemetryMonitor（`5ebe00e`）](https://github.com/ganju2390/NXTelemetryMonitor/tree/5ebe00e2573c8df5b5ad376915fab2da0644c188) 的多模式与轨迹控制开发链路 |
 
 > [!TIP]
 > 默认 **SUB** 链路与实验版 **MAVLink 2** 链路采用不同通信协议，请成套匹配对应固件、Jetson 转发程序与上位机，切勿混用。
@@ -159,10 +159,19 @@ FinsROV-Heavy/
 
 ## 相关论文与引用
 
-FinsROV-Heavy 是开展水下惯性里程计等研究工作的开源实验平台。
+FinsROV-Heavy 是 **IWIN-FINS 实验室** 开展水下惯性里程计等研究工作的开源实验平台。
 
-<!-- 论文录用发表后将补充完整论文链接与 BibTeX -->
-> **论文：** *双盲审稿阶段（匿名隐藏引用信息）*
+<!-- 请将下方占位字段替换为正式发表或预印本的论文标题、作者、期刊/会议链接与 BibTeX -->
+> **论文：** *[论文标题 — 待补充论文 / arXiv / DOI 链接]*
+
+```bibtex
+@article{finsrov_heavy_2026,
+  title   = {TODO: Add Paper Title},
+  author  = {TODO: Add Authors},
+  journal = {TODO: Venue / arXiv},
+  year    = {2026}
+}
+```
 
 ## 开源许可
 

@@ -32,12 +32,12 @@
     "TASK": {
       "path": "firmware/SUB/Interface/Examples/TaskSUB.cpp",
       "hash_policy": "text-lf",
-      "sha256": "10fb1f044eb0fd89e390b8c84b30dc33df8e4fd7d9efd32c7d6c781d9e0b1083"
+      "sha256": "44928c7ecb1cdece1eb99562edd78d219c689b168a1baf743382fdb5a851d781"
     },
     "BOARD": {
       "path": "firmware/SUB/BSP/Robomaster_A/Robomaster_A.h",
       "hash_policy": "text-lf",
-      "sha256": "7a0a9f3bbb979bfe5f476cf8ac5b4286cf06160d7f52b312fe4041c8eb2c0609"
+      "sha256": "ebd692805d189f49464d64af8540c3e15378ec18da9b6aebaaa23a1b9c6952b9"
     },
     "UART": {
       "path": "firmware/SUB/BSP/Robomaster_A/Core/Src/usart.c",
@@ -57,7 +57,7 @@
     "LIGHT": {
       "path": "firmware/SUB/Devices/FillLight/SUBLAB_FillLight.hpp",
       "hash_policy": "text-lf",
-      "sha256": "b1f20b7f88ab3070d15905ba7a7acabc8677fb128f497a16d51cd1750a4e2dd2"
+      "sha256": "113fa402f4c44144e861dae7510068743333e25456ad1c71aa9df1ad77173909"
     },
     "THR": {
       "path": "docs/build/04-thrusters.zh-CN.md",
@@ -77,22 +77,22 @@
     "PWR": {
       "path": "docs/build/03-power-board.zh-CN.md",
       "hash_policy": "text-lf",
-      "sha256": "0e2fd1a60402b1a00b8d970e735da603e5696d250a9d6161095a4d659916c129"
+      "sha256": "1f41a6dc6ab210197e833fbd0f4a0aa7aa29314c52ba3d2d5e47687bbb20e47f"
     },
     "PPWR": {
       "path": "hardware/electrical/references/power-distribution/README.zh-CN.md",
       "hash_policy": "text-lf",
-      "sha256": "70562f4f99769bca84a018d3c8cbd116fa88f7885cfa3c89524d79be5d32d7d3"
+      "sha256": "a8210c67701007e6724fd5b6ce7073a83c648b44ad1b66e06a29d30e32d07902"
     },
     "PPLC": {
       "path": "hardware/electrical/references/plc/README.zh-CN.md",
       "hash_policy": "text-lf",
-      "sha256": "ea21bd506b51620626346d6ef1df7388a9bbce7e439d8cd3523f28453ee87fce"
+      "sha256": "4b512aa07eedbb999911837ccccfdde03cc75b291e1e4177c69a43b137d0d266"
     },
     "P485": {
       "path": "hardware/electrical/references/rs485/README.zh-CN.md",
       "hash_policy": "text-lf",
-      "sha256": "07629e1d8cb0bc8c5c0068b5db0f1b82ffa0e180dff918ec25fc1be12f34f53c"
+      "sha256": "f32cf754b5a64a4c755c91efbd37124f122e6d5995058eae587749e982654771"
     },
     "PPRS": {
       "path": "hardware/electrical/references/pressure-rs485/README.zh-CN.md",
@@ -112,12 +112,12 @@
     "PNX": {
       "path": "hardware/electrical/references/nx-wiring/README.zh-CN.md",
       "hash_policy": "text-lf",
-      "sha256": "4a52c927a8cedbe65be0805fac061d79a2840784383e1733d956c268e4eee3de"
+      "sha256": "97f89002cf3ead3a1ac8d6094fa5ef054196ef695204b514543aa9679631f397"
     },
     "PESC": {
       "path": "hardware/electrical/references/motor-esc/README.zh-CN.md",
       "hash_policy": "text-lf",
-      "sha256": "3507febb1882017ca3ee82009d81b15b0e168103f133a6bf56fadb770eef0a3c"
+      "sha256": "d600c5bed53fdd7630f1daadccc25d1abcbafd1035b132dda848b989509e34a6"
     }
   },
   "headers": {

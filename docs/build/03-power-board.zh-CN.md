@@ -1,25 +1,26 @@
 # 03 · 电源保护板（EC-07）制作与焊接
 
-[复刻教程目录](../README.zh-CN.md) · 上一步：[02 · 机架与浮力块](02-frame.zh-CN.md) · 下一步：[04 · 推进器与电调](04-thrusters.zh-CN.md) · [3D 导览站（`#/device/power`）](../../web/README.zh-CN.md)
+[复刻教程目录](../README.zh-CN.md) · 上一步：[02 · 机架与浮力块](02-frame.zh-CN.md) · 下一步：[04 · 推进器与电调](04-thrusters.zh-CN.md) · [在线配电板视图 ↗](https://iwin-fins.github.io/FinsROV-Heavy/#/device/power)
 
 本章对应舱内 BOM 中的 **`EC-07`**——基于 **TI LM5069** 的电源缓启动与过流保护板，用于整机主供电的防打火缓启动与过流保护。
 
-## 1. 获取制板与装联文件
+## 1. 获取设计与制板文件
 
 | 文件 / 链接 | 用途 |
 | --- | --- |
-| [PowerBoard.zip](../../hardware/pcb/PowerBoard.zip?raw=true) | Gerber 与钻孔制板文件，用于直接发厂打板 |
+| [立创开源工程（推荐）](https://oshwhub.com/gan_ju/lm5069-dian-yuan-huan-qi-dong-yu-guo-liu-bao-hu-ban) | 查看最新原理图与 PCB，直接在线下单打板或导出最新 BOM / 坐标文件 |
+| [PowerBoard.zip](../../hardware/pcb/PowerBoard.zip?raw=true) | 仓库归档的 Gerber 与钻孔制板文件 |
 | [交互式装联 BOM（HTML）](../../hardware/pcb/assembly/interactive-bom.html?raw=true) | 下载后本地用浏览器打开，按位号高亮定位元件焊盘 |
 
 > [!IMPORTANT]
 > **最终版设计已删除 `R12`，焊接时请勿贴装 `R12`！**
-> 仓库中归档的交互式 BOM（HTML）导出时间较早，界面上仍会显示 `R12`（10 kΩ / R0603）。手工焊接或发贴片厂时请直接跳过 `R12`。
+> 仓库中归档的交互式 BOM（HTML）导出时间较早，界面上仍会显示 `R12`（10 kΩ / R0603）。手工焊接或发贴片厂时请直接跳过 `R12`；如需导出与最新设计完全同步的贴片文件，请直接从上方立创开源工程导出。
 
 ![焊接时跳过 R12 位号示意](../assets/power/image_01.png)
 
 ## 2. 焊接顺序与工艺建议
 
-结合本地打开的交互式 BOM 按以下顺序装联：
+可结合[焊接演示视频（Bilibili）](https://www.bilibili.com/video/BV1B4QoBQEiu/)与本地打开的交互式 BOM 按以下顺序装联：
 
 1. **清点物料**：将交互式 BOM 下载到本地用浏览器打开，按位号清点阻容、芯片与功率器件（跳过 `R12`）。
 2. **正面贴片焊接**：优先完成正面贴片元件——电阻、LM5069 控制芯片、电容、电流采样电阻、功率 MOSFET。
